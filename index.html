@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>与童年相约 · 深夜绘本</title>
+<meta name="description" content="一个回不去的夏天。按原文逐段织入的深夜绘本动画，献给每一个再也回不去的童年。">
+<meta property="og:title" content="与童年相约 · 深夜绘本">
+<meta property="og:description" content="那是比猎户星座还远的概念，它的名字叫童年。可以滚动、可以点亮萤火虫、可以惊飞一只鹭鸶的深夜绘本。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='22' fill='%23ffb84d'/%3E%3Cpath d='M32 4 L36 14 L28 14 Z M32 60 L36 50 L28 50 Z M4 32 L14 28 L14 36 Z M60 32 L50 28 L50 36 Z' fill='%23ffb84d'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<canvas id="sky"></canvas>
+<div class="vignette"></div>
+<div class="grain"></div>
+<div id="progress"></div>
+
+<nav id="rail" aria-label="章节"></nav>
+
+<!-- ══════════ 序 · 墨 ══════════ -->
+<section class="scene center" id="intro" data-scene="intro">
+  <div class="vtext">回忆像泼翻在纸上的墨，浸洇开来，想收拾都来不及</div>
+  <div class="panel">
+    <span class="wm">童</span>
+    <p class="chapter rv">序 · 墨</p>
+    <h1 class="title font-display" id="mainTitle">与童年相约</h1>
+    <p class="sub rv d2">那是比猎户星座还远的概念，<br>是颇具卡通趣味的故事布景。<br>它的名字，叫童年。</p>
+    <div class="fig rv d4" style="margin-top:1.8em">
+      <svg width="300" height="170" viewBox="0 0 300 170" aria-hidden="true">
+        <g class="castle-fade" fill="rgba(126,200,255,.10)" stroke="rgba(126,200,255,.22)" stroke-width="1.4">
+          <path d="M 22 148 L 22 96 L 44 96 L 44 76 L 52 76 L 52 96 L 66 96 L 66 62 L 74 62 L 74 96 L 88 96 L 88 84 L 100 84 L 100 96 L 116 96 L 116 148 Z"/>
+          <path d="M 138 148 L 138 116 L 154 116 L 154 148 Z"/>
+          <path d="M 172 148 L 172 102 L 192 102 L 192 88 L 200 88 L 200 102 L 214 102 L 214 148 Z"/>
+        </g>
+        <g>
+          <circle class="blot" cx="230" cy="88" r="26" fill="rgba(20,26,58,.92)"/>
+          <circle class="blot" cx="236" cy="96" r="16" fill="rgba(16,21,48,.95)" style="animation-delay:.5s"/>
+          <circle class="blot" cx="222" cy="80" r="9" fill="rgba(24,30,66,.9)" style="animation-delay:.8s"/>
+          <path class="inkdrop" d="M 258 100 q 2 14 0 26" stroke="rgba(20,26,58,.85)" stroke-width="7" stroke-linecap="round" fill="none"/>
+          <path class="inkdrop" d="M 246 118 q 1 10 0 20" stroke="rgba(16,21,48,.8)" stroke-width="4" stroke-linecap="round" fill="none" style="animation-delay:.7s"/>
+        </g>
+      </svg>
+    </div>
+    <div class="quote" style="margin-top:1.4em">
+      <p class="q rv d5" style="font-size:.98em;color:var(--ink-dim)">不小心一脚踏入童话书里的城堡，<br>回忆像泼翻在纸上的墨，<span class="mark">浸洇开来</span>，<br>想收拾都来不及，<br><span class="q big">日子好像就这样回来了。</span></p>
+    </div>
+    <p class="hint rv d7" style="margin-top:2em;font-size:.9rem;color:var(--ink-faint);letter-spacing:.32em;animation:blink 2.4s ease-in-out infinite">轻轻往下滚动，走进故事</p>
+    <div class="chevron rv d7" style="margin-top:.7em;animation:drop 1.6s ease-in-out infinite">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(242,233,216,.55)" stroke-width="2" stroke-linecap="round"><path d="M5 9l7 7 7-7"/></svg>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 壹 · 沙地上 ══════════ -->
+<section class="scene left" id="sand" data-scene="sand">
+  <div class="panel">
+    <span class="wm">野</span>
+    <p class="chapter rv">壹 · 白昼</p>
+    <h2 class="scene-title rv d1">沙地上</h2>
+    <p class="caption rv d2"><span style="color:var(--c-red)">❄</span>&nbsp;那几个疯得大汗淋漓的冬季&nbsp;<span style="color:var(--c-yellow)">☀</span>&nbsp;那几个晒得油黑发亮的夏季</p>
+    <div class="quote">
+      <p class="q rv d3">可以肆无忌惮地在沙地上<span class="mark r">撒尿</span>，<br>怎么看怎么像<span class="mark r">画了一只猫</span>。</p>
+    </div>
+    <div class="fig rv d4"><svg viewBox="0 0 220 130" aria-hidden="true">
+      <path class="line-draw" stroke="var(--c-red)" stroke-width="2.6" d="M 34 84 C 12 90, 8 62, 30 54 M 46 74 C 62 98, 132 96, 158 70 M 46 74 C 56 42, 92 34, 116 42"/>
+      <path class="line-draw" stroke="var(--c-red)" stroke-width="2.6" d="M 136 30 L 141 14 L 151 24 M 158 24 L 168 10 L 173 24"/>
+      <circle class="line-draw" stroke="var(--c-red)" stroke-width="2.6" cx="154" cy="44" r="17"/>
+      <circle class="cat-eye" cx="160" cy="42" r="2.3"/>
+      <path class="line-draw" stroke="var(--c-red)" stroke-width="2.6" d="M 120 44 L 108 48 M 122 52 L 110 58 M 130 62 L 120 70"/>
+      <path class="line-draw" stroke="var(--c-red)" stroke-width="2.6" d="M 132 66 C 140 72, 148 70, 152 62"/>
+    </svg></div>
+    <div class="pair inline-fig" style="grid-template-columns:auto 1fr;gap:1.2em;align-items:center;max-width:none;margin-top:.5em">
+      <div class="fig rv d5" style="margin:0"><svg viewBox="0 0 90 90" aria-hidden="true" style="width:min(92px,30vw)">
+        <circle class="line-draw" stroke="var(--c-yellow)" stroke-width="2.6" cx="45" cy="45" r="30"/>
+        <path class="line-draw" stroke="var(--c-yellow)" stroke-width="2.6" d="M 20 30 L 14 18 M 70 30 L 76 18"/>
+        <circle class="f-dimple" cx="35" cy="50" r="4.6"/>
+        <circle class="f-dimple d2" cx="55" cy="50" r="4.6"/>
+        <path class="line-draw" stroke="var(--c-yellow)" stroke-width="2.6" d="M 33 62 Q 45 70 57 62"/>
+      </svg></div>
+      <div class="quote">
+        <p class="q rv d5" style="margin:0;font-size:.92em;color:var(--ink-dim)">用蜡笔画小人儿，<br>不会画酒窝，<br>就用<span class="mark p">小指戳两个洞</span>。</p>
+      </div>
+    </div>
+    <div class="quote" style="margin-top:1em">
+      <p class="q rv d6">一件芝麻小事，就能乐个小半天，<br>乐得像只<span class="mark p">欢蹦乱跳的小狗</span>；</p>
+      <p class="q rv d7">一件芝麻小事，也能哭个<span class="mark b">天昏地暗</span>，忘乎所以。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 贰 · 树与溪 ══════════ -->
+<section class="scene right" id="stream" data-scene="stream">
+  <div class="vtext">树不高，爬上去一样有新天地</div>
+  <div class="panel">
+    <span class="wm">溪</span>
+    <p class="chapter rv">贰 · 白昼</p>
+    <h2 class="scene-title rv d1">树与溪</h2>
+    <div class="quote">
+      <p class="q rv d2">树不高，<br>爬上去一样有<span class="mark g">新天地</span>，<br>四处张望，<span class="q big">成就感很高</span>。</p>
+    </div>
+    <div class="fig rv d4"><svg viewBox="0 0 260 120" aria-hidden="true">
+      <path class="water" fill="none" stroke-width="3" stroke-linecap="round" d="M 10 74 q 20 -7 40 0 t 40 0 t 40 0 t 40 0 t 40 0 t 40 0"/>
+      <path class="water" fill="none" stroke-width="1.6" stroke-linecap="round" opacity=".55" d="M 24 88 q 20 -6 40 0 t 40 0 t 40 0 t 40 0 t 40 0 t 40 0"/>
+      <g class="hat">
+        <ellipse cx="150" cy="44" rx="44" ry="9" fill="rgba(242,233,216,.16)" stroke="rgba(242,233,216,.55)" stroke-width="2.4"/>
+        <path d="M 122 42 Q 124 24 150 22 Q 176 24 178 42 Z" fill="rgba(242,233,216,.12)" stroke="rgba(242,233,216,.55)" stroke-width="2.4"/>
+        <path d="M 128 34 Q 150 38 172 34 M 130 40 Q 150 44 170 40" stroke="rgba(242,233,216,.4)" stroke-width="1.4" fill="none"/>
+      </g>
+      <path class="shrimp" stroke-width="2.2" stroke-linecap="round" fill="none" d="M 84 80 q 7 -6 14 0 q 7 6 14 0"/>
+      <path class="shrimp" stroke-width="2.2" stroke-linecap="round" fill="none" d="M 196 84 q 6 -5 12 0 q 6 5 12 0" style="animation-delay:.6s"/>
+      <circle class="bubble" cx="170" cy="58" r="3.4"/>
+      <circle class="bubble" cx="180" cy="48" r="2.4" style="animation-delay:1.1s"/>
+      <circle class="bubble" cx="162" cy="42" r="2" style="animation-delay:1.9s"/>
+    </svg></div>
+    <div class="quote">
+      <p class="q rv d5">溪不大，用<span class="mark g">草帽沥小虾</span>，<br>这小溪，<br>就刚好容得下<span class="mark p">一个小孩的淘气</span>。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 叁 · 书包 ══════════ -->
+<section class="scene center" id="bag" data-scene="bag">
+  <div class="panel">
+    <span class="wm">书</span>
+    <p class="chapter rv">叁 · 书包</p>
+    <div class="fig rv d1" style="margin-bottom:.2em">
+      <svg width="170" height="130" viewBox="0 0 170 130" aria-hidden="true">
+        <path class="bag-body" d="M 22 62 L 22 110 Q 22 118 30 118 L 140 118 Q 148 118 148 110 L 148 62 Z"/>
+        <path class="bag-line" d="M 22 62 Q 85 48 148 62"/>
+        <path class="bag-line" d="M 50 60 L 50 28 Q 50 22 58 22 L 112 22 Q 120 22 120 28 L 120 60"/>
+        <path class="bag-line" d="M 58 46 L 112 46"/>
+        <path class="bag-line" d="M 44 66 Q 48 74 44 80 M 126 66 Q 122 74 126 80"/>
+        <path class="bag-line" d="M 66 98 Q 85 110 104 98"/>
+        <g class="paper-fall">
+          <rect class="paper" x="118" y="4" width="40" height="28" rx="3"/>
+          <text class="paper-text" x="128" y="16">早一年</text>
+          <text class="paper-text" x="128" y="27">成为大人</text>
+        </g>
+      </svg>
+    </div>
+    <div class="quote">
+      <p class="q rv d2">直到<span class="mark">婆婆交给我一个书包</span>，<br>无忧无虑的童年，即告结束。</p>
+      <p class="q rv d3">当时只知道书包很好看——<br>提早一年上学，<br>就是<span class="mark g">早一年成为大人</span>，好开心。</p>
+      <p class="q big rv d4">怎么就没想到，<br>如果多给我一年的童年，不更好？</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 肆 · 筛子 ══════════ -->
+<section class="scene left pair" id="sieve" data-scene="sieve">
+  <div class="panel">
+    <span class="wm">岁</span>
+    <p class="chapter rv">肆 · 岁月</p>
+    <h2 class="scene-title rv d1">像筛子</h2>
+    <div class="fig fig-sieve rv d2">
+      <svg width="230" height="110" viewBox="0 0 230 110" aria-hidden="true">
+        <path class="sieve-line" d="M 20 30 L 210 30 L 210 62 Q 210 96 115 96 Q 20 96 20 62 Z"/>
+        <circle class="sieve-hole" cx="48" cy="44" r="4"/><circle class="sieve-hole" cx="76" cy="42" r="4"/>
+        <circle class="sieve-hole" cx="104" cy="44" r="4"/><circle class="sieve-hole" cx="132" cy="42" r="4"/>
+        <circle class="sieve-hole" cx="160" cy="44" r="4"/><circle class="sieve-hole" cx="188" cy="42" r="4"/>
+        <circle class="sieve-hole" cx="62" cy="64" r="4"/><circle class="sieve-hole" cx="90" cy="62" r="4"/>
+        <circle class="sieve-hole" cx="118" cy="64" r="4"/><circle class="sieve-hole" cx="146" cy="62" r="4"/>
+        <circle class="sieve-hole" cx="174" cy="64" r="4"/>
+      </svg>
+      <span class="dot" style="left:24%;background:var(--c-red);animation-duration:2.2s"></span>
+      <span class="dot" style="left:43%;background:var(--c-yellow);animation-duration:3.1s;animation-delay:.6s"></span>
+      <span class="dot" style="left:62%;background:var(--c-green);animation-duration:2.7s;animation-delay:.3s"></span>
+      <span class="dot" style="left:77%;background:var(--c-blue);animation-duration:3.6s;animation-delay:1s"></span>
+      <span class="drift" style="left:35%;background:var(--c-pink);animation-duration:4.4s;animation-delay:.4s"></span>
+      <span class="drift" style="left:68%;background:var(--c-purple);animation-duration:5s;animation-delay:1.3s"></span>
+    </div>
+    <div class="quote">
+      <p class="q rv d3">岁月像筛子，<br>把童年筛得<span class="mark b">流离失所</span>。</p>
+      <p class="q rv d4">往事被挤压、浓缩成符号，<br>搁置在记忆的夹层里，像<span class="mark">缓释胶囊</span>，<br>一点一滴，把一生都匀上<span class="mark p">天真的色彩</span>。</p>
+    </div>
+  </div>
+  <div class="panel">
+    <p class="chapter rv">橱窗 · 街口</p>
+    <div class="fig rv d1" style="margin-top:0">
+      <svg width="300" height="150" viewBox="0 0 300 150" aria-hidden="true">
+        <rect class="toy-win" x="8" y="8" width="128" height="134" rx="10"/>
+        <g class="shine"><path d="M 26 12 L 26 138"/></g>
+        <g class="toy y"><rect x="22" y="96" width="32" height="26" rx="3"/><rect x="26" y="100" width="9" height="9" rx="2"/><rect x="40" y="100" width="9" height="9" rx="2"/></g>
+        <g class="toy b"><path d="M 86 122 Q 74 96 86 82 Q 98 96 86 122 Z"/><path d="M 86 82 L 86 54 M 86 58 L 100 50 M 86 58 L 72 50"/></g>
+        <path class="road" d="M 158 150 L 168 92 M 300 150 L 262 92"/>
+        <path class="road" d="M 176 150 L 196 104 M 300 150 L 272 104" opacity=".5"/>
+        <path d="M 196 96 L 196 30" stroke="rgba(242,233,216,.4)" stroke-width="3"/>
+        <path d="M 196 30 Q 210 30 212 40 L 212 46" stroke="rgba(242,233,216,.4)" stroke-width="3" fill="none"/>
+        <path d="M 196 44 Q 206 44 208 48 L 208 52 M 196 44 Q 186 44 184 48 L 184 52" stroke="rgba(242,233,216,.4)" stroke-width="2.4" fill="none"/>
+        <polygon class="lamp-glow" points="196,52 158,148 234,148" fill="url(#lg)"/>
+        <defs><linearGradient id="lg" x1="196" y1="52" x2="196" y2="148" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="rgba(255,205,120,.34)"/><stop offset="1" stop-color="rgba(255,205,120,0)"/></linearGradient></defs>
+        <g class="child-fig">
+          <circle cx="196" cy="118" r="5" fill="rgba(14,18,40,.95)"/>
+          <path d="M 196 123 L 196 138 M 196 127 L 188 136 M 196 127 L 204 136" stroke="rgba(14,18,40,.95)" stroke-width="4" stroke-linecap="round"/>
+        </g>
+      </svg>
+    </div>
+    <div class="quote">
+      <p class="q rv d2">如今，一看见商店里琳琅满目的玩具，<br>就仿佛走过<span class="mark">童年的街巷</span>，<br>有一些<span class="mark g">未曾泯灭的童心</span>，<br>在街口幽然浮现。</p>
+      <p class="q rv d3">我不禁怦然心动，<br>以为会与<span class="mark p">童稚的自己</span>相遇。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 伍 · 山里 ══════════ -->
+<section class="scene left pair" id="mountain" data-scene="mountain">
+  <div class="panel">
+    <span class="wm">山</span>
+    <p class="chapter rv">伍 · 假如重来</p>
+    <div class="quote">
+      <p class="q rv d1">假如时间容许我重新来过<br>生命的某个段落，<br>我将<span class="mark">毫不犹豫</span>地选择童年时光。</p>
+      <p class="q rv d2">我只想带上我的<span class="mark">蜡笔、玩伴和好奇心</span>到山里去，<br>呆呆地看着<span class="mark b">天风赶一群云</span>，<br>在众山间放牧。</p>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="fig rv d1" style="margin-top:0"><svg viewBox="0 0 240 150" aria-hidden="true">
+      <path class="hill" d="M 0 118 Q 46 66 96 112 Q 132 140 172 112 Q 214 86 240 116 L 240 150 L 0 150 Z"/>
+      <path class="hill h2" d="M 0 132 Q 60 96 112 128 Q 158 150 200 126 Q 222 114 240 128 L 240 150 L 0 150 Z"/>
+      <path class="vine" d="M 128 150 C 118 118, 148 108, 138 84 C 132 70, 110 66, 106 52"/>
+      <g class="morning">
+        <path d="M 106 52 Q 92 60 96 74 Q 100 84 112 84 Q 120 84 122 76 Q 124 64 112 58 Z" fill="rgba(255,179,198,.88)"/>
+        <path d="M 102 70 Q 106 84 108 96" stroke="var(--c-green)" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      </g>
+      <g>
+        <circle cx="62" cy="100" r="4" fill="rgba(255,107,94,.9)"/>
+        <circle cx="70" cy="94" r="4" fill="rgba(255,107,94,.9)"/>
+        <circle cx="57" cy="92" r="3.4" fill="rgba(255,107,94,.75)"/>
+        <path d="M 64 92 Q 64 82 66 76" stroke="var(--c-green)" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <circle class="berry-fall" cx="64" cy="72" r="4.2" fill="rgba(255,107,94,.95)"/>
+      </g>
+      <path class="lips" d="M 148 122 Q 156 130 164 122" stroke="var(--c-pink)" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+      <circle class="lips" cx="150" cy="126" r="1.9" fill="var(--c-purple)" style="animation-delay:2.2s"/>
+      <circle class="lips" cx="156" cy="128" r="1.9" fill="var(--c-green)" style="animation-delay:2.4s"/>
+      <circle class="lips" cx="162" cy="126" r="1.9" fill="var(--c-yellow)" style="animation-delay:2.6s"/>
+      <circle cx="66" cy="56" r="5" fill="rgba(255,224,138,.9)"/>
+    </svg></div>
+    <div class="quote">
+      <p class="q rv d2" style="font-size:.92em">漫山遍野去追逐一根根<span class="mark g">绿色的针</span>，<br>那是蜻蜓家中最得宠的幼子。</p>
+      <p class="q rv d3" style="font-size:.92em">千朵花万种语言，我只盯牢<span class="mark p">牵牛花</span>，<br>以为它会牵一头牛过拉起的索道，<br>去采折一枚<span class="mark">遥远的莺歌</span>。</p>
+      <p class="q rv d4" style="font-size:.92em">把嘴唇染得<span class="mark r">五颜六色</span>之后，<br>又顺着山之间由<span class="mark b">蝉鸣拉起的索道</span>，<br>去采折一枚遥远的莺歌。</p>
+      <p class="q rv d5" style="font-size:.92em">总嫌风景太挤，<br><span class="mark">再牵过一座山</span>。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 陆 · 夜 ══════════ -->
+<section class="scene right pair" id="night" data-scene="night">
+  <div class="panel">
+    <span class="wm">夜</span>
+    <p class="chapter rv">陆 · 夜</p>
+    <div class="quote">
+      <p class="q rv d1">夜来香的低语已<span class="mark p">步步逼近</span>。<br>白日里蜗牛走过的小径，<br>现在是<span class="mark">萤火虫走来</span>。</p>
+      <p class="q rv d2">担心它们把山给烧了，<br>便捉了<span class="mark">满屋亮亮的俘虏</span>。</p>
+      <p class="q rv d3">无目的的蝙蝠东撞西撞，<br>是<span class="mark b">顽皮的小俘虏</span>。</p>
+      <p class="q rv d4">蚯蚓的叫声有点鬼祟，<br>但无疑是<span class="mark g">天籁中最神秘的</span>。</p>
+      <p class="q rv d5">银河系的黑洞里，<br>远远地传来<span class="mark b">星星失足的惊呼</span>，<br>总让人替它们揪心。</p>
+    </div>
+    <p class="note rv d6">（此刻，夜就在你身后亮着——继续往下走）</p>
+  </div>
+  <div class="panel">
+    <div class="fig fig-sieve rv d1" style="margin-top:0">
+      <svg width="240" height="180" viewBox="0 0 240 180" aria-hidden="true">
+        <g class="ylx">
+          <path d="M 36 170 C 36 140, 46 128, 58 120" stroke="var(--c-green)" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+          <path d="M 46 148 L 58 140 M 50 134 L 62 130" stroke="var(--c-green)" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+          <g fill="rgba(255,255,255,.92)">
+            <path d="M 58 118 l 7 -4 l 3 7 l -7 4 Z"/>
+            <path d="M 58 118 l -7 -4 l -3 7 l 7 4 Z"/>
+            <path d="M 58 118 l 4 7 l 7 -3 l -4 -7 Z"/>
+            <path d="M 58 118 l -4 7 l -7 -3 l 4 -7 Z"/>
+          </g>
+          <circle cx="58" cy="118" r="2.4" fill="rgba(255,224,138,.95)"/>
+        </g>
+        <g>
+          <path class="jar-body" d="M 118 46 L 122 156 Q 122 168 134 168 L 178 168 Q 190 168 190 156 L 194 46 Z"/>
+          <rect class="jar-rim" x="114" y="34" width="84" height="16" rx="7"/>
+          <path class="jar-shine" d="M 126 60 L 128 150"/>
+          <g fill="rgba(255,214,110,.95)">
+            <circle class="fly" cx="138" cy="96" r="3.4"/>
+            <circle class="fly f2" cx="158" cy="70" r="3"/>
+            <circle class="fly f3" cx="176" cy="108" r="3.4"/>
+            <circle class="fly f4" cx="148" cy="134" r="2.7"/>
+            <circle class="fly f5" cx="170" cy="140" r="2.7"/>
+          </g>
+        </g>
+      </svg>
+      <span class="jar-glow"></span>
+    </div>
+    <div class="quote">
+      <p class="q rv d2" style="font-size:.92em">满屋亮亮的俘虏——<br>当时始终困惑：<br><span class="q big">一只鸟飞过了，<br>天空为什么还在？</span></p>
+      <p class="q rv d3" style="font-size:.92em">层层叠叠的困惑，<br>使心中长满了<span class="mark g">野生的记忆</span>。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 尾声 · 鹭 ══════════ -->
+<section class="scene center" id="ending" data-scene="ending">
+  <div class="vtext">儿童就是天使</div>
+  <div class="panel">
+    <span class="wm">天</span>
+    <p class="chapter rv">终 · 尾声</p>
+    <div class="quote">
+      <p class="q rv d1">儿童是上帝的宠儿，<br>他们天真的眸子凝望哪里，<br><span class="mark">神便必定在哪里微笑</span>。</p>
+      <p class="q rv d2">是的，儿童就是天使。<br>我们之所以不能爱大部分的人，<br>是因为我们<span class="mark r">不曾见过他幼小的时候</span>。</p>
+      <p class="q rv d3">如果我们能真心疼爱幼小的孩童，<br>我们的心，就是<span class="mark g">天堂</span>。</p>
+    </div>
+    <div class="ritual rv d4">
+      <label class="ritual-label" for="gift">你童年最宝贝的一样东西，是什么？</label>
+      <input id="gift" type="text" maxlength="24" placeholder="例如：外婆的蒲扇 / 一只铁皮青蛙…" autocomplete="off">
+      <button class="btn" id="sendGift">放它回童年</button>
+      <p id="ritualMsg"></p>
+    </div>
+    <div id="egretZone">
+      <p style="color:var(--ink-dim);font-size:.95rem;letter-spacing:.16em">田埂上，一只鹭鸶正停着，<br>背对着你，一动不动。</p>
+      <button class="btn ghost" id="scareEgret">轻触田埂 · 惊飞它</button>
+      <p id="finalQuote">曾经有那么美好的童年，<br>但昔日的记忆再也找不到生根的足迹，<br>如田埂上的鹭鸶，<br><span class="mark">一点足，就惊飞</span>。</p>
+      <button class="btn ghost" id="again">再看一遍</button>
+    </div>
+  </div>
+</section>
+
+<footer>《与童年相约》· 深夜绘本 · 愿你偶尔，还能遇见那个小孩</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
