@@ -1,0 +1,1525 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>与童年相约 · 深夜绘本</title>
+<meta name="description" content="一个回不去的夏天。按原文逐段织入的深夜绘本动画，献给每一个再也回不去的童年。">
+<meta property="og:title" content="与童年相约 · 深夜绘本">
+<meta property="og:description" content="那是比猎户星座还远的概念，它的名字叫童年。可以滚动、可以点亮萤火虫、可以惊飞一只鹭鸶的深夜绘本。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='22' fill='%23ffb84d'/%3E%3Cpath d='M32 4 L36 14 L28 14 Z M32 60 L36 50 L28 50 Z M4 32 L14 28 L14 36 Z M60 32 L50 28 L50 36 Z' fill='%23ffb84d'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css" rel="stylesheet">
+<style>
+/* ════════════════════════════════════════════
+   与童年相约 · 深夜绘本 — style.css（v4 排版重构）
+   修复：水印裁剪 / 居中场景两端对齐 / 双栏偏置 / 提示动画冲突
+   ════════════════════════════════════════════ */
+:root{
+  --bg0:#070b1e; --bg1:#101a38;
+  --ink:#f2e9d8; --ink-dim:rgba(242,233,216,.6); --ink-faint:rgba(242,233,216,.36);
+  --accent:#ffb84d; --accent-soft:rgba(255,184,77,.32);
+  --c-red:#ff6b5e; --c-green:#8fd694; --c-blue:#7ec8ff; --c-pink:#ffb3c6;
+  --c-purple:#b9a6ff; --c-yellow:#ffe08a;
+  --f-disp:"ZCOOL KuaiLe","Kaiti SC","STKaiti","KaiTi","楷体",serif;
+  --f-body:"LXGW WenKai","Kaiti SC","STKaiti","KaiTi","楷体","Noto Serif SC",serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{height:100%}
+body{
+  background:linear-gradient(180deg,var(--bg0) 0%,var(--bg1) 55%,#0a0f26 100%);
+  color:var(--ink);font-family:var(--f-body);overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:rgba(255,184,77,.28);color:var(--ink)}
+.font-display{font-family:var(--f-disp)}
+
+/* ── 幕布 ── */
+#sky{position:fixed;inset:0;z-index:0;pointer-events:none}
+.vignette{position:fixed;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(120% 95% at 50% 40%, transparent 52%, rgba(3,5,14,.6) 100%)}
+.grain{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:.06;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E")}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:9;
+  background:linear-gradient(90deg,var(--accent),var(--c-pink));border-radius:0 3px 3px 0}
+
+/* ── 声音开关 ── */
+.snd-btn{position:fixed;top:16px;right:18px;z-index:10;width:40px;height:40px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.14);background:rgba(10,14,32,.55);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  color:var(--ink-dim);font-size:1.05rem;cursor:pointer;transition:all .3s;
+  box-shadow:0 6px 20px rgba(0,0,0,.35)}
+.snd-btn:hover{color:var(--ink);border-color:var(--accent-soft);transform:translateY(-1px)}
+.snd-btn.on{color:var(--accent);border-color:rgba(255,184,77,.5);box-shadow:0 0 16px rgba(255,184,77,.25)}
+.snd-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* 细滚条 */
+::-webkit-scrollbar{width:10px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(242,233,216,.13);border-radius:6px;border:2.5px solid rgba(7,11,30,.65)}
+::-webkit-scrollbar-thumb:hover{background:rgba(255,184,77,.4)}
+
+/* ── 章节导轨 ── */
+#rail{position:fixed;right:26px;top:50%;transform:translateY(-50%);z-index:8;
+  display:flex;flex-direction:column;gap:13px;align-items:flex-end}
+.rail-item{display:flex;align-items:center;gap:9px;cursor:pointer;border:none;background:none;padding:0;
+  font-family:var(--f-body);color:var(--ink-faint);font-size:.72rem;letter-spacing:.28em}
+.rail-item .dot{width:7px;height:7px;border-radius:50%;background:rgba(242,233,216,.22);
+  transition:all .45s ease;flex:none}
+.rail-item .rl{opacity:0;transform:translateX(6px);transition:all .45s ease}
+.rail-item:hover .rl{opacity:1;transform:none;color:var(--ink-dim)}
+.rail-item.on .dot{background:var(--accent);box-shadow:0 0 10px rgba(255,184,77,.75);transform:scale(1.25)}
+.rail-item.on .rl{opacity:1;transform:none;color:var(--accent)}
+@media (max-width:820px){#rail{display:none}}
+
+/* ── 场景 ── */
+.scene{position:relative;z-index:3;min-height:100vh;min-height:100svh;display:flex;align-items:center;
+  padding:13vh 7vw 15vh}
+.panel{position:relative;max-width:36em;padding:2.6em 2.8em 2.8em;border-radius:22px;
+  background:linear-gradient(160deg,rgba(12,17,38,.62),rgba(9,12,30,.46));
+  border:1px solid rgba(255,255,255,.09);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  box-shadow:0 24px 70px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.05);
+  overflow:hidden}
+.panel::before,.panel::after{content:"";position:absolute;width:20px;height:20px;pointer-events:none}
+.panel::before{top:12px;left:12px;border-top:2px solid var(--accent-soft);border-left:2px solid var(--accent-soft)}
+.panel::after{bottom:12px;right:12px;border-bottom:2px solid var(--accent-soft);border-right:2px solid var(--accent-soft)}
+.scene.center{justify-content:center;text-align:center}
+.scene.center .panel{display:flex;flex-direction:column;align-items:center}
+.scene.left{justify-content:flex-start}
+.scene.right{justify-content:flex-end}
+.pair{display:grid;grid-template-columns:1.25fr 1fr;gap:2.4em;align-items:center;
+  width:min(58em,88vw);margin:0 auto}
+.pair>.panel{max-width:none}
+#mountain{align-items:start}
+@media (max-width:860px){.pair{grid-template-columns:1fr;gap:1.5em;width:min(38em,92vw)}}
+
+/* ── 场景水印（场景层，不再被面板裁剪） ── */
+.wm{position:absolute;font-family:var(--f-disp);line-height:1;font-size:clamp(6.5rem,15vw,11.5rem);
+  opacity:.032;pointer-events:none;user-select:none;z-index:1;white-space:nowrap}
+.scene.left .wm,.scene.pair .wm{right:2.5vw;bottom:8vh}
+.scene.right .wm{left:2.5vw;bottom:8vh}
+.scene.center .wm{right:5vw;top:7vh}
+@media (max-width:900px){.wm{font-size:5rem;right:2vw;bottom:5vh;top:auto}}
+
+/* 场景专属辉光 */
+#intro .panel{box-shadow:0 24px 70px rgba(0,0,0,.4),0 0 130px rgba(126,200,255,.06)}
+#night .panel,#ending .panel{box-shadow:0 24px 70px rgba(0,0,0,.4),0 0 130px rgba(255,200,90,.08)}
+#mountain .panel{box-shadow:0 24px 70px rgba(0,0,0,.4),0 0 110px rgba(143,214,148,.05)}
+
+/* ── 文字 ── */
+.chapter{font-size:.78rem;letter-spacing:.44em;color:var(--accent);margin-bottom:1.25em;font-weight:400}
+.chapter::before,.chapter::after{content:"—";color:var(--ink-faint);margin:0 .55em}
+.scene-title{font-family:var(--f-disp);font-size:clamp(1.9rem,5.4vw,2.9rem);line-height:1.25;
+  margin-bottom:.9em;font-weight:400;letter-spacing:.06em;text-wrap:balance;position:relative;padding-bottom:.36em}
+.scene-title::after{content:"";position:absolute;left:0;bottom:0;width:3.4em;height:2px;border-radius:2px;
+  background:linear-gradient(90deg,var(--accent),rgba(255,184,77,0))}
+.title{font-size:clamp(2.9rem,10.5vw,6.2rem);line-height:1.1;margin-bottom:.32em}
+.title span{display:inline-block;opacity:0;transform:translateY(26px) rotate(2deg);
+  animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+.sub{font-size:clamp(.95rem,2.4vw,1.12rem);color:var(--ink-dim);line-height:2.15;letter-spacing:.05em}
+.quote{font-size:clamp(1.08rem,2.9vw,1.5rem);line-height:2.12;letter-spacing:.055em;
+  text-align:justify;text-align-last:left}
+.scene.center .quote{text-align:center;text-align-last:center}
+.quote .q{margin:1em 0}
+.quote .q:first-child{margin-top:.2em}
+.q.big{font-size:1.22em;color:var(--c-yellow)}
+.q.big .ch{display:inline-block;opacity:0}
+.rv.in .q.big .ch{animation:charin .8s ease forwards}
+@keyframes charin{from{opacity:0;transform:translateY(.32em)}to{opacity:1;transform:none}}
+.mark{background-image:linear-gradient(180deg,transparent 58%,rgba(255,184,77,.36) 58%);
+  background-repeat:no-repeat;background-size:100% 100%;
+  padding:0 .08em;border-radius:2px}
+.mark.g{background-image:linear-gradient(180deg,transparent 58%,rgba(143,214,148,.3) 58%)}
+.mark.b{background-image:linear-gradient(180deg,transparent 58%,rgba(126,200,255,.3) 58%)}
+.mark.p{background-image:linear-gradient(180deg,transparent 58%,rgba(255,179,198,.32) 58%)}
+.mark.r{background-image:linear-gradient(180deg,transparent 58%,rgba(255,107,94,.3) 58%)}
+.rv.in .mark{animation:markin 1.1s cubic-bezier(.4,.1,.2,1) .45s forwards}
+@keyframes markin{from{background-size:0% 100%}to{background-size:100% 100%}}
+.caption{margin-top:1.1em;font-size:.92rem;color:var(--ink-faint);letter-spacing:.2em}
+.note{margin-top:1.6em;font-size:.9rem;color:var(--ink-faint);letter-spacing:.2em}
+.subnote{margin-top:1.1em;font-size:.74rem;color:var(--ink-faint);letter-spacing:.24em}
+.vtext{position:absolute;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;
+  text-orientation:upright;letter-spacing:.42em;font-size:1rem;line-height:2;
+  color:rgba(242,233,216,.4);pointer-events:none;user-select:none}
+.scene.left>.vtext{left:3.5vw}
+.scene.right>.vtext{right:3.5vw}
+.scene.center>.vtext{left:5vw}
+.vtext.v2{position:static;writing-mode:horizontal-tb;letter-spacing:.2em;font-size:.88rem;
+  color:var(--ink-faint);margin-top:1.6em;transform:none}
+@media (max-width:900px){.vtext{display:none}}
+
+/* ── 浮现 ── */
+.rv{opacity:0;transform:translateY(24px) scale(.985);transition:opacity 1.05s cubic-bezier(.2,.6,.2,1),transform 1.05s cubic-bezier(.2,.6,.2,1)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.12s}.rv.d2{transition-delay:.24s}.rv.d3{transition-delay:.36s}
+.rv.d4{transition-delay:.48s}.rv.d5{transition-delay:.6s}.rv.d6{transition-delay:.72s}
+.rv.d7{transition-delay:.84s}.rv.d8{transition-delay:.96s}
+
+/* 开场提示（与浮现解耦，独立淡入） */
+.hint{opacity:0;animation:hintin 1.2s ease .9s forwards,blink 2.6s ease-in-out 2.3s infinite}
+.chevron{opacity:0;animation:hintin 1.2s ease 1.05s forwards,drop 1.8s ease-in-out 2.5s infinite}
+@keyframes hintin{to{opacity:1}}
+@keyframes blink{0%,100%{opacity:.35}50%{opacity:1}}
+@keyframes drop{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(9px);opacity:1}}
+
+/* ── 插图通用 ── */
+.fig{margin:1.3em 0 .5em;display:flex;justify-content:center}
+.fig svg{width:min(250px,64vw);height:auto;overflow:visible}
+.pair .fig svg{width:min(310px,36vw)}
+.inline-fig{width:auto!important;margin:0!important}
+@media (max-width:860px){.pair .fig svg{width:min(260px,64vw)}}
+
+/* 描线动画 */
+.line-draw{fill:none;stroke-linecap:round;stroke-linejoin:round;
+  stroke-dasharray:900;stroke-dashoffset:900}
+.rv.in .line-draw{animation:draw 3.4s cubic-bezier(.3,.6,.3,1) .25s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fadein{to{opacity:1}}
+
+/* 腮红 */
+.blush{fill:var(--c-pink);opacity:0}
+.rv.in .blush{animation:fadein 1s ease 1.7s forwards}
+.rv.in .blush.b2{animation-delay:1.9s}
+
+/* 墨渍 */
+.blot{animation:blot 2.6s cubic-bezier(.3,.8,.3,1) .3s forwards;transform-origin:50% 50%}
+@keyframes blot{from{transform:scale(.15);opacity:0}55%{opacity:1}to{transform:scale(1);opacity:1}}
+.inkdrop{animation:inkdrop 2.8s ease-in 1.4s infinite}
+@keyframes inkdrop{0%{transform:translateY(0) scaleX(1);opacity:0}8%{opacity:1}
+  70%{transform:translateY(150px) scaleX(.5);opacity:.9}100%{transform:translateY(170px) scaleX(.5);opacity:0}}
+.castle-fade{opacity:0}
+.rv.in .castle-fade{animation:fadein 2.4s ease .9s forwards}
+.flag{transform-box:fill-box;transform-origin:0% 50%;animation:flagwave 3.4s ease-in-out 1.6s infinite}
+.flag.f2{animation-delay:.9s}
+@keyframes flagwave{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(10deg)}}
+
+/* 沙地猫 */
+.cat-eye{fill:var(--c-red);opacity:0}
+.rv.in .cat-eye{animation:fadein 1s ease 1.1s forwards}
+
+/* 酒窝 */
+.f-dimple{fill:var(--c-pink);opacity:0;transform-origin:50% 50%;transform-box:fill-box}
+.rv.in .f-dimple{animation:dimple 1s cubic-bezier(.3,1.6,.4,1) 1s forwards}
+.rv.in .f-dimple.d2{animation-delay:1.35s}
+@keyframes dimple{0%{opacity:0;transform:scale(0)}70%{opacity:1;transform:scale(1.35)}100%{opacity:1;transform:scale(1)}}
+
+/* 草帽与溪 */
+.hat{animation:hatbob 3.2s ease-in-out infinite;transform-origin:50% 80%}
+@keyframes hatbob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-5px) rotate(4deg)}}
+.water{stroke:var(--c-blue);stroke-dasharray:34 22;animation:waterflow 7s linear infinite}
+.water.w2{stroke-dasharray:26 18;animation-duration:9.5s;animation-delay:.6s}
+@keyframes waterflow{to{stroke-dashoffset:-112}}
+.swim{animation:swim 4.4s ease-in-out infinite}
+.swim.s2{animation-delay:1.3s}
+@keyframes swim{0%,100%{transform:translateX(0)}50%{transform:translateX(7px)}}
+.shrimp{stroke:var(--c-red);opacity:0}
+.rv.in .shrimp{animation:fadein 1s ease 1.3s forwards}
+.bubble{fill:rgba(126,200,255,.4);opacity:0}
+.rv.in .bubble{animation:bub 2.6s ease-in 1.6s infinite}
+@keyframes bub{0%{transform:translateY(0);opacity:0}12%{opacity:1}100%{transform:translateY(-26px);opacity:0}}
+
+/* 书包 */
+.stitch{fill:none;stroke:rgba(255,224,138,.4);stroke-width:1.2;stroke-dasharray:5 4;stroke-linecap:round}
+.bag-body{fill:none;stroke:var(--c-yellow);stroke-width:3;stroke-linecap:round}
+.bag-line{fill:none;stroke:var(--c-yellow);stroke-width:2.4;stroke-linecap:round}
+.patch{fill:rgba(255,224,138,.14);stroke:rgba(255,224,138,.5);stroke-width:1.4}
+.patch-x{fill:none;stroke:rgba(255,224,138,.5);stroke-width:1.3;stroke-linecap:round}
+.paper{fill:rgba(242,233,216,.13);stroke:rgba(242,233,216,.4);stroke-width:1.4}
+.paper-text{font-family:var(--f-body);font-size:9.5px;fill:var(--ink-dim);letter-spacing:.1em}
+.paper-fall{animation:paperfall 3s ease-in 1s infinite}
+@keyframes paperfall{
+  0%{transform:translate(0,-6px) rotate(0);opacity:0}
+  10%{opacity:1}
+  100%{transform:translate(18px,52px) rotate(30deg);opacity:0}}
+
+/* 筛子 */
+.sieve-hole{fill:rgba(242,233,216,.26)}
+.sieve-line{fill:none;stroke:var(--c-blue);stroke-width:2.6;stroke-linecap:round}
+.sieve-rim{fill:none;stroke:var(--c-blue);stroke-width:3.4;stroke-linecap:round}
+.sieve-sway{animation:sieve-sway 5.5s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 92%}
+@keyframes sieve-sway{0%,100%{transform:rotate(-1.1deg)}50%{transform:rotate(1.3deg)}}
+.fig-sieve{position:relative}
+.dot{position:absolute;width:7px;height:7px;border-radius:50%;opacity:0;animation:fall linear infinite}
+@keyframes fall{0%{transform:translateY(0);opacity:0}15%{opacity:.95}100%{transform:translateY(76px);opacity:0}}
+.drift{position:absolute;width:5px;height:5px;border-radius:50%;opacity:0;animation:drift linear infinite}
+@keyframes drift{0%{transform:translate(0,0);opacity:0}20%{opacity:.8}
+  100%{transform:translate(56px,-84px);opacity:0}}
+
+/* 橱窗与街口 */
+.toy-win{fill:rgba(126,200,255,.05);stroke:rgba(126,200,255,.5);stroke-width:2.2}
+.win-sill{fill:none;stroke:rgba(126,200,255,.35);stroke-width:2;stroke-linecap:round}
+.toy{fill:none;stroke:var(--c-pink);stroke-width:2.2;stroke-linecap:round;opacity:0}
+.rv.in .toy{animation:fadein 1.8s ease .7s forwards}
+.toy.b{stroke:var(--c-blue)}.toy.g{stroke:var(--c-green)}.toy.y{stroke:var(--c-yellow)}
+.floaty{animation:floaty 3.6s ease-in-out infinite}
+.floaty.f2{animation-delay:1.1s}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-3.5px)}}
+.shine{stroke:rgba(255,255,255,.15);stroke-width:9;stroke-linecap:round;opacity:0}
+.rv.in .shine{animation:shinesweep 5s ease-in-out 1.8s infinite}
+@keyframes shinesweep{0%,55%{opacity:0;transform:translateX(-70px)}72%{opacity:1}100%{opacity:0;transform:translateX(70px)}}
+.lamp-glow{opacity:0}
+.rv.in .lamp-glow{animation:lamppulse 3.4s ease-in-out 1s infinite}
+@keyframes lamppulse{0%,100%{opacity:.85}50%{opacity:.55}}
+.child-fig{opacity:0}
+.rv.in .child-fig{animation:fadein 2.6s ease 1.5s forwards}
+.road{fill:none;stroke:rgba(242,233,216,.22);stroke-width:1.6}
+
+/* 山与牵牛花 */
+.hill{fill:rgba(126,200,255,.08)}
+.hill.h2{fill:rgba(185,166,255,.1)}
+.vine{fill:none;stroke:var(--c-green);stroke-width:2.6;stroke-linecap:round;
+  stroke-dasharray:700;stroke-dashoffset:700}
+.rv.in .vine{animation:draw 2.6s cubic-bezier(.3,.6,.3,1) .25s forwards}
+.sway-g{transform-box:fill-box;transform-origin:50% 100%;animation:sway 6.5s ease-in-out 2.4s infinite}
+@keyframes sway{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.8deg)}}
+.vleaf{opacity:0;transform-box:fill-box;transform-origin:100% 100%}
+.rv.in .vleaf{animation:leafgrow 1.6s cubic-bezier(.3,.9,.3,1) 1s forwards}
+.rv.in .vleaf.l2{animation-delay:1.4s}
+@keyframes leafgrow{from{opacity:0;transform:scale(.1) rotate(-12deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+.corolla{opacity:0;transform-box:fill-box;transform-origin:50% 100%}
+.rv.in .corolla{animation:bloom2 1.7s cubic-bezier(.2,1.4,.35,1) .9s forwards}
+@keyframes bloom2{0%{opacity:0;transform:scale(.12) rotate(-20deg)}65%{opacity:1;transform:scale(1.08) rotate(2deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
+.calyx{opacity:0}
+.rv.in .calyx{animation:fadein .8s ease 1.3s forwards}
+.tube{transform-box:fill-box;transform-origin:50% 100%}
+.petal{opacity:0;transform-box:fill-box;transform-origin:50% 100%}
+.rv.in .petal{animation:petalin 1s cubic-bezier(.2,1.3,.4,1) forwards}
+.rv.in .petal.p1{animation-delay:1s}.rv.in .petal.p2{animation-delay:1.12s}
+.rv.in .petal.p3{animation-delay:1.24s}.rv.in .petal.p4{animation-delay:1.38s}
+.rv.in .petal.p5{animation-delay:1.5s}
+@keyframes petalin{from{opacity:0;transform:scale(.3) rotate(-18deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+.stamen{opacity:0}
+.rv.in .stamen{animation:fadein .6s ease 1.9s forwards}
+.berry-fall{animation:berryfall 3s ease-in 1.8s infinite}
+@keyframes berryfall{0%{transform:translate(0,-2px);opacity:0}10%{opacity:1}
+  100%{transform:translate(6px,54px);opacity:0}}
+.lips{opacity:0}
+.rv.in .lips{animation:fadein 1s ease 2s forwards}
+
+/* 夜来香 */
+.vline{fill:none;stroke:var(--c-green);stroke-width:2.2;stroke-linecap:round}
+.vleaf.y1,.vleaf.y2{transform-origin:100% 100%}
+.rv.in .vleaf.y1{animation-delay:1.2s}
+.rv.in .vleaf.y2{animation-delay:1.6s}
+.ylx-bloom{opacity:0;transform-box:fill-box;transform-origin:50% 100%}
+.rv.in .ylx-bloom{animation:ylxin 1.4s ease .9s forwards,ylxbreath 4.5s ease-in-out 2.4s infinite}
+@keyframes ylxin{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:scale(1)}}
+@keyframes ylxbreath{0%,100%{opacity:.5}50%{opacity:1}}
+.ylx-glow{animation:ylxglow 4.5s ease-in-out 2.4s infinite}
+@keyframes ylxglow{0%,100%{opacity:.5}50%{opacity:1}}
+.ylx-petal{fill:rgba(255,255,255,.94)}
+.ylx-core{animation:corepulse 1.7s ease-in-out 2s infinite}
+@keyframes corepulse{0%,100%{opacity:.4;transform:scale(1)}50%{opacity:1;transform:scale(1.25)}}
+.ylx-core{transform-box:fill-box;transform-origin:50% 50%}
+
+/* 萤火虫罐 */
+.jar-body{fill:rgba(126,200,255,.045);stroke:rgba(126,200,255,.4);stroke-width:2.2}
+.jar-rim{fill:none;stroke:rgba(126,200,255,.55);stroke-width:2.4}
+.jar-shine{stroke:rgba(255,255,255,.18);stroke-width:6;stroke-linecap:round}
+.fly{opacity:0;animation:flyflicker 2.6s ease-in-out infinite}
+.fly.f2{animation-delay:.7s}.fly.f3{animation-delay:1.3s}
+.fly.f4{animation-delay:.4s}.fly.f5{animation-delay:1.8s}
+@keyframes flyflicker{0%,100%{opacity:0}30%{opacity:1}60%{opacity:.35}80%{opacity:.9}}
+.jar-glow{position:absolute;inset:auto 0 0 0;height:70%;border-radius:50%;
+  background:radial-gradient(50% 60% at 50% 78%, rgba(255,200,90,.16), transparent 70%);
+  pointer-events:none;animation:jarbreath 4s ease-in-out infinite}
+@keyframes jarbreath{0%,100%{opacity:.7}50%{opacity:1}}
+
+/* ── 尾声仪式 ── */
+.ritual{margin-top:1.9em;width:100%;max-width:27em;display:flex;flex-direction:column;gap:.85em;align-items:center}
+.ritual-label{font-size:.92rem;color:var(--ink-dim);letter-spacing:.16em}
+#gift{width:100%;padding:.9em 1.1em;font-size:1rem;text-align:center;color:var(--ink);
+  background:rgba(255,255,255,.05);border:1.6px dashed rgba(255,184,77,.55);border-radius:12px;
+  font-family:inherit;outline:none;transition:border-color .3s, box-shadow .3s}
+#gift::placeholder{color:var(--ink-faint)}
+#gift:focus{border-color:var(--accent);box-shadow:0 0 0 4px rgba(255,184,77,.12)}
+.btn{font-family:inherit;font-size:.95rem;letter-spacing:.18em;color:#1a1206;cursor:pointer;
+  background:linear-gradient(180deg,#ffd98a,var(--accent));border:none;border-radius:999px;
+  padding:.74em 2em;transition:transform .2s, box-shadow .2s;box-shadow:0 6px 18px rgba(255,184,77,.28)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(255,184,77,.42)}
+.btn:active{transform:translateY(0)}
+.btn.ghost{background:transparent;color:var(--ink-dim);border:1.4px solid rgba(242,233,216,.3);box-shadow:none}
+.btn.ghost:hover{color:var(--ink);border-color:var(--ink-dim)}
+#ritualMsg{margin-top:.4em;font-size:1rem;color:var(--c-green);letter-spacing:.06em;min-height:1.6em;opacity:0;transition:opacity .8s}
+#ritualMsg.show{opacity:1}
+#egretZone{margin-top:1.7em;display:none;flex-direction:column;align-items:center;gap:1.2em}
+#egretZone.show{display:flex}
+#finalQuote{font-size:clamp(1.04rem,2.7vw,1.34rem);line-height:2.05;max-width:25em;opacity:0;transition:opacity 1.8s ease 1s}
+#finalQuote.show{opacity:1}
+.shake{animation:shake .4s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+
+/* ── 页脚 ── */
+footer{position:relative;z-index:3;text-align:center;padding:2.4em 1em 3.6em;
+  font-size:.76rem;color:var(--ink-faint);letter-spacing:.26em}
+footer::before{content:"";display:block;width:min(200px,40vw);height:1px;margin:0 auto 1.8em;
+  background:linear-gradient(90deg,transparent,rgba(255,184,77,.4),transparent)}
+
+/* ── 宽屏排版 ── */
+@media (min-width:1280px){
+  .scene{padding:14vh 8vw 16vh}
+  .panel{padding:3.1em 3.4em 3.3em;border-radius:26px}
+  .pair{width:min(62em,84vw);gap:3.2em}
+  .quote{font-size:clamp(1.15rem,2.3vw,1.6rem)}
+  .scene-title{font-size:clamp(2.1rem,4.6vw,3.15rem)}
+  .chapter{font-size:.8rem}
+  .pair .fig svg{width:min(330px,32vw)}
+}
+
+@media (max-width:640px){
+  .scene{padding:11vh 5vw 13vh}
+  .panel{padding:2em 1.5em 2.1em}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}
+  .rv{opacity:1;transform:none}
+}
+
+</style>
+</head>
+<body>
+
+<canvas id="sky"></canvas>
+<div class="vignette"></div>
+<div class="grain"></div>
+<div id="progress"></div>
+
+<button id="sndBtn" class="snd-btn" aria-label="声音开关" title="声音">🔇</button>
+
+<nav id="rail" aria-label="章节"></nav>
+
+<!-- ══════════ 序 · 墨 ══════════ -->
+<section class="scene center" id="intro" data-scene="intro">
+  <span class="wm">童</span>
+  <div class="vtext">回忆像泼翻在纸上的墨，浸洇开来，想收拾都来不及</div>
+  <div class="panel">
+    <p class="chapter rv">序 · 墨</p>
+    <h1 class="title font-display" id="mainTitle">与童年相约</h1>
+    <p class="sub rv d2">那是比猎户星座还远的概念，<br>是颇具卡通趣味的故事布景。<br>它的名字，叫童年。</p>
+    <div class="fig rv d4" style="margin-top:1.8em">
+      <svg width="300" height="170" viewBox="0 0 300 170" aria-hidden="true">
+        <g class="castle-fade" fill="rgba(126,200,255,.10)" stroke="rgba(126,200,255,.22)" stroke-width="1.4">
+          <path d="M 22 148 L 22 96 L 44 96 L 44 76 L 52 76 L 52 96 L 66 96 L 66 62 L 74 62 L 74 96 L 88 96 L 88 84 L 100 84 L 100 96 L 116 96 L 116 148 Z"/>
+          <path d="M 138 148 L 138 116 L 154 116 L 154 148 Z"/>
+          <path d="M 172 148 L 172 102 L 192 102 L 192 88 L 200 88 L 200 102 L 214 102 L 214 148 Z"/>
+        </g>
+        <g class="flag"><path d="M 74 62 L 92 56 L 74 50 Z" fill="rgba(126,200,255,.3)"/></g>
+        <g class="flag f2"><path d="M 200 88 L 216 83 L 200 78 Z" fill="rgba(255,179,198,.28)"/></g>
+        <g>
+          <circle class="blot" cx="230" cy="88" r="26" fill="rgba(20,26,58,.92)"/>
+          <circle class="blot" cx="236" cy="96" r="16" fill="rgba(16,21,48,.95)" style="animation-delay:.5s"/>
+          <circle class="blot" cx="222" cy="80" r="9" fill="rgba(24,30,66,.9)" style="animation-delay:.8s"/>
+          <path class="inkdrop" d="M 258 100 q 2 14 0 26" stroke="rgba(20,26,58,.85)" stroke-width="7" stroke-linecap="round" fill="none"/>
+          <path class="inkdrop" d="M 246 118 q 1 10 0 20" stroke="rgba(16,21,48,.8)" stroke-width="4" stroke-linecap="round" fill="none" style="animation-delay:.7s"/>
+        </g>
+      </svg>
+    </div>
+    <div class="quote" style="margin-top:1.4em">
+      <p class="q rv d5" style="font-size:.98em;color:var(--ink-dim)">不小心一脚踏入童话书里的城堡，<br>回忆像泼翻在纸上的墨，<span class="mark">浸洇开来</span>，<br>想收拾都来不及，<br><span class="q big">日子好像就这样回来了。</span></p>
+    </div>
+    <p class="hint" style="margin-top:2.1em;font-size:.9rem;color:var(--ink-faint);letter-spacing:.32em">轻轻往下滚动，走进故事</p>
+    <p class="subnote rv d8">声音会在第一次滑动 / 触摸时响起 · 右上角可静音</p>
+    <div class="chevron">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(242,233,216,.55)" stroke-width="2" stroke-linecap="round"><path d="M5 9l7 7 7-7"/></svg>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 壹 · 沙地上 ══════════ -->
+<section class="scene left" id="sand" data-scene="sand">
+  <span class="wm">野</span>
+  <div class="panel">
+    <p class="chapter rv">壹 · 白昼</p>
+    <h2 class="scene-title rv d1">沙地上</h2>
+    <p class="caption rv d2"><span style="color:var(--c-red)">❄</span>&nbsp;那几个疯得大汗淋漓的冬季&nbsp;<span style="color:var(--c-yellow)">☀</span>&nbsp;那几个晒得油黑发亮的夏季</p>
+    <div class="quote">
+      <p class="q rv d3">可以肆无忌惮地在沙地上<span class="mark r">撒尿</span>，<br>怎么看怎么像<span class="mark r">画了一只猫</span>。</p>
+    </div>
+    <div class="fig rv d4"><svg viewBox="0 0 220 130" aria-hidden="true">
+      <path class="line-draw" stroke="var(--c-red)" stroke-width="2.6" d="M 34 84 C 12 90, 8 62, 30 54 M 46 74 C 62 98, 132 96, 158 70 M 46 74 C 56 42, 92 34, 116 42"/>
+      <path class="line-draw" stroke="var(--c-red)" stroke-width="2.6" d="M 136 30 L 141 14 L 151 24 M 158 24 L 168 10 L 173 24"/>
+      <circle class="line-draw" stroke="var(--c-red)" stroke-width="2.6" cx="154" cy="44" r="17"/>
+      <circle class="cat-eye" cx="160" cy="42" r="2.6"/>
+      <path class="line-draw" stroke="var(--c-red)" stroke-width="2.6" d="M 120 44 L 108 48 M 122 52 L 110 58 M 130 62 L 120 70"/>
+      <path class="line-draw" stroke="var(--c-red)" stroke-width="2.6" d="M 132 66 C 140 72, 148 70, 152 62"/>
+      <path class="line-draw" stroke="var(--c-red)" stroke-width="2.4" d="M 149 52 Q 154 56 159 52"/>
+      <circle class="blush" cx="145" cy="52" r="3.6"/>
+      <circle class="blush b2" cx="163" cy="52" r="3.6"/>
+    </svg></div>
+    <div class="pair inline-fig" style="grid-template-columns:auto 1fr;gap:1.2em;align-items:center;max-width:none;margin-top:.5em">
+      <div class="fig rv d5" style="margin:0"><svg viewBox="0 0 90 90" aria-hidden="true" style="width:min(92px,30vw)">
+        <circle class="line-draw" stroke="var(--c-yellow)" stroke-width="2.6" cx="45" cy="45" r="30"/>
+        <path class="line-draw" stroke="var(--c-yellow)" stroke-width="2.6" d="M 20 30 L 14 18 M 70 30 L 76 18"/>
+        <circle class="f-dimple" cx="35" cy="50" r="4.6"/>
+        <circle class="f-dimple d2" cx="55" cy="50" r="4.6"/>
+        <path class="line-draw" stroke="var(--c-yellow)" stroke-width="2.6" d="M 33 62 Q 45 70 57 62"/>
+        <circle class="blush" cx="28" cy="56" r="3.2"/>
+        <circle class="blush b2" cx="62" cy="56" r="3.2"/>
+      </svg></div>
+      <div class="quote">
+        <p class="q rv d5" style="margin:0;font-size:.92em;color:var(--ink-dim)">用蜡笔画小人儿，<br>不会画酒窝，<br>就用<span class="mark p">小指戳两个洞</span>。</p>
+      </div>
+    </div>
+    <div class="quote" style="margin-top:1em">
+      <p class="q rv d6">一件芝麻小事，就能乐个小半天，<br>乐得像只<span class="mark p">欢蹦乱跳的小狗</span>；</p>
+      <p class="q rv d7">一件芝麻小事，也能哭个<span class="mark b">天昏地暗</span>，忘乎所以。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 贰 · 树与溪 ══════════ -->
+<section class="scene right" id="stream" data-scene="stream">
+  <span class="wm">溪</span>
+  <div class="vtext">树不高，爬上去一样有新天地</div>
+  <div class="panel">
+    <p class="chapter rv">贰 · 白昼</p>
+    <h2 class="scene-title rv d1">树与溪</h2>
+    <div class="quote">
+      <p class="q rv d2">树不高，<br>爬上去一样有<span class="mark g">新天地</span>，<br>四处张望，<span class="q big">成就感很高</span>。</p>
+    </div>
+    <div class="fig rv d4"><svg viewBox="0 0 260 120" aria-hidden="true">
+      <path class="water w1" fill="none" stroke-width="3" stroke-linecap="round" d="M 10 74 q 20 -7 40 0 t 40 0 t 40 0 t 40 0 t 40 0 t 40 0"/>
+      <path class="water w2" fill="none" stroke-width="1.6" stroke-linecap="round" opacity=".55" d="M 24 88 q 20 -6 40 0 t 40 0 t 40 0 t 40 0 t 40 0 t 40 0"/>
+      <g class="hat">
+        <ellipse cx="150" cy="44" rx="44" ry="9" fill="rgba(242,233,216,.16)" stroke="rgba(242,233,216,.55)" stroke-width="2.4"/>
+        <path d="M 122 42 Q 124 24 150 22 Q 176 24 178 42 Z" fill="rgba(242,233,216,.12)" stroke="rgba(242,233,216,.55)" stroke-width="2.4"/>
+        <path d="M 128 34 Q 150 38 172 34 M 130 40 Q 150 44 170 40" stroke="rgba(242,233,216,.4)" stroke-width="1.4" fill="none"/>
+      </g>
+      <g class="swim s1"><path class="shrimp" stroke-width="2.2" stroke-linecap="round" fill="none" d="M 84 80 q 7 -6 14 0 q 7 6 14 0"/></g>
+      <g class="swim s2"><path class="shrimp" stroke-width="2.2" stroke-linecap="round" fill="none" d="M 196 84 q 6 -5 12 0 q 6 5 12 0"/></g>
+      <circle class="bubble" cx="170" cy="58" r="3.4"/>
+      <circle class="bubble" cx="180" cy="48" r="2.4" style="animation-delay:1.1s"/>
+      <circle class="bubble" cx="162" cy="42" r="2" style="animation-delay:1.9s"/>
+    </svg></div>
+    <div class="quote">
+      <p class="q rv d5">溪不大，用<span class="mark g">草帽沥小虾</span>，<br>这小溪，<br>就刚好容得下<span class="mark p">一个小孩的淘气</span>。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 叁 · 书包 ══════════ -->
+<section class="scene center" id="bag" data-scene="bag">
+  <span class="wm">书</span>
+  <div class="panel">
+    <p class="chapter rv">叁 · 书包</p>
+    <div class="fig rv d1" style="margin-bottom:.2em">
+      <svg width="180" height="130" viewBox="0 0 180 130" aria-hidden="true">
+        <path class="stitch" d="M 26 62 L 26 110 Q 26 116 32 116 L 148 116 Q 154 116 154 110 L 154 62"/>
+        <path class="bag-body" d="M 22 62 L 22 110 Q 22 118 30 118 L 150 118 Q 158 118 158 110 L 158 62 Z"/>
+        <path class="bag-line" d="M 22 62 Q 90 48 158 62"/>
+        <path class="bag-line" d="M 52 60 L 52 28 Q 52 22 60 22 L 120 22 Q 128 22 128 28 L 128 60"/>
+        <path class="bag-line" d="M 60 46 L 120 46"/>
+        <path class="bag-line" d="M 46 66 Q 50 74 46 80 M 134 66 Q 130 74 134 80"/>
+        <path class="bag-line" d="M 70 98 Q 90 110 110 98"/>
+        <rect class="patch" x="104" y="84" width="20" height="16" rx="3"/>
+        <path class="patch-x" d="M 110 90 L 118 94 M 118 90 L 110 94"/>
+        <g class="paper-fall">
+          <rect class="paper" x="124" y="4" width="40" height="28" rx="3"/>
+          <text class="paper-text" x="134" y="16">早一年</text>
+          <text class="paper-text" x="134" y="27">成为大人</text>
+        </g>
+      </svg>
+    </div>
+    <div class="quote">
+      <p class="q rv d2">直到<span class="mark">婆婆交给我一个书包</span>，<br>无忧无虑的童年，即告结束。</p>
+      <p class="q rv d3">当时只知道书包很好看——<br>提早一年上学，<br>就是<span class="mark g">早一年成为大人</span>，好开心。</p>
+      <p class="q big rv d4">怎么就没想到，<br>如果多给我一年的童年，不更好？</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 肆 · 筛子 ══════════ -->
+<section class="scene pair" id="sieve" data-scene="sieve">
+  <span class="wm">岁</span>
+  <div class="panel">
+    <p class="chapter rv">肆 · 岁月</p>
+    <h2 class="scene-title rv d1">像筛子</h2>
+    <div class="fig fig-sieve rv d2">
+      <svg class="sieve-sway" width="230" height="110" viewBox="0 0 230 110" aria-hidden="true">
+        <path class="sieve-line" d="M 20 30 L 210 30 L 210 62 Q 210 96 115 96 Q 20 96 20 62 Z"/>
+        <path class="sieve-rim" d="M 20 30 L 210 30"/>
+        <circle class="sieve-hole" cx="48" cy="44" r="4"/><circle class="sieve-hole" cx="76" cy="42" r="4"/>
+        <circle class="sieve-hole" cx="104" cy="44" r="4"/><circle class="sieve-hole" cx="132" cy="42" r="4"/>
+        <circle class="sieve-hole" cx="160" cy="44" r="4"/><circle class="sieve-hole" cx="188" cy="42" r="4"/>
+        <circle class="sieve-hole" cx="62" cy="64" r="4"/><circle class="sieve-hole" cx="90" cy="62" r="4"/>
+        <circle class="sieve-hole" cx="118" cy="64" r="4"/><circle class="sieve-hole" cx="146" cy="62" r="4"/>
+        <circle class="sieve-hole" cx="174" cy="64" r="4"/>
+      </svg>
+      <span class="dot" style="left:24%;background:var(--c-red);animation-duration:2.2s"></span>
+      <span class="dot" style="left:43%;background:var(--c-yellow);animation-duration:3.1s;animation-delay:.6s"></span>
+      <span class="dot" style="left:62%;background:var(--c-green);animation-duration:2.7s;animation-delay:.3s"></span>
+      <span class="dot" style="left:77%;background:var(--c-blue);animation-duration:3.6s;animation-delay:1s"></span>
+      <span class="drift" style="left:35%;background:var(--c-pink);animation-duration:4.4s;animation-delay:.4s"></span>
+      <span class="drift" style="left:68%;background:var(--c-purple);animation-duration:5s;animation-delay:1.3s"></span>
+    </div>
+    <div class="quote">
+      <p class="q rv d3">岁月像筛子，<br>把童年筛得<span class="mark b">流离失所</span>。</p>
+      <p class="q rv d4">往事被挤压、浓缩成符号，<br>搁置在记忆的夹层里，像<span class="mark">缓释胶囊</span>，<br>一点一滴，把一生都匀上<span class="mark p">天真的色彩</span>。</p>
+    </div>
+  </div>
+  <div class="panel">
+    <p class="chapter rv">橱窗 · 街口</p>
+    <div class="fig rv d1" style="margin-top:0">
+      <svg width="300" height="150" viewBox="0 0 300 150" aria-hidden="true">
+        <rect class="toy-win" x="8" y="8" width="128" height="134" rx="10"/>
+        <path class="win-sill" d="M 4 146 L 140 146"/>
+        <g class="shine"><path d="M 26 12 L 26 138"/></g>
+        <g class="floaty f1"><g class="toy y"><rect x="22" y="96" width="32" height="26" rx="3"/><rect x="26" y="100" width="9" height="9" rx="2"/><rect x="40" y="100" width="9" height="9" rx="2"/></g></g>
+        <g class="floaty f2"><g class="toy b"><path d="M 86 122 Q 74 96 86 82 Q 98 96 86 122 Z"/><path d="M 86 82 L 86 54 M 86 58 L 100 50 M 86 58 L 72 50"/></g></g>
+        <path class="road" d="M 158 150 L 168 92 M 300 150 L 262 92"/>
+        <path class="road" d="M 176 150 L 196 104 M 300 150 L 272 104" opacity=".5"/>
+        <path d="M 196 96 L 196 30" stroke="rgba(242,233,216,.4)" stroke-width="3"/>
+        <path d="M 196 30 Q 210 30 212 40 L 212 46" stroke="rgba(242,233,216,.4)" stroke-width="3" fill="none"/>
+        <path d="M 196 44 Q 206 44 208 48 L 208 52 M 196 44 Q 186 44 184 48 L 184 52" stroke="rgba(242,233,216,.4)" stroke-width="2.4" fill="none"/>
+        <polygon class="lamp-glow" points="196,52 158,148 234,148" fill="url(#lg)"/>
+        <defs><linearGradient id="lg" x1="196" y1="52" x2="196" y2="148" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="rgba(255,205,120,.34)"/><stop offset="1" stop-color="rgba(255,205,120,0)"/></linearGradient></defs>
+        <g class="child-fig">
+          <circle cx="196" cy="118" r="5" fill="rgba(14,18,40,.95)"/>
+          <path d="M 196 123 L 196 138 M 196 127 L 188 136 M 196 127 L 204 136" stroke="rgba(14,18,40,.95)" stroke-width="4" stroke-linecap="round"/>
+        </g>
+      </svg>
+    </div>
+    <div class="quote">
+      <p class="q rv d2">如今，一看见商店里琳琅满目的玩具，<br>就仿佛走过<span class="mark">童年的街巷</span>，<br>有一些<span class="mark g">未曾泯灭的童心</span>，<br>在街口幽然浮现。</p>
+      <p class="q rv d3">我不禁怦然心动，<br>以为会与<span class="mark p">童稚的自己</span>相遇。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 伍 · 山里 ══════════ -->
+<section class="scene pair" id="mountain" data-scene="mountain">
+  <span class="wm">山</span>
+  <div class="panel">
+    <p class="chapter rv">伍 · 假如重来</p>
+    <div class="quote">
+      <p class="q rv d1">假如时间容许我重新来过<br>生命的某个段落，<br>我将<span class="mark">毫不犹豫</span>地选择童年时光。</p>
+      <p class="q rv d2">我只想带上我的<span class="mark">蜡笔、玩伴和好奇心</span>到山里去，<br>呆呆地看着<span class="mark b">天风赶一群云</span>，<br>在众山间放牧。</p>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="fig rv d1" style="margin-top:0"><svg viewBox="0 0 240 160" aria-hidden="true">
+      <defs>
+        <linearGradient id="cg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#ffd3e2"/><stop offset=".55" stop-color="#e79be0"/><stop offset="1" stop-color="#9d6ce0"/>
+        </linearGradient>
+      </defs>
+      <path class="hill" d="M 0 122 Q 46 66 96 116 Q 132 144 172 116 Q 214 88 240 120 L 240 160 L 0 160 Z"/>
+      <path class="hill h2" d="M 0 138 Q 60 98 112 132 Q 158 156 200 130 Q 222 118 240 132 L 240 160 L 0 160 Z"/>
+      <g class="sway-g">
+        <path class="vine" d="M 130 156 C 120 124, 152 112, 140 84 C 134 70, 110 66, 102 50"/>
+        <path class="vine" d="M 140 84 q 16 -4 20 -14 q 5 -11 -5 -13"/>
+        <g class="vleaf"><path d="M 126 118 Q 110 108 116 94 Q 132 98 134 110 Z" fill="rgba(143,214,148,.5)"/></g>
+        <g class="vleaf l2"><path d="M 142 100 Q 158 92 164 104 Q 150 112 142 106 Z" fill="rgba(143,214,148,.42)"/></g>
+        <g class="corolla">
+          <path class="calyx" d="M 96 56 Q 102 60 106 54 Q 100 48 96 56 Z" fill="rgba(143,214,148,.85)"/>
+          <path class="tube" d="M 100 52 Q 94 44 96 32 Q 100 30 104 32 Q 106 44 100 52 Z" fill="url(#cg)" opacity=".92"/>
+          <g class="petals">
+            <path class="petal p1" d="M 96 32 Q 88 22 92 12 Q 100 16 98 26 Z" fill="url(#cg)"/>
+            <path class="petal p2" d="M 100 30 Q 94 18 100 10 Q 108 16 104 26 Z" fill="url(#cg)"/>
+            <path class="petal p3" d="M 104 32 Q 112 22 116 14 Q 120 24 110 30 Z" fill="url(#cg)"/>
+            <path class="petal p4" d="M 96 34 Q 84 30 82 20 Q 92 20 96 30 Z" fill="url(#cg)" opacity=".9"/>
+            <path class="petal p5" d="M 104 34 Q 116 30 118 20 Q 108 20 104 30 Z" fill="url(#cg)" opacity=".9"/>
+          </g>
+          <g class="stamen">
+            <circle cx="98" cy="26" r="1.7" fill="#ffe08a"/>
+            <circle cx="102" cy="24" r="1.7" fill="#ffe08a"/>
+          </g>
+        </g>
+      </g>
+      <g>
+        <circle cx="62" cy="104" r="4" fill="rgba(255,107,94,.9)"/>
+        <circle cx="70" cy="98" r="4" fill="rgba(255,107,94,.9)"/>
+        <circle cx="57" cy="96" r="3.4" fill="rgba(255,107,94,.75)"/>
+        <path d="M 64 96 Q 64 86 66 80" stroke="var(--c-green)" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <circle class="berry-fall" cx="64" cy="76" r="4.2" fill="rgba(255,107,94,.95)"/>
+      </g>
+      <path class="lips" d="M 150 126 Q 158 134 166 126" stroke="var(--c-pink)" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+      <circle class="lips" cx="152" cy="130" r="1.9" fill="var(--c-purple)" style="animation-delay:2.2s"/>
+      <circle class="lips" cx="158" cy="132" r="1.9" fill="var(--c-green)" style="animation-delay:2.4s"/>
+      <circle class="lips" cx="164" cy="130" r="1.9" fill="var(--c-yellow)" style="animation-delay:2.6s"/>
+      <circle cx="66" cy="58" r="5" fill="rgba(255,224,138,.9)"/>
+    </svg></div>
+    <div class="quote">
+      <p class="q rv d2" style="font-size:.92em">漫山遍野去追逐一根根<span class="mark g">绿色的针</span>，<br>那是蜻蜓家中最得宠的幼子。</p>
+      <p class="q rv d3" style="font-size:.92em">千朵花万种语言，我只盯牢<span class="mark p">牵牛花</span>，<br>以为它会牵一头牛过拉起的索道，<br>去采折一枚<span class="mark">遥远的莺歌</span>。</p>
+      <p class="q rv d4" style="font-size:.92em">把嘴唇染得<span class="mark r">五颜六色</span>之后，<br>又顺着山之间由<span class="mark b">蝉鸣拉起的索道</span>，<br>去采折一枚遥远的莺歌。</p>
+      <p class="q rv d5" style="font-size:.92em">总嫌风景太挤，<br><span class="mark">再牵过一座山</span>。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 陆 · 夜 ══════════ -->
+<section class="scene right pair" id="night" data-scene="night">
+  <span class="wm">夜</span>
+  <div class="panel">
+    <p class="chapter rv">陆 · 夜</p>
+    <div class="quote">
+      <p class="q rv d1">夜来香的低语已<span class="mark p">步步逼近</span>。<br>白日里蜗牛走过的小径，<br>现在是<span class="mark">萤火虫走来</span>。</p>
+      <p class="q rv d2">担心它们把山给烧了，<br>便捉了<span class="mark">满屋亮亮的俘虏</span>。</p>
+      <p class="q rv d3">无目的的蝙蝠东撞西撞，<br>是<span class="mark b">顽皮的小俘虏</span>。</p>
+      <p class="q rv d4">蚯蚓的叫声有点鬼祟，<br>但无疑是<span class="mark g">天籁中最神秘的</span>。</p>
+      <p class="q rv d5">银河系的黑洞里，<br>远远地传来<span class="mark b">星星失足的惊呼</span>，<br>总让人替它们揪心。</p>
+    </div>
+    <p class="note rv d6">（此刻，夜就在你身后亮着——继续往下走）</p>
+  </div>
+  <div class="panel">
+    <div class="fig fig-sieve rv d1" style="margin-top:0">
+      <svg width="240" height="180" viewBox="0 0 240 180" aria-hidden="true">
+        <defs>
+          <radialGradient id="yg" cx="50%" cy="50%" r="50%">
+            <stop offset="0" stop-color="rgba(255,240,200,.9)"/><stop offset="1" stop-color="rgba(255,240,200,0)"/>
+          </radialGradient>
+        </defs>
+        <g class="sway-g">
+          <path class="vline" d="M 40 176 C 40 148, 50 136, 62 128"/>
+          <g class="vleaf y1"><path d="M 46 152 Q 34 146 36 134 Q 48 136 50 146 Z" fill="rgba(143,214,148,.4)"/></g>
+          <g class="vleaf y2"><path d="M 54 140 Q 66 134 70 146 Q 58 150 54 144 Z" fill="rgba(143,214,148,.34)"/></g>
+          <g class="ylx-bloom">
+            <circle class="ylx-glow" cx="62" cy="112" r="26" fill="url(#yg)"/>
+            <g class="ylx-petals">
+              <path class="ylx-petal" d="M 62 112 Q 56 100 52 92 Q 62 94 62 108 Z"/>
+              <path class="ylx-petal" d="M 62 112 Q 70 98 78 92 Q 74 102 64 108 Z"/>
+              <path class="ylx-petal" d="M 62 112 Q 46 104 40 96 Q 52 96 58 106 Z"/>
+              <path class="ylx-petal" d="M 62 112 Q 76 106 86 100 Q 74 104 66 108 Z"/>
+              <path class="ylx-petal" d="M 62 112 Q 58 122 54 132 Q 64 126 64 114 Z"/>
+            </g>
+            <path class="ylx-tube" d="M 58 110 Q 62 116 66 110 L 66 104 Q 62 102 58 104 Z"/>
+            <g class="ylx-core">
+              <circle cx="62" cy="110" r="2.6" fill="#ffe9a0"/>
+              <path d="M 62 110 L 60 104 M 62 110 L 65 105" stroke="#ffe9a0" stroke-width=".9" stroke-linecap="round"/>
+            </g>
+          </g>
+        </g>
+        <g>
+          <path class="jar-body" d="M 118 46 L 122 156 Q 122 168 134 168 L 178 168 Q 190 168 190 156 L 194 46 Z"/>
+          <rect class="jar-rim" x="114" y="34" width="84" height="16" rx="7"/>
+          <path class="jar-shine" d="M 126 60 L 128 150"/>
+          <g fill="rgba(255,214,110,.95)">
+            <circle class="fly" cx="138" cy="96" r="3.4"/>
+            <circle class="fly f2" cx="158" cy="70" r="3"/>
+            <circle class="fly f3" cx="176" cy="108" r="3.4"/>
+            <circle class="fly f4" cx="148" cy="134" r="2.7"/>
+            <circle class="fly f5" cx="170" cy="140" r="2.7"/>
+          </g>
+        </g>
+      </svg>
+      <span class="jar-glow"></span>
+    </div>
+    <div class="quote">
+      <p class="q rv d2" style="font-size:.92em">满屋亮亮的俘虏——<br>当时始终困惑：<br><span class="q big">一只鸟飞过了，<br>天空为什么还在？</span></p>
+      <p class="q rv d3" style="font-size:.92em">层层叠叠的困惑，<br>使心中长满了<span class="mark g">野生的记忆</span>。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 尾声 · 鹭 ══════════ -->
+<section class="scene center" id="ending" data-scene="ending">
+  <span class="wm">天</span>
+  <div class="vtext">儿童就是天使</div>
+  <div class="panel">
+    <p class="chapter rv">终 · 尾声</p>
+    <div class="quote">
+      <p class="q rv d1">儿童是上帝的宠儿，<br>他们天真的眸子凝望哪里，<br><span class="mark">神便必定在哪里微笑</span>。</p>
+      <p class="q rv d2">是的，儿童就是天使。<br>我们之所以不能爱大部分的人，<br>是因为我们<span class="mark r">不曾见过他幼小的时候</span>。</p>
+      <p class="q rv d3">如果我们能真心疼爱幼小的孩童，<br>我们的心，就是<span class="mark g">天堂</span>。</p>
+    </div>
+    <div class="ritual rv d4">
+      <label class="ritual-label" for="gift">你童年最宝贝的一样东西，是什么？</label>
+      <input id="gift" type="text" maxlength="24" placeholder="例如：外婆的蒲扇 / 一只铁皮青蛙…" autocomplete="off">
+      <button class="btn" id="sendGift">放它回童年</button>
+      <p id="ritualMsg"></p>
+    </div>
+    <div id="egretZone">
+      <p style="color:var(--ink-dim);font-size:.95rem;letter-spacing:.16em">田埂上，一只鹭鸶正停着，<br>背对着你，一动不动。</p>
+      <button class="btn ghost" id="scareEgret">轻触田埂 · 惊飞它</button>
+      <p id="finalQuote">曾经有那么美好的童年，<br>但昔日的记忆再也找不到生根的足迹，<br>如田埂上的鹭鸶，<br><span class="mark">一点足，就惊飞</span>。</p>
+      <button class="btn ghost" id="again">再看一遍</button>
+    </div>
+  </div>
+</section>
+
+<footer>《与童年相约》· 深夜绘本 · 愿你偶尔，还能遇见那个小孩</footer>
+
+<script>
+'use strict';
+/* ════════════════════════════════════════════
+   与童年相约 · 深夜绘本 — script.js（幕布引擎 v3）
+   v3：环境声合成 / 鼠标视差 / 前景草浪 / 山间雾带 / 全局浮尘 / 逐字重点句
+   ════════════════════════════════════════════ */
+const cv = document.getElementById('sky');
+const ctx = cv.getContext('2d');
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W = 0, H = 0, DPR = 1, t = 0, last = 0;
+
+/* ── 场景参数表 ── */
+const SCENES = {
+  intro:   {bg0:'#060a1c',bg1:'#0e1736',stars:1.0,clouds:2,fireflies:0,  motes:0,  bats:0,dragons:0,sun:0,   meteors:0,   h1:.5, h2:.85,trees:0,  milky:.3,  dust:1, mist:.35, egret:'perched'},
+  sand:    {bg0:'#0d1a3d',bg1:'#213a6e',stars:.2, clouds:3,fireflies:0,  motes:0,  bats:0,dragons:2,sun:1,   meteors:0,   h1:.6, h2:1,  trees:0,  milky:0,   dust:1, mist:0,   egret:null},
+  stream:  {bg0:'#0c1836',bg1:'#1d3260',stars:.25,clouds:2,fireflies:0,  motes:0,  bats:0,dragons:3,sun:.7,  meteors:0,   h1:.7, h2:1,  trees:1,  milky:0,   dust:1, mist:.15, egret:null},
+  bag:     {bg0:'#070b1e',bg1:'#0f1833',stars:.5, clouds:0,fireflies:0,  motes:30, bats:0,dragons:0,sun:0,   meteors:0,   h1:.15,h2:.3, trees:0,  milky:.2,  dust:1, mist:0,   egret:null},
+  sieve:   {bg0:'#080d22',bg1:'#142044',stars:.75,clouds:0,fireflies:3,  motes:16, bats:0,dragons:0,sun:0,   meteors:0,   h1:.2, h2:.4, trees:0,  milky:.35, dust:1, mist:0,   egret:null},
+  mountain:{bg0:'#091028',bg1:'#17274e',stars:.4, clouds:4,fireflies:0,  motes:0,  bats:0,dragons:8,sun:.35, meteors:0,   h1:1,  h2:1,  trees:.6, milky:.2,  dust:1, mist:1,   egret:null},
+  night:   {bg0:'#05081a',bg1:'#0b1232',stars:1.2,clouds:0,fireflies:26, motes:0,  bats:4,dragons:0,sun:0,   meteors:1,   h1:.35,h2:.55,trees:0,  milky:1,   dust:1, mist:.1,  egret:null},
+  ending:  {bg0:'#060a1c',bg1:'#0d1532',stars:1.0,clouds:0,fireflies:10, motes:0,  bats:1,dragons:0,sun:0,   meteors:.25, h1:.45,h2:.7, trees:0,  milky:.5,  dust:1, mist:.25, egret:'perched'}
+};
+let cur = 'intro';
+
+function hex2rgb(h){
+  const n = parseInt(h.slice(1), 16);
+  return [(n>>16)&255, (n>>8)&255, n&255];
+}
+/* 缓动中的可见值（含背景色的 RGB 通道） */
+const vis = {bg0:hex2rgb(SCENES.intro.bg0), bg1:hex2rgb(SCENES.intro.bg1)};
+for(const k in SCENES.intro){
+  if(k==='bg0' || k==='bg1' || k==='egret') continue;
+  vis[k] = SCENES.intro[k];
+}
+const RGBS = {};
+for(const k in SCENES){
+  RGBS[k] = {bg0:hex2rgb(SCENES[k].bg0), bg1:hex2rgb(SCENES[k].bg1)};
+}
+
+/* ── 粒子池 ── */
+let stars = [], bandStars = [], clouds = [], fireflies = [], motes = [], bats = [], meteors = [], dragons = [];
+let dust = [], grass = [], mistB = [];
+let hills1 = [], hills2 = [];
+const sun = {rot:0};
+const egret = {x:0, y:0, state:'perched', phase:0, alpha:1, vx:0, vy:0};
+
+/* 鼠标视差（仅桌面） */
+let pmx = 0, pmy = 0, tmx = 0, tmy = 0;
+
+function rand(a,b){ return a + Math.random()*(b-a); }
+function rr(n){ return Math.round(n); }
+
+function resize(){
+  DPR = Math.min(window.devicePixelRatio || 1, 2);
+  W = window.innerWidth; H = window.innerHeight;
+  cv.width = rr(W*DPR); cv.height = rr(H*DPR);
+  ctx.setTransform(DPR,0,0,DPR,0,0);
+  initSky();
+  egret.x = W*0.7; egret.y = H*0.74;
+}
+function initSky(){
+  stars = [];
+  const n = rr(W*H/8200);
+  for(let i=0;i<n;i++) stars.push({
+    x:Math.random()*W, y:Math.random()*H*0.82,
+    r:Math.random()<0.08 ? 1.6 : Math.random()*1.05+0.3,
+    sp:rand(0.4,1.8), ph:Math.random()*Math.PI*2, big:Math.random()<0.07
+  });
+  /* 银河星带：沿对角线散布 */
+  bandStars = [];
+  for(let i=0;i<110;i++){
+    const p = i/110;
+    const bx = p*W*1.1 - W*0.05, by = H*0.95 - p*H*0.88;
+    const a = Math.atan2(-H*0.88, W*1.1);
+    const jx = rand(-1,1)*rand(18,64), jy = rand(-1,1)*rand(18,64);
+    bandStars.push({x:bx + Math.cos(a+Math.PI/2)*jx, y:by + Math.sin(a+Math.PI/2)*jy,
+      r:rand(.3,.85), sp:rand(.6,2), ph:Math.random()*Math.PI*2});
+  }
+  /* 视差山脊 */
+  hills1 = genHills(0.90, 42, 86, 2.2);
+  hills2 = genHills(0.80, 60, 120, 3.2);
+  /* 前景草浪 */
+  grass = [];
+  for(let i=0;i<150;i++) grass.push({
+    x:Math.random()*W, h:rand(14,64), ph:Math.random()*Math.PI*2
+  });
+  grass.sort((a,b)=>a.h-b.h);
+  /* 山间雾带 */
+  mistB = [];
+  for(let i=0;i<3;i++) mistB.push({
+    y:rand(H*.3,H*.62), h:rand(28,64), s:rand(.6,1.3), vx:rand(6,14), x:-rand(0,W)
+  });
+}
+function genHills(base, ampMin, ampMax, step){
+  const pts = [];
+  for(let x=0; x<=W+step; x+=step){
+    pts.push({x, y:base*H - rand(ampMin,ampMax)*0.25*H});
+  }
+  return pts;
+}
+
+function approach(arr, want, spawn){
+  while(arr.length < want && arr.length < 420) arr.push(spawn());
+  while(arr.length > want) arr.pop();
+}
+function spawnCloud(){
+  return {x:Math.random()*W, y:rand(H*0.06,H*0.5), s:rand(.7,1.6), vx:rand(4,10), seed:Math.random()*Math.PI*2};
+}
+function spawnFirefly(label){
+  return {x:Math.random()*W, y:rand(H*0.15,H*0.9), vx:rand(-12,12), vy:rand(-12,12),
+    ph:Math.random()*Math.PI*2, sp:rand(.8,2.2), seed:Math.random()*10, px:0, py:0, label:label||null};
+}
+function spawnMote(){
+  return {x:Math.random()*W, y:Math.random()*H, vy:rand(6,16), ph:Math.random()*Math.PI*2};
+}
+function spawnBat(){
+  return {x:Math.random()*W, y:rand(H*0.1,H*0.5), vx:rand(-30,30)||20, vy:rand(-14,14), ph:Math.random()*Math.PI*2};
+}
+function spawnDragon(){
+  return {x:Math.random()*W, y:rand(H*0.2,H*0.7), vx:rand(-26,26), vy:rand(-10,10), ph:Math.random()*Math.PI*2};
+}
+function spawnDust(){
+  return {x:Math.random()*W, y:Math.random()*H, vy:rand(3,9), ph:Math.random()*Math.PI*2, r:rand(.6,1.5)};
+}
+
+/* ════════════════ 绘制 ════════════════ */
+function drawMilky(a){
+  if(a<=0.02) return;
+  ctx.save(); ctx.globalAlpha = a*0.05;
+  ctx.strokeStyle = 'rgba(190,210,255,.9)';
+  ctx.lineWidth = W*0.3; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(-W*0.1, H*1.02); ctx.lineTo(W*1.1, -H*0.02); ctx.stroke();
+  ctx.globalAlpha = a;
+  for(const s of bandStars){
+    const tw = .4 + .6*Math.abs(Math.sin(t*s.sp + s.ph));
+    ctx.globalAlpha = a*tw*.8;
+    ctx.fillStyle = '#cfe0ff';
+    ctx.beginPath(); ctx.arc(s.x + pmx*8, s.y + pmy*5, s.r, 0, 7); ctx.fill();
+  }
+  ctx.restore();
+}
+function drawStars(a){
+  if(a<=0.02) return;
+  ctx.save(); ctx.translate(pmx*6, pmy*4);
+  for(const s of stars){
+    const tw = .45 + .55*Math.abs(Math.sin(t*s.sp + s.ph));
+    ctx.globalAlpha = a*tw;
+    ctx.fillStyle = s.big ? '#ffe9b0' : '#dfe8ff';
+    ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 7); ctx.fill();
+    if(s.big){
+      ctx.globalAlpha = a*tw*.7; ctx.strokeStyle = '#ffe9b0'; ctx.lineWidth = .6;
+      ctx.beginPath();
+      ctx.moveTo(s.x-4, s.y); ctx.lineTo(s.x+4, s.y);
+      ctx.moveTo(s.x, s.y-4); ctx.lineTo(s.x, s.y+4);
+      ctx.stroke();
+    }
+  }
+  ctx.restore();
+}
+function drawHills(a1, a2){
+  if(a1<=0.015 && a2<=0.015) return;
+  const off1 = (scrollY*0.03 - pmx*12) % W, off2 = (scrollY*0.07 - pmx*7) % W;
+  ctx.save();
+  if(a2>0.015){
+    ctx.globalAlpha = a2;
+    ctx.fillStyle = 'rgba(96,120,190,.11)';
+    for(const dx of [-off2, W-off2]){
+      ctx.beginPath(); ctx.moveTo(dx, H);
+      for(const p of hills1) ctx.lineTo(dx+p.x, p.y);
+      ctx.lineTo(dx+W, H); ctx.closePath(); ctx.fill();
+    }
+  }
+  if(a1>0.015){
+    ctx.globalAlpha = a1;
+    ctx.fillStyle = 'rgba(26,36,74,.32)';
+    for(const dx of [-off1, W-off1]){
+      ctx.beginPath(); ctx.moveTo(dx, H);
+      for(const p of hills2) ctx.lineTo(dx+p.x, p.y);
+      ctx.lineTo(dx+W, H); ctx.closePath(); ctx.fill();
+    }
+  }
+  ctx.restore();
+}
+function drawMist(a){
+  if(a<=0.015) return;
+  ctx.save(); ctx.globalAlpha = a*.55;
+  for(const m of mistB){
+    m.x += m.vx*0.016*(RM?0:1); if(m.x > W+320) m.x = -320;
+    const cx = m.x + 130*m.s;
+    const g = ctx.createLinearGradient(m.x, 0, m.x+260*m.s, 0);
+    g.addColorStop(0,'rgba(190,205,235,0)');
+    g.addColorStop(.5,'rgba(190,205,235,.055)');
+    g.addColorStop(1,'rgba(190,205,235,0)');
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.ellipse(cx, m.y, 130*m.s, m.h, 0, 0, 7); ctx.fill();
+  }
+  ctx.restore();
+}
+function drawTrees(a){
+  if(a<=0.02) return;
+  const tx = W*0.16 + pmx*16, ty = H*0.68 + pmy*8;
+  const g = ctx.createRadialGradient(tx,ty-46,8, tx,ty-46,190);
+  g.addColorStop(0, `rgba(255,205,130,${.13*a})`); g.addColorStop(1, 'rgba(255,205,130,0)');
+  ctx.save(); ctx.globalAlpha = a;
+  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(tx,ty-46,190,0,7); ctx.fill();
+  ctx.fillStyle = 'rgba(13,19,42,.95)'; ctx.strokeStyle = 'rgba(13,19,42,.95)'; ctx.lineCap='round';
+  ctx.lineWidth = 7;
+  ctx.beginPath(); ctx.moveTo(tx,ty+6); ctx.quadraticCurveTo(tx+7,ty-58,tx-3,ty-94); ctx.stroke();
+  ctx.lineWidth = 4.6;
+  ctx.beginPath(); ctx.moveTo(tx-3,ty-80); ctx.quadraticCurveTo(tx+22,ty-86,tx+35,ty-78); ctx.stroke();
+  for(let i=0;i<3;i++){
+    const fy = ty-104-i*36, s = 32-i*5;
+    ctx.beginPath(); ctx.arc(tx+(i%2?16:-8), fy, s, 0, 7);
+    ctx.arc(tx-(i%2?10:4), fy-10, s-7, 0, 7); ctx.fill();
+  }
+  /* 树上的小孩 */
+  const sway = Math.sin(t*1.2)*1.6;
+  ctx.strokeStyle = 'rgba(240,201,138,.92)'; ctx.fillStyle = 'rgba(240,201,138,.92)';
+  ctx.beginPath(); ctx.arc(tx+33+sway, ty-96, 5.2, 0, 7); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(tx+29+sway, ty-80, 6, 7.5, 0, 0, 7); ctx.fill();
+  ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.moveTo(tx+26+sway,ty-73); ctx.lineTo(tx+22+sway,ty-55);
+  ctx.moveTo(tx+32+sway,ty-73); ctx.lineTo(tx+37+sway,ty-56); ctx.stroke();
+  /* 远树 */
+  ctx.globalAlpha = a*.55;
+  ctx.fillStyle = 'rgba(13,19,42,.8)';
+  ctx.beginPath(); ctx.arc(W*.87, H*.76, 24, 0, 7);
+  ctx.arc(W*.87+10, H*.76-12, 18, 0, 7); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(W*.87, H*.76); ctx.lineTo(W*.87-2, H*.76+16); ctx.stroke();
+  ctx.restore();
+}
+function drawSun(a){
+  if(a<=0.02) return;
+  const x = W*0.8, y = H*0.15, R = 32;
+  sun.rot += 0.004*(RM?0:1);
+  ctx.save(); ctx.globalAlpha = a;
+  const hz = ctx.createRadialGradient(x,y,10,x,y,R*3);
+  hz.addColorStop(0,'rgba(255,215,120,.3)'); hz.addColorStop(1,'rgba(255,215,120,0)');
+  ctx.fillStyle = hz; ctx.beginPath(); ctx.arc(x,y,R*3,0,7); ctx.fill();
+  ctx.save(); ctx.translate(x,y); ctx.rotate(sun.rot);
+  ctx.strokeStyle = 'rgba(255,214,120,.72)'; ctx.lineWidth = 3; ctx.lineCap='round';
+  for(let i=0;i<10;i++){
+    const ang = i*Math.PI/5;
+    ctx.beginPath();
+    ctx.moveTo(Math.cos(ang)*R, Math.sin(ang)*R);
+    ctx.lineTo(Math.cos(ang)*(R+13), Math.sin(ang)*(R+13));
+    ctx.stroke();
+  }
+  ctx.restore();
+  ctx.fillStyle = '#ffd97a'; ctx.beginPath(); ctx.arc(x,y,R,0,7); ctx.fill();
+  ctx.strokeStyle = '#c98f2e'; ctx.lineWidth = 2.4;
+  ctx.beginPath(); ctx.arc(x,y,R-1.5,0,7); ctx.stroke();
+  ctx.restore();
+}
+function drawClouds(a){
+  if(a<=0.02) return;
+  ctx.save(); ctx.globalAlpha = a;
+  for(const c of clouds){
+    c.x += c.vx*0.016*(RM?0:1); if(c.x > W+160) c.x = -160;
+    const cx = c.x + pmx*9;
+    const wob = Math.sin(t*0.5 + c.seed)*4;
+    ctx.fillStyle = 'rgba(224,232,255,.11)';
+    ctx.beginPath();
+    ctx.arc(cx, c.y+wob, 46*c.s, 0, 7);
+    ctx.arc(cx+38*c.s, c.y-12*c.s+wob, 34*c.s, 0, 7);
+    ctx.arc(cx+80*c.s, c.y+wob, 42*c.s, 0, 7);
+    ctx.arc(cx+40*c.s, c.y+14*c.s+wob, 40*c.s, 0, 7);
+    ctx.fill();
+    ctx.fillStyle = 'rgba(240,246,255,.05)';
+    ctx.beginPath();
+    ctx.arc(cx+14*c.s, c.y-6*c.s+wob, 22*c.s, 0, 7);
+    ctx.arc(cx+52*c.s, c.y-10*c.s+wob, 18*c.s, 0, 7);
+    ctx.fill();
+  }
+  ctx.restore();
+}
+function drawDragons(a){
+  if(a<=0.02) return;
+  ctx.save(); ctx.globalAlpha = a;
+  for(const d of dragons){
+    d.x += d.vx*0.016*(RM?0:1); d.y += d.vy*0.016*(RM?0:1);
+    if(d.x<-40){d.x=W+30;} if(d.x>W+40){d.x=-30;}
+    if(d.y<-40){d.y=H+20;} if(d.y>H+40){d.y=-20;}
+    const flap = Math.sin(t*10 + d.ph);
+    ctx.save(); ctx.translate(d.x, d.y);
+    ctx.rotate(Math.atan2(d.vy||1, Math.abs(d.vx)||2)*.5);
+    ctx.strokeStyle = 'rgba(168,230,184,.9)'; ctx.lineWidth = 1.6; ctx.lineCap='round';
+    ctx.beginPath(); ctx.moveTo(-9,0); ctx.lineTo(10,0); ctx.stroke();
+    ctx.fillStyle = 'rgba(160,235,180,.35)';
+    ctx.beginPath(); ctx.ellipse(-2,-3, 6.2, 2.8*Math.abs(flap)+.6, -.35, 0, 7); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(3.4,-3, 6.2, 2.8*Math.abs(flap)+.6, .35, 0, 7); ctx.fill();
+    ctx.fillStyle = 'rgba(168,230,184,.9)';
+    ctx.beginPath(); ctx.arc(10.5,0,1.4,0,7); ctx.fill();
+    ctx.restore();
+  }
+  ctx.restore();
+}
+function drawFireflies(a){
+  if(a<=0.01) return;
+  ctx.save(); ctx.globalAlpha = a;
+  ctx.globalCompositeOperation = 'lighter';
+  for(const f of fireflies){
+    f.px = f.x; f.py = f.y;
+    f.x += (f.vx + Math.sin(t*0.9+f.seed)*14)*0.016*(RM?0:1);
+    f.y += (f.vy + Math.cos(t*0.7+f.seed*2)*14)*0.016*(RM?0:1);
+    if(f.x<-30) f.x=W+20; if(f.x>W+30) f.x=-20;
+    if(f.y<-30) f.y=H+20; if(f.y>H+30) f.y=-20;
+    const glow = .5 + .5*Math.sin(t*f.sp*2.4 + f.ph);
+    const Rr = 7 + glow*7;
+    if(glow > .55){
+      ctx.strokeStyle = `rgba(255,200,90,${.22*glow})`; ctx.lineWidth = 1.4; ctx.lineCap='round';
+      ctx.beginPath(); ctx.moveTo(f.px,f.py); ctx.lineTo(f.x,f.y); ctx.stroke();
+    }
+    const g = ctx.createRadialGradient(f.x,f.y,0.5,f.x,f.y,Rr);
+    g.addColorStop(0, `rgba(255,240,180,${.85*glow+.15})`);
+    g.addColorStop(.4, `rgba(255,200,90,${.4*glow})`);
+    g.addColorStop(1, 'rgba(255,190,80,0)');
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.arc(f.x,f.y,Rr,0,7); ctx.fill();
+    if(f.label){
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.font = '13px "Kaiti SC","STKaiti","KaiTi",serif';
+      ctx.textAlign = 'center';
+      ctx.fillStyle = 'rgba(255,236,190,.95)';
+      ctx.shadowColor = 'rgba(255,200,90,.9)'; ctx.shadowBlur = 10;
+      ctx.fillText(f.label, f.x, f.y - Rr - 10);
+      ctx.shadowBlur = 0;
+      ctx.globalCompositeOperation = 'lighter';
+    }
+  }
+  ctx.restore();
+}
+function drawMotes(a){
+  if(a<=0.01) return;
+  ctx.save(); ctx.globalAlpha = a;
+  ctx.fillStyle = '#ffd98a';
+  for(const m of motes){
+    m.y += m.vy*0.016*(RM?0:1); if(m.y>H+10) m.y=-10;
+    m.x += Math.sin(t*0.8+m.ph)*0.12*(RM?0:1);
+    ctx.globalAlpha = a*(.12+.18*Math.abs(Math.sin(t*1.4+m.ph)));
+    ctx.beginPath(); ctx.arc(m.x,m.y,1.1,0,7); ctx.fill();
+  }
+  ctx.restore();
+}
+function drawDust(a){
+  if(a<=0.01) return;
+  ctx.save(); ctx.globalAlpha = a;
+  ctx.fillStyle = '#ffe9c8';
+  for(const m of dust){
+    m.y -= m.vy*0.016*(RM?0:1); if(m.y<-10) m.y=H+10;
+    m.x += (Math.sin(t*0.5+m.ph)*0.4 + pmx*2)*0.016*(RM?0:1);
+    ctx.globalAlpha = a*(.05+.07*Math.abs(Math.sin(t*.9+m.ph)));
+    ctx.beginPath(); ctx.arc(m.x, m.y, m.r, 0, 7); ctx.fill();
+  }
+  ctx.restore();
+}
+function drawBats(a){
+  if(a<=0.01) return;
+  ctx.save(); ctx.globalAlpha = a;
+  for(const b of bats){
+    b.x += b.vx*0.016*(RM?0:1);
+    b.y += (b.vy + Math.sin(t*1.3+b.ph)*16)*0.016*(RM?0:1);
+    if(Math.random()<0.004){ b.vx = rand(-34,34); b.vy = rand(-16,16); }
+    if(b.x<-30) b.x=W+20; if(b.x>W+30) b.x=-20;
+    if(b.y<-30) b.y=H+20; if(b.y>H+30) b.y=-20;
+    const w = Math.sin(t*15 + b.ph);
+    ctx.fillStyle = 'rgba(16,20,38,.92)';
+    ctx.beginPath();
+    ctx.moveTo(b.x-8, b.y);
+    ctx.quadraticCurveTo(b.x-6, b.y-7*w, b.x-3, b.y-1);
+    ctx.quadraticCurveTo(b.x-1, b.y-6*w, b.x+1, b.y);
+    ctx.quadraticCurveTo(b.x+3, b.y-6*w, b.x+5, b.y-1);
+    ctx.quadraticCurveTo(b.x+8, b.y-7*w, b.x+10, b.y);
+    ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.arc(b.x+3.4,b.y-1.4,1.3,0,7); ctx.fill();
+  }
+  ctx.restore();
+}
+function drawMeteors(a){
+  if(a<=0.01) return;
+  if(Math.random() < a*0.012*(RM?0:1) && meteors.length<3){
+    meteors.push({x:rand(W*0.2,W*0.9), y:rand(0,H*0.25), vx:rand(-250,-130), vy:rand(90,170), life:1});
+  }
+  ctx.save(); ctx.globalCompositeOperation = 'lighter';
+  for(let i=meteors.length-1;i>=0;i--){
+    const m = meteors[i];
+    m.x += m.vx*0.016*(RM?0:1); m.y += m.vy*0.016*(RM?0:1); m.life -= 0.008;
+    if(m.life<=0 || m.y>H+20){ meteors.splice(i,1); continue; }
+    const g = ctx.createLinearGradient(m.x, m.y, m.x-m.vx*0.06, m.y-m.vy*0.06);
+    g.addColorStop(0, `rgba(255,244,200,${0.9*m.life})`);
+    g.addColorStop(1, 'rgba(255,244,200,0)');
+    ctx.strokeStyle = g; ctx.lineWidth = 1.6; ctx.lineCap='round';
+    ctx.beginPath(); ctx.moveTo(m.x, m.y); ctx.lineTo(m.x-m.vx*0.06, m.y-m.vy*0.06); ctx.stroke();
+  }
+  ctx.restore();
+}
+
+/* 鹭鸶（田埂上） */
+function drawEgret(){
+  const want = SCENES[cur].egret;
+  if(egret.state==='gone') return;
+  if(want !== 'perched' && egret.state !== 'flee') return;
+  const x = egret.x, y = egret.y;
+  ctx.save(); ctx.globalAlpha = egret.alpha;
+  /* 土墩与草 */
+  ctx.fillStyle = 'rgba(15,23,50,.8)';
+  ctx.beginPath(); ctx.ellipse(x, y+2, 52, 9, 0, 0, 7); ctx.fill();
+  ctx.strokeStyle = 'rgba(126,180,150,.5)'; ctx.lineWidth = 1.6; ctx.lineCap='round';
+  for(let i=-2;i<=2;i++){
+    const gx = x + i*18 + rand(-3,3);
+    ctx.beginPath(); ctx.moveTo(gx, y+2);
+    ctx.quadraticCurveTo(gx-3, y-8, gx+2, y-14); ctx.stroke();
+  }
+  if(egret.state==='perched'){
+    egret.phase += 0.02*(RM?0:1);
+    const bob = Math.sin(egret.phase)*2.2;
+    ctx.strokeStyle = 'rgba(240,242,250,.92)'; ctx.lineWidth = 2.2; ctx.lineCap='round'; ctx.lineJoin='round';
+    /* 腿 */
+    ctx.beginPath(); ctx.moveTo(x-5,y); ctx.lineTo(x-7,y+13); ctx.lineTo(x-3,y+24); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x+5,y); ctx.lineTo(x+7,y+12); ctx.lineTo(x+4,y+24); ctx.stroke();
+    /* 身体 */
+    ctx.fillStyle = 'rgba(244,246,252,.94)';
+    ctx.beginPath(); ctx.ellipse(x, y-16, 14, 9.5, -0.12, 0, 7); ctx.fill();
+    /* 尾羽 */
+    ctx.strokeStyle = 'rgba(244,246,252,.9)';
+    ctx.beginPath(); ctx.moveTo(x-12,y-17); ctx.quadraticCurveTo(x-22,y-20,x-19,y-8); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x-11,y-12); ctx.quadraticCurveTo(x-19,y-14,x-17,y-5); ctx.stroke();
+    /* 脖子 + 头 */
+    ctx.beginPath();
+    ctx.moveTo(x+9, y-22);
+    ctx.quadraticCurveTo(x+21, y-32+bob, x+15, y-46+bob);
+    ctx.stroke();
+    ctx.beginPath(); ctx.arc(x+14, y-48+bob, 4.2, 0, 7); ctx.fill();
+    /* 喙与眼 */
+    ctx.beginPath(); ctx.moveTo(x+18, y-48+bob); ctx.lineTo(x+26, y-46+bob); ctx.stroke();
+    ctx.fillStyle = 'rgba(20,26,48,1)';
+    ctx.beginPath(); ctx.arc(x+15.4, y-49.4+bob, .9, 0, 7); ctx.fill();
+    /* 倒影 */
+    ctx.globalAlpha = egret.alpha*.14;
+    ctx.fillStyle = '#dfe8ff';
+    ctx.beginPath(); ctx.ellipse(x+4, y+26, 22, 3, 0, 0, 7); ctx.fill();
+  } else if(egret.state==='flee'){
+    egret.x += egret.vx*0.016; egret.y += egret.vy*0.016; egret.vy -= .32; egret.alpha -= .011;
+    const w = Math.sin(t*24);
+    ctx.strokeStyle = `rgba(244,246,252,${egret.alpha})`; ctx.lineWidth = 3; ctx.lineCap='round';
+    ctx.beginPath();
+    ctx.moveTo(egret.x-4, egret.y-8);
+    ctx.quadraticCurveTo(egret.x-7, egret.y-20*w, egret.x, egret.y-15);
+    ctx.quadraticCurveTo(egret.x+9, egret.y-26*w, egret.x+7, egret.y-9);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(egret.x+11, egret.y-16);
+    ctx.quadraticCurveTo(egret.x+18, egret.y-30*w, egret.x+24, egret.y-20);
+    ctx.quadraticCurveTo(egret.x+16, egret.y-10, egret.x+13, egret.y-13);
+    ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(egret.x-2, egret.y); ctx.lineTo(egret.x-3, egret.y+14); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(egret.x+5, egret.y); ctx.lineTo(egret.x+6, egret.y+13); ctx.stroke();
+    if(egret.alpha<=0.03) egret.state='gone';
+  }
+  ctx.restore();
+}
+/* 前景草浪（最末层，压住画面下缘） */
+function drawGrass(){
+  ctx.save();
+  ctx.fillStyle = 'rgba(4,7,18,.88)';
+  ctx.beginPath(); ctx.moveTo(0,H);
+  for(const g of grass){
+    const sw = Math.sin(t*1.1 + g.ph)*3 + pmx*2;
+    ctx.quadraticCurveTo(g.x + sw*.4, H - g.h*.6, g.x + sw, H - g.h);
+    ctx.lineTo(g.x + sw + 1, H);
+  }
+  ctx.lineTo(W,H); ctx.closePath(); ctx.fill();
+  ctx.restore();
+}
+
+/* ════════════════ 声音引擎（WebAudio 合成环境声，无外部素材） ════════════════ */
+let AC = null, masterG = null, audioOn = false, audioInit = false, soundSeen = false;
+const SND = {wind:null, water:null, cicada:null};
+const SND_TGT = {
+  intro:   {wind:.45, water:0,   cicada:0,   chirp:0,   sparkle:.25, pluck:.1},
+  sand:    {wind:.3,  water:0,   cicada:.75, chirp:0,   sparkle:0,   pluck:.08},
+  stream:  {wind:.35, water:.8,  cicada:.5,  chirp:0,   sparkle:0,   pluck:.1},
+  bag:     {wind:.4,  water:0,   cicada:.15, chirp:.1,  sparkle:0,   pluck:.06},
+  sieve:   {wind:.35, water:0,   cicada:.05, chirp:.15, sparkle:.15, pluck:.08},
+  mountain:{wind:.8,  water:0,   cicada:.3,  chirp:.08, sparkle:0,   pluck:.08},
+  night:   {wind:.5,  water:0,   cicada:.05, chirp:.8,  sparkle:.5,  pluck:.12},
+  ending:  {wind:.45, water:0,   cicada:0,   chirp:.5,  sparkle:.4,  pluck:.18}
+};
+const SND_CUR = {wind:0, water:0, cicada:0, chirp:0, sparkle:0, pluck:0};
+const sndBtn = document.getElementById('sndBtn');
+
+function initAudio(){
+  if(audioInit) return; audioInit = true;
+  const ACtor = window.AudioContext || window.webkitAudioContext;
+  if(!ACtor) return;
+  AC = new ACtor();
+  masterG = AC.createGain(); masterG.gain.value = 0;
+  masterG.connect(AC.destination);
+  /* 风：循环噪声 → 低通，截止频率随 LFO 缓慢呼吸 */
+  const nb = AC.createBuffer(1, AC.sampleRate*2, AC.sampleRate);
+  const nd = nb.getChannelData(0);
+  for(let i=0;i<nd.length;i++) nd[i] = Math.random()*2-1;
+  const wsrc = AC.createBufferSource(); wsrc.buffer = nb; wsrc.loop = true;
+  const wlp = AC.createBiquadFilter(); wlp.type='lowpass'; wlp.frequency.value=520; wlp.Q.value=.55;
+  const wg = AC.createGain(); wg.gain.value=0;
+  const wlfo = AC.createOscillator(); wlfo.frequency.value=.11;
+  const wlfoG = AC.createGain(); wlfoG.gain.value=220;
+  wlfo.connect(wlfoG); wlfoG.connect(wlp.frequency); wlfo.start();
+  wsrc.connect(wlp); wlp.connect(wg); wg.connect(masterG); wsrc.start();
+  SND.wind = wg;
+  /* 溪水：噪声 → 带通，增益 LFO 起伏如流 */
+  const wasrc = AC.createBufferSource(); wasrc.buffer = nb; wasrc.loop = true;
+  const wbp = AC.createBiquadFilter(); wbp.type='bandpass'; wbp.frequency.value=760; wbp.Q.value=1.1;
+  const wag = AC.createGain(); wag.gain.value=0;
+  const walfo = AC.createOscillator(); walfo.frequency.value=.19;
+  const walfoG = AC.createGain(); walfoG.gain.value=.05;
+  walfo.connect(walfoG); walfoG.connect(wag.gain); walfo.start();
+  wasrc.connect(wbp); wbp.connect(wag); wag.connect(masterG); wasrc.start();
+  SND.water = wag;
+  /* 蝉：双锯齿，振幅调制出夏日嗡鸣 */
+  const cg = AC.createGain(); cg.gain.value = 0; cg.connect(masterG);
+  const cbp = AC.createBiquadFilter(); cbp.type='lowpass'; cbp.frequency.value=5600; cbp.Q.value=.8;
+  cg.connect(cbp); cbp.connect(masterG);
+  const c1 = AC.createOscillator(); c1.type='sawtooth'; c1.frequency.value=5200;
+  const c2 = AC.createOscillator(); c2.type='sawtooth'; c2.frequency.value=6100;
+  const cog = AC.createGain(); cog.gain.value=.05;
+  c1.connect(cog); c2.connect(cog); cog.connect(cg);
+  const cam = AC.createOscillator(); cam.frequency.value=27;
+  const camG = AC.createGain(); camG.gain.value=.038;
+  cam.connect(camG); camG.connect(cog.gain); cam.start();
+  c1.start(); c2.start();
+  SND.cicada = cg;
+}
+function chirp(){  /* 蛐蛐 */
+  if(!AC || masterG.gain.value<=0.001) return;
+  const o = AC.createOscillator(); o.type='sine'; o.frequency.value = rand(3800,4700);
+  const g = AC.createGain(); g.gain.setValueAtTime(0, AC.currentTime);
+  g.gain.linearRampToValueAtTime(.02, AC.currentTime+.008);
+  g.gain.exponentialRampToValueAtTime(.0001, AC.currentTime+.07);
+  o.connect(g); g.connect(masterG);
+  o.start(); o.stop(AC.currentTime+.09);
+}
+function sparkle(){  /* 萤火虫微光 */
+  if(!AC || masterG.gain.value<=0.001) return;
+  const o = AC.createOscillator(); o.type='sine'; o.frequency.value = rand(900,1700);
+  const g = AC.createGain(); g.gain.setValueAtTime(0, AC.currentTime);
+  g.gain.linearRampToValueAtTime(.014, AC.currentTime+.01);
+  g.gain.exponentialRampToValueAtTime(.0001, AC.currentTime+.5);
+  o.connect(g); g.connect(masterG);
+  o.start(); o.stop(AC.currentTime+.55);
+}
+const PENTA = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5];
+function pluck(){  /* 八音盒音阶 */
+  if(!AC || masterG.gain.value<=0.001) return;
+  const f = PENTA[Math.floor(Math.random()*PENTA.length)];
+  const o = AC.createOscillator(); o.type='sine'; o.frequency.value = f;
+  const o2 = AC.createOscillator(); o2.type='sine'; o2.frequency.value = f*2;
+  const g = AC.createGain(); g.gain.setValueAtTime(0, AC.currentTime);
+  g.gain.linearRampToValueAtTime(.022, AC.currentTime+.015);
+  g.gain.exponentialRampToValueAtTime(.0001, AC.currentTime+1.6);
+  const g2 = AC.createGain(); g2.gain.value = .18;
+  o.connect(g); o2.connect(g2); g2.connect(g); g.connect(masterG);
+  o.start(); o2.start(); o.stop(AC.currentTime+1.7); o2.stop(AC.currentTime+1.7);
+}
+let sndTimer = 0;
+function updateAudio(dt){
+  if(!AC) return;
+  const tgt = SND_TGT[cur];
+  for(const k in SND_CUR) SND_CUR[k] += (tgt[k]-SND_CUR[k])*0.03;
+  SND.wind.gain.value = SND_CUR.wind*0.16;
+  SND.water.gain.value = SND_CUR.water*0.2;
+  SND.cicada.gain.value = SND_CUR.cicada*0.06;
+  sndTimer += dt;
+  if(sndTimer > .22){
+    sndTimer = 0;
+    if(Math.random() < SND_CUR.chirp*.16) chirp();
+    if(Math.random() < SND_CUR.sparkle*.12) sparkle();
+    if(Math.random() < SND_CUR.pluck*.1) pluck();
+  }
+}
+function setSound(on){
+  if(!AC) return;
+  audioOn = on;
+  const g = masterG.gain;
+  g.cancelScheduledValues(AC.currentTime);
+  g.setTargetAtTime(on?0.4:0, AC.currentTime, .35);
+  sndBtn.classList.toggle('on', on);
+  sndBtn.textContent = on ? '🔊' : '🔇';
+  if(on){ if(AC.state==='suspended') AC.resume(); }
+  else AC.suspend();
+}
+function kickAudio(){
+  if(!AC) initAudio();
+  if(AC && AC.state==='suspended') AC.resume();
+  if(!soundSeen){ soundSeen = true; setSound(true); }
+}
+sndBtn.addEventListener('click', ()=>{
+  if(!AC) initAudio();
+  setSound(!audioOn);
+});
+['pointerdown','keydown','scroll','touchstart'].forEach(ev=>
+  addEventListener(ev, kickAudio, {passive:true}));
+
+/* ════════════════ 主循环 ════════════════ */
+function frame(now){
+  requestAnimationFrame(frame);
+  const dt = Math.min((now-last)/1000, 0.05) || 0.016; last = now;
+  t += dt*(RM?0:1);
+  pmx += (tmx-pmx)*0.04; pmy += (tmy-pmy)*0.04;
+  updateAudio(dt);
+
+  /* 场景缓动：数值键 + 背景色通道 */
+  const tgt = SCENES[cur];
+  for(const k in vis){
+    if(k==='bg0' || k==='bg1') continue;
+    vis[k] += (tgt[k]-vis[k])*0.055;
+  }
+  const rb0 = RGBS[cur].bg0, rb1 = RGBS[cur].bg1;
+  for(let i=0;i<3;i++){
+    vis.bg0[i] += (rb0[i]-vis.bg0[i])*0.055;
+    vis.bg1[i] += (rb1[i]-vis.bg1[i])*0.055;
+  }
+
+  approach(clouds, rr(vis.clouds), spawnCloud);
+  approach(fireflies, rr(vis.fireflies), spawnFirefly);
+  approach(motes, rr(vis.motes), spawnMote);
+  approach(bats, rr(vis.bats), spawnBat);
+  approach(dragons, rr(vis.dragons), spawnDragon);
+  approach(dust, rr(vis.dust*26), spawnDust);
+
+  ctx.clearRect(0,0,W,H);
+  const bg = ctx.createLinearGradient(0,0,0,H);
+  bg.addColorStop(0, `rgb(${vis.bg0.map(Math.round).join(',')})`);
+  bg.addColorStop(1, `rgb(${vis.bg1.map(Math.round).join(',')})`);
+  ctx.fillStyle = bg; ctx.fillRect(0,0,W,H);
+
+  drawMilky(vis.milky);
+  drawStars(vis.stars);
+  drawMeteors(vis.meteors);
+  drawHills(vis.h1, vis.h2);
+  drawMist(vis.mist);
+  drawTrees(vis.trees);
+  drawClouds(vis.clouds);
+  drawSun(vis.sun);
+  drawDragons(vis.dragons);
+  drawMotes(vis.motes);
+  drawDust(vis.dust);
+  drawBats(vis.bats);
+  drawFireflies(vis.fireflies);
+  drawEgret();
+  drawGrass();
+}
+
+/* ════════════════ 场景与导轨 ════════════════ */
+const rail = document.getElementById('rail');
+const RAIL = [
+  ['intro','序 · 墨'],['sand','壹 · 沙地'],['stream','贰 · 树溪'],['bag','叁 · 书包'],
+  ['sieve','肆 · 筛子'],['mountain','伍 · 山里'],['night','陆 · 夜'],['ending','终 · 鹭']
+];
+RAIL.forEach(([s,label])=>{
+  const b = document.createElement('button');
+  b.className = 'rail-item'; b.dataset.scene = s;
+  b.setAttribute('aria-label', label);
+  b.innerHTML = `<span class="rl">${label}</span><span class="dot"></span>`;
+  b.addEventListener('click', ()=>{
+    const el = document.querySelector(`[data-scene="${s}"]`);
+    if(el) el.scrollIntoView({behavior:'smooth'});
+  });
+  rail.appendChild(b);
+});
+
+const io = new IntersectionObserver(entries=>{
+  for(const en of entries){
+    if(!en.isIntersecting) continue;
+    const s = en.target.dataset.scene;
+    if(s && SCENES[s]) cur = s;
+    if((s==='ending' || s==='intro') && (egret.state==='gone' || egret.alpha<1)){
+      egret.state='perched'; egret.alpha=1;
+    }
+    document.querySelectorAll('.rail-item').forEach(i=>
+      i.classList.toggle('on', i.dataset.scene===s));
+  }
+},{threshold:0.4});
+document.querySelectorAll('.scene').forEach(el=>io.observe(el));
+
+const rvIO = new IntersectionObserver(entries=>{
+  for(const en of entries){
+    if(en.isIntersecting){ en.target.classList.add('in'); rvIO.unobserve(en.target); }
+  }
+},{threshold:0.18});
+document.querySelectorAll('.rv').forEach(el=>rvIO.observe(el));
+
+/* 标题逐字入场 */
+(function(){
+  const el = document.getElementById('mainTitle');
+  const txt = el.textContent;
+  el.textContent = '';
+  [...txt].forEach((ch,i)=>{
+    const sp = document.createElement('span');
+    sp.textContent = ch;
+    sp.style.animationDelay = (0.25 + i*0.09)+'s';
+    el.appendChild(sp);
+  });
+})();
+
+/* 重点句逐字浮现（保留 <br> 结构） */
+document.querySelectorAll('.q.big').forEach(el=>{
+  const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+  const tns = [];
+  while(walk.nextNode()) tns.push(walk.currentNode);
+  for(const tn of tns){
+    if(!tn.nodeValue.trim()) continue;
+    const frag = document.createDocumentFragment();
+    [...tn.nodeValue].forEach((c,i)=>{
+      const s = document.createElement('span');
+      s.className = 'ch'; s.textContent = c;
+      s.style.animationDelay = (i*0.045)+'s';
+      frag.appendChild(s);
+    });
+    tn.parentNode.replaceChild(frag, tn);
+  }
+});
+
+/* 进度条 */
+const bar = document.getElementById('progress');
+addEventListener('scroll', ()=>{
+  const max = document.documentElement.scrollHeight - innerHeight;
+  bar.style.width = (max>0 ? scrollY/max*100 : 0)+'%';
+},{passive:true});
+
+/* ════════════════ 尾声仪式 ════════════════ */
+const gift = document.getElementById('gift');
+const sendGift = document.getElementById('sendGift');
+const ritualMsg = document.getElementById('ritualMsg');
+const egretZone = document.getElementById('egretZone');
+const scareEgret = document.getElementById('scareEgret');
+const finalQuote = document.getElementById('finalQuote');
+const again = document.getElementById('again');
+
+function doSend(){
+  const v = gift.value.trim();
+  if(!v){ gift.classList.add('shake'); setTimeout(()=>gift.classList.remove('shake'),450); return; }
+  for(let i=0;i<3;i++) fireflies.push(spawnFirefly(v.length>8 ? v.slice(0,8)+'…' : v));
+  ritualMsg.textContent = `「${v}」已经飞回童年的夜，替你再亮一会儿。`;
+  ritualMsg.classList.add('show');
+  gift.disabled = true; sendGift.disabled = true;
+  sendGift.textContent = '已放飞';
+  if(AC) sparkle();
+  setTimeout(()=>{ egretZone.classList.add('show'); }, 1700);
+}
+sendGift.addEventListener('click', doSend);
+gift.addEventListener('keydown', e=>{ if(e.key==='Enter') doSend(); });
+
+scareEgret.addEventListener('click', ()=>{
+  if(egret.state==='flee' || egret.state==='gone') return;
+  egret.state = 'flee';
+  egret.vx = rand(130,200); egret.vy = -70;
+  scareEgret.disabled = true;
+  scareEgret.textContent = '它惊飞了…';
+  if(AC) pluck();
+  setTimeout(()=> finalQuote.classList.add('show'), 500);
+});
+
+again.addEventListener('click', ()=> location.reload());
+
+/* 启动 */
+resize();
+addEventListener('resize', resize);
+addEventListener('pointermove', e=>{
+  if(e.pointerType!=='mouse') return;
+  tmx = (e.clientX/W - .5); tmy = (e.clientY/H - .5);
+},{passive:true});
+requestAnimationFrame(frame);
+
+</script>
+</body>
+</html>

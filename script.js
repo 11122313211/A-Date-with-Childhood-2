@@ -1,34 +1,68 @@
 'use strict';
 /* ════════════════════════════════════════════
-   与童年相约 · 深夜绘本 — script.js（幕布引擎 v2）
+   与童年相约 · 动画 — script.js（放映引擎 v1）
+   时间轴驱动的纯视觉短片：
+   九幕分镜 / 交叉溶解 / 自动惊鹭 / 循环放映
+   天幕引擎：星、银河、山脊、雾、树、日、云、蜻蜓、萤火、蝙蝠、流星、草浪、鹭鸶
+   声音引擎：WebAudio 合成环境声（风 / 溪 / 蝉 / 蛐蛐 / 微光 / 八音盒）
    ════════════════════════════════════════════ */
 const cv = document.getElementById('sky');
 const ctx = cv.getContext('2d');
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let W = 0, H = 0, DPR = 1, t = 0, last = 0;
 
-/* ── 场景参数表 ── */
+/* ── 场景天幕参数表 ── */
 const SCENES = {
-  intro:   {bg0:'#060a1c',bg1:'#0e1736',stars:1.0,clouds:2,fireflies:0,  motes:0,  bats:0,dragons:0,sun:0,   meteors:0,   h1:.5, h2:.85,trees:0,  milky:.3,  egret:'perched'},
-  sand:    {bg0:'#0d1a3d',bg1:'#213a6e',stars:.2, clouds:3,fireflies:0,  motes:0,  bats:0,dragons:2,sun:1,   meteors:0,   h1:.6, h2:1,  trees:0,  milky:0,   egret:null},
-  stream:  {bg0:'#0c1836',bg1:'#1d3260',stars:.25,clouds:2,fireflies:0,  motes:0,  bats:0,dragons:3,sun:.7,  meteors:0,   h1:.7, h2:1,  trees:1,  milky:0,   egret:null},
-  bag:     {bg0:'#070b1e',bg1:'#0f1833',stars:.5, clouds:0,fireflies:0,  motes:30, bats:0,dragons:0,sun:0,   meteors:0,   h1:.15,h2:.3, trees:0,  milky:.2,  egret:null},
-  sieve:   {bg0:'#080d22',bg1:'#142044',stars:.75,clouds:0,fireflies:3,  motes:16, bats:0,dragons:0,sun:0,   meteors:0,   h1:.2, h2:.4, trees:0,  milky:.35, egret:null},
-  mountain:{bg0:'#091028',bg1:'#17274e',stars:.4, clouds:4,fireflies:0,  motes:0,  bats:0,dragons:8,sun:.35, meteors:0,   h1:1,  h2:1,  trees:.6, milky:.2,  egret:null},
-  night:   {bg0:'#05081a',bg1:'#0b1232',stars:1.2,clouds:0,fireflies:26, motes:0,  bats:4,dragons:0,sun:0,   meteors:1,   h1:.35,h2:.55,trees:0,  milky:1,   egret:null},
-  ending:  {bg0:'#060a1c',bg1:'#0d1532',stars:1.0,clouds:0,fireflies:10, motes:0,  bats:1,dragons:0,sun:0,   meteors:.25, h1:.45,h2:.7, trees:0,  milky:.5,  egret:'perched'}
+  ink:     {bg0:'#060a1c',bg1:'#0e1736',stars:1.0, clouds:2,fireflies:0,  motes:0,  bats:0,dragons:0,sun:0,   meteors:0,   h1:.5, h2:.85,trees:0,  milky:.3,  dust:1, mist:.35, egret:'perched'},
+  sand:    {bg0:'#0d1a3d',bg1:'#213a6e',stars:.2, clouds:3,fireflies:0,  motes:0,  bats:0,dragons:2,sun:1,   meteors:0,   h1:.6, h2:1,  trees:0,  milky:0,   dust:1, mist:0,   egret:null},
+  stream:  {bg0:'#0c1836',bg1:'#1d3260',stars:.25,clouds:2,fireflies:0,  motes:0,  bats:0,dragons:3,sun:.7,  meteors:0,   h1:.7, h2:1,  trees:1,  milky:0,   dust:1, mist:.15, egret:null},
+  bag:     {bg0:'#070b1e',bg1:'#0f1833',stars:.5, clouds:0,fireflies:0,  motes:30, bats:0,dragons:0,sun:0,   meteors:0,   h1:.15,h2:.3, trees:0,  milky:.2,  dust:1, mist:0,   egret:null},
+  sieve:   {bg0:'#080d22',bg1:'#142044',stars:.75,clouds:0,fireflies:3,  motes:16, bats:0,dragons:0,sun:0,   meteors:0,   h1:.2, h2:.4, trees:0,  milky:.35, dust:1, mist:0,   egret:null},
+  street:  {bg0:'#0a1028',bg1:'#16224a',stars:.6, clouds:0,fireflies:2,  motes:8,  bats:0,dragons:0,sun:0,   meteors:.15, h1:.25,h2:.45,trees:0,  milky:.35, dust:1, mist:0,   egret:null},
+  mountain:{bg0:'#091028',bg1:'#17274e',stars:.4, clouds:4,fireflies:0,  motes:0,  bats:0,dragons:8,sun:.35, meteors:0,   h1:1,  h2:1,  trees:.6, milky:.2,  dust:1, mist:1,   egret:null},
+  night:   {bg0:'#05081a',bg1:'#0b1232',stars:1.2,clouds:0,fireflies:26, motes:0,  bats:4,dragons:0,sun:0,   meteors:1,   h1:.35,h2:.55,trees:0,  milky:1,   dust:1, mist:.1,  egret:null},
+  ending:  {bg0:'#060a1c',bg1:'#0d1532',stars:1.0,clouds:0,fireflies:10, motes:0,  bats:1,dragons:0,sun:0,   meteors:.25, h1:.45,h2:.7, trees:0,  milky:.5,  dust:1, mist:.25, egret:'perched'}
 };
-let cur = 'intro';
+let cur = 'ink';
+
+/* ── 时间轴（秒） ── */
+const TL = [
+  ['ink',10],['sand',11],['stream',11],['bag',9],['sieve',9],
+  ['street',9],['mountain',12],['night',13],['ending',14]
+];
+const TOTAL = TL.reduce((s,d)=>s+d[1],0);
+const OFFSETS = {};
+{ let acc = 0; for(const [id,d] of TL){ OFFSETS[id]=acc; acc+=d; } }
+let tl = 0, playing = true, egretFled = false;
+
+function sceneIdAt(time){
+  let idd = TL[TL.length-1][0];
+  for(const [id2] of TL){ if(time >= OFFSETS[id2]) idd = id2; }
+  return idd;
+}
+
+/* 定位参数：?t=秒 或 ?s=场景id —— 加载即跳到该时刻（可用于分享某一幕） */
+(function(){
+  const q = new URLSearchParams(location.search);
+  let seek = null;
+  if(q.has('t')){
+    const v = parseFloat(q.get('t'));
+    if(!isNaN(v)) seek = v;
+  } else if(q.has('s') && OFFSETS[q.get('s')] !== undefined){
+    seek = OFFSETS[q.get('s')] + 0.01;
+  }
+  if(seek !== null) tl = Math.max(0, Math.min(seek, TOTAL - 0.05));
+})();
 
 function hex2rgb(h){
   const n = parseInt(h.slice(1), 16);
   return [(n>>16)&255, (n>>8)&255, n&255];
 }
 /* 缓动中的可见值（含背景色的 RGB 通道） */
-const vis = {bg0:hex2rgb(SCENES.intro.bg0), bg1:hex2rgb(SCENES.intro.bg1)};
-for(const k in SCENES.intro){
+const vis = {bg0:hex2rgb(SCENES.ink.bg0), bg1:hex2rgb(SCENES.ink.bg1)};
+for(const k in SCENES.ink){
   if(k==='bg0' || k==='bg1' || k==='egret') continue;
-  vis[k] = SCENES.intro[k];
+  vis[k] = SCENES.ink[k];
 }
 const RGBS = {};
 for(const k in SCENES){
@@ -37,9 +71,13 @@ for(const k in SCENES){
 
 /* ── 粒子池 ── */
 let stars = [], bandStars = [], clouds = [], fireflies = [], motes = [], bats = [], meteors = [], dragons = [];
+let dust = [], grass = [], mistB = [];
 let hills1 = [], hills2 = [];
 const sun = {rot:0};
-const egret = {x:0, y:0, state:'perched', phase:0, alpha:1, vx:0, vy:0};
+const egret = {x:0, y:0, state:'perched', phase:0, alpha:1, vx:0, vy:0, tufts:[-1.6,2.2,-2.4,1.8,-1.2]};
+
+/* 鼠标视差（仅桌面） */
+let pmx = 0, pmy = 0, tmx = 0, tmy = 0;
 
 function rand(a,b){ return a + Math.random()*(b-a); }
 function rr(n){ return Math.round(n); }
@@ -73,6 +111,17 @@ function initSky(){
   /* 视差山脊 */
   hills1 = genHills(0.90, 42, 86, 2.2);
   hills2 = genHills(0.80, 60, 120, 3.2);
+  /* 前景草浪 */
+  grass = [];
+  for(let i=0;i<150;i++) grass.push({
+    x:Math.random()*W, h:rand(14,64), ph:Math.random()*Math.PI*2
+  });
+  grass.sort((a,b)=>a.h-b.h);
+  /* 山间雾带 */
+  mistB = [];
+  for(let i=0;i<3;i++) mistB.push({
+    y:rand(H*.3,H*.62), h:rand(28,64), s:rand(.6,1.3), vx:rand(6,14), x:-rand(0,W)
+  });
 }
 function genHills(base, ampMin, ampMax, step){
   const pts = [];
@@ -89,9 +138,9 @@ function approach(arr, want, spawn){
 function spawnCloud(){
   return {x:Math.random()*W, y:rand(H*0.06,H*0.5), s:rand(.7,1.6), vx:rand(4,10), seed:Math.random()*Math.PI*2};
 }
-function spawnFirefly(label){
+function spawnFirefly(){
   return {x:Math.random()*W, y:rand(H*0.15,H*0.9), vx:rand(-12,12), vy:rand(-12,12),
-    ph:Math.random()*Math.PI*2, sp:rand(.8,2.2), seed:Math.random()*10, px:0, py:0, label:label||null};
+    ph:Math.random()*Math.PI*2, sp:rand(.8,2.2), seed:Math.random()*10, px:0, py:0};
 }
 function spawnMote(){
   return {x:Math.random()*W, y:Math.random()*H, vy:rand(6,16), ph:Math.random()*Math.PI*2};
@@ -101,6 +150,9 @@ function spawnBat(){
 }
 function spawnDragon(){
   return {x:Math.random()*W, y:rand(H*0.2,H*0.7), vx:rand(-26,26), vy:rand(-10,10), ph:Math.random()*Math.PI*2};
+}
+function spawnDust(){
+  return {x:Math.random()*W, y:Math.random()*H, vy:rand(3,9), ph:Math.random()*Math.PI*2, r:rand(.6,1.5)};
 }
 
 /* ════════════════ 绘制 ════════════════ */
@@ -115,13 +167,13 @@ function drawMilky(a){
     const tw = .4 + .6*Math.abs(Math.sin(t*s.sp + s.ph));
     ctx.globalAlpha = a*tw*.8;
     ctx.fillStyle = '#cfe0ff';
-    ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 7); ctx.fill();
+    ctx.beginPath(); ctx.arc(s.x + pmx*8, s.y + pmy*5, s.r, 0, 7); ctx.fill();
   }
   ctx.restore();
 }
 function drawStars(a){
   if(a<=0.02) return;
-  ctx.save();
+  ctx.save(); ctx.translate(pmx*6, pmy*4);
   for(const s of stars){
     const tw = .45 + .55*Math.abs(Math.sin(t*s.sp + s.ph));
     ctx.globalAlpha = a*tw;
@@ -139,7 +191,7 @@ function drawStars(a){
 }
 function drawHills(a1, a2){
   if(a1<=0.015 && a2<=0.015) return;
-  const off1 = (scrollY*0.03) % W, off2 = (scrollY*0.07) % W;
+  const off1 = ((scrollY||0)*0.03 - pmx*12) % W, off2 = ((scrollY||0)*0.07 - pmx*7) % W;
   ctx.save();
   if(a2>0.015){
     ctx.globalAlpha = a2;
@@ -161,9 +213,24 @@ function drawHills(a1, a2){
   }
   ctx.restore();
 }
+function drawMist(a){
+  if(a<=0.015) return;
+  ctx.save(); ctx.globalAlpha = a*.55;
+  for(const m of mistB){
+    m.x += m.vx*0.016*(RM?0:1); if(m.x > W+320) m.x = -320;
+    const cx = m.x + 130*m.s;
+    const g = ctx.createLinearGradient(m.x, 0, m.x+260*m.s, 0);
+    g.addColorStop(0,'rgba(190,205,235,0)');
+    g.addColorStop(.5,'rgba(190,205,235,.055)');
+    g.addColorStop(1,'rgba(190,205,235,0)');
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.ellipse(cx, m.y, 130*m.s, m.h, 0, 0, 7); ctx.fill();
+  }
+  ctx.restore();
+}
 function drawTrees(a){
   if(a<=0.02) return;
-  const tx = W*0.16, ty = H*0.68;
+  const tx = W*0.16 + pmx*16, ty = H*0.68 + pmy*8;
   const g = ctx.createRadialGradient(tx,ty-46,8, tx,ty-46,190);
   g.addColorStop(0, `rgba(255,205,130,${.13*a})`); g.addColorStop(1, 'rgba(255,205,130,0)');
   ctx.save(); ctx.globalAlpha = a;
@@ -217,6 +284,28 @@ function drawSun(a){
   ctx.beginPath(); ctx.arc(x,y,R-1.5,0,7); ctx.stroke();
   ctx.restore();
 }
+function drawClouds(a){
+  if(a<=0.02) return;
+  ctx.save(); ctx.globalAlpha = a;
+  for(const c of clouds){
+    c.x += c.vx*0.016*(RM?0:1); if(c.x > W+160) c.x = -160;
+    const cx = c.x + pmx*9;
+    const wob = Math.sin(t*0.5 + c.seed)*4;
+    ctx.fillStyle = 'rgba(224,232,255,.11)';
+    ctx.beginPath();
+    ctx.arc(cx, c.y+wob, 46*c.s, 0, 7);
+    ctx.arc(cx+38*c.s, c.y-12*c.s+wob, 34*c.s, 0, 7);
+    ctx.arc(cx+80*c.s, c.y+wob, 42*c.s, 0, 7);
+    ctx.arc(cx+40*c.s, c.y+14*c.s+wob, 40*c.s, 0, 7);
+    ctx.fill();
+    ctx.fillStyle = 'rgba(240,246,255,.05)';
+    ctx.beginPath();
+    ctx.arc(cx+14*c.s, c.y-6*c.s+wob, 22*c.s, 0, 7);
+    ctx.arc(cx+52*c.s, c.y-10*c.s+wob, 18*c.s, 0, 7);
+    ctx.fill();
+  }
+  ctx.restore();
+}
 function drawDragons(a){
   if(a<=0.02) return;
   ctx.save(); ctx.globalAlpha = a;
@@ -260,16 +349,6 @@ function drawFireflies(a){
     g.addColorStop(1, 'rgba(255,190,80,0)');
     ctx.fillStyle = g;
     ctx.beginPath(); ctx.arc(f.x,f.y,Rr,0,7); ctx.fill();
-    if(f.label){
-      ctx.globalCompositeOperation = 'source-over';
-      ctx.font = '13px "Kaiti SC","STKaiti","KaiTi",serif';
-      ctx.textAlign = 'center';
-      ctx.fillStyle = 'rgba(255,236,190,.95)';
-      ctx.shadowColor = 'rgba(255,200,90,.9)'; ctx.shadowBlur = 10;
-      ctx.fillText(f.label, f.x, f.y - Rr - 10);
-      ctx.shadowBlur = 0;
-      ctx.globalCompositeOperation = 'lighter';
-    }
   }
   ctx.restore();
 }
@@ -282,6 +361,18 @@ function drawMotes(a){
     m.x += Math.sin(t*0.8+m.ph)*0.12*(RM?0:1);
     ctx.globalAlpha = a*(.12+.18*Math.abs(Math.sin(t*1.4+m.ph)));
     ctx.beginPath(); ctx.arc(m.x,m.y,1.1,0,7); ctx.fill();
+  }
+  ctx.restore();
+}
+function drawDust(a){
+  if(a<=0.01) return;
+  ctx.save(); ctx.globalAlpha = a;
+  ctx.fillStyle = '#ffe9c8';
+  for(const m of dust){
+    m.y -= m.vy*0.016*(RM?0:1); if(m.y<-10) m.y=H+10;
+    m.x += (Math.sin(t*0.5+m.ph)*0.4 + pmx*2)*0.016*(RM?0:1);
+    ctx.globalAlpha = a*(.05+.07*Math.abs(Math.sin(t*.9+m.ph)));
+    ctx.beginPath(); ctx.arc(m.x, m.y, m.r, 0, 7); ctx.fill();
   }
   ctx.restore();
 }
@@ -338,9 +429,9 @@ function drawEgret(){
   ctx.beginPath(); ctx.ellipse(x, y+2, 52, 9, 0, 0, 7); ctx.fill();
   ctx.strokeStyle = 'rgba(126,180,150,.5)'; ctx.lineWidth = 1.6; ctx.lineCap='round';
   for(let i=-2;i<=2;i++){
-    const gx = x + i*18 + rand(-3,3);
+    const gx = x + i*18 + egret.tufts[i+2];
     ctx.beginPath(); ctx.moveTo(gx, y+2);
-    ctx.quadraticCurveTo(gx-3, y-8, gx+2, y-14); ctx.stroke();
+    ctx.quadraticCurveTo(gx-3 + Math.sin(egret.phase+i)*1.5, y-8, gx+2, y-14); ctx.stroke();
   }
   if(egret.state==='perched'){
     egret.phase += 0.02*(RM?0:1);
@@ -390,12 +481,254 @@ function drawEgret(){
   }
   ctx.restore();
 }
+/* 前景草浪（最末层，压住画面下缘） */
+function drawGrass(){
+  ctx.save();
+  ctx.fillStyle = 'rgba(4,7,18,.88)';
+  ctx.beginPath(); ctx.moveTo(0,H);
+  for(const g of grass){
+    const sw = Math.sin(t*1.1 + g.ph)*3 + pmx*2;
+    ctx.quadraticCurveTo(g.x + sw*.4, H - g.h*.6, g.x + sw, H - g.h);
+    ctx.lineTo(g.x + sw + 1, H);
+  }
+  ctx.lineTo(W,H); ctx.closePath(); ctx.fill();
+  ctx.restore();
+}
+
+/* ════════════════ 声音引擎（WebAudio 合成环境声，无外部素材） ════════════════ */
+let AC = null, masterG = null, audioOn = false, audioInit = false, soundSeen = false;
+const SND = {wind:null, water:null, cicada:null};
+const SND_TGT = {
+  ink:     {wind:.45, water:0,   cicada:0,   chirp:0,   sparkle:.25, pluck:.1 },
+  sand:    {wind:.3,  water:0,   cicada:.75, chirp:0,   sparkle:0,   pluck:.08},
+  stream:  {wind:.35, water:.8,  cicada:.5,  chirp:0,   sparkle:0,   pluck:.1 },
+  bag:     {wind:.4,  water:0,   cicada:.15, chirp:.1,  sparkle:0,   pluck:.06},
+  sieve:   {wind:.35, water:0,   cicada:.05, chirp:.15, sparkle:.15, pluck:.08},
+  street:  {wind:.35, water:0,   cicada:.05, chirp:.1,  sparkle:.1,  pluck:.06},
+  mountain:{wind:.8,  water:0,   cicada:.3,  chirp:.08, sparkle:0,   pluck:.08},
+  night:   {wind:.5,  water:0,   cicada:.05, chirp:.8,  sparkle:.5,  pluck:.12},
+  ending:  {wind:.45, water:0,   cicada:0,   chirp:.5,  sparkle:.4,  pluck:.18}
+};
+const SND_CUR = {wind:0, water:0, cicada:0, chirp:0, sparkle:0, pluck:0};
+const sndBtn = document.getElementById('sndBtn');
+
+function initAudio(){
+  if(audioInit) return; audioInit = true;
+  const ACtor = window.AudioContext || window.webkitAudioContext;
+  if(!ACtor) return;
+  AC = new ACtor();
+  masterG = AC.createGain(); masterG.gain.value = 0;
+  masterG.connect(AC.destination);
+  /* 风：循环噪声 → 低通，截止频率随 LFO 缓慢呼吸 */
+  const nb = AC.createBuffer(1, AC.sampleRate*2, AC.sampleRate);
+  const nd = nb.getChannelData(0);
+  for(let i=0;i<nd.length;i++) nd[i] = Math.random()*2-1;
+  const wsrc = AC.createBufferSource(); wsrc.buffer = nb; wsrc.loop = true;
+  const wlp = AC.createBiquadFilter(); wlp.type='lowpass'; wlp.frequency.value=520; wlp.Q.value=.55;
+  const wg = AC.createGain(); wg.gain.value=0;
+  const wlfo = AC.createOscillator(); wlfo.frequency.value=.11;
+  const wlfoG = AC.createGain(); wlfoG.gain.value=220;
+  wlfo.connect(wlfoG); wlfoG.connect(wlp.frequency); wlfo.start();
+  wsrc.connect(wlp); wlp.connect(wg); wg.connect(masterG); wsrc.start();
+  SND.wind = wg;
+  /* 溪水：噪声 → 带通，增益 LFO 起伏如流 */
+  const wasrc = AC.createBufferSource(); wasrc.buffer = nb; wasrc.loop = true;
+  const wbp = AC.createBiquadFilter(); wbp.type='bandpass'; wbp.frequency.value=760; wbp.Q.value=1.1;
+  const wag = AC.createGain(); wag.gain.value=0;
+  const walfo = AC.createOscillator(); walfo.frequency.value=.19;
+  const walfoG = AC.createGain(); walfoG.gain.value=.05;
+  walfo.connect(walfoG); walfoG.connect(wag.gain); walfo.start();
+  wasrc.connect(wbp); wbp.connect(wag); wag.connect(masterG); wasrc.start();
+  SND.water = wag;
+  /* 蝉：双锯齿，振幅调制出夏日嗡鸣 */
+  const cg = AC.createGain(); cg.gain.value = 0;
+  const cbp = AC.createBiquadFilter(); cbp.type='lowpass'; cbp.frequency.value=5600; cbp.Q.value=.8;
+  cg.connect(cbp); cbp.connect(masterG);
+  const c1 = AC.createOscillator(); c1.type='sawtooth'; c1.frequency.value=5200;
+  const c2 = AC.createOscillator(); c2.type='sawtooth'; c2.frequency.value=6100;
+  const cog = AC.createGain(); cog.gain.value=.05;
+  c1.connect(cog); c2.connect(cog); cog.connect(cg);
+  const cam = AC.createOscillator(); cam.frequency.value=27;
+  const camG = AC.createGain(); camG.gain.value=.038;
+  cam.connect(camG); camG.connect(cog.gain); cam.start();
+  c1.start(); c2.start();
+  SND.cicada = cg;
+}
+function chirp(){  /* 蛐蛐 */
+  if(!AC || masterG.gain.value<=0.001) return;
+  const o = AC.createOscillator(); o.type='sine'; o.frequency.value = rand(3800,4700);
+  const g = AC.createGain(); g.gain.setValueAtTime(0, AC.currentTime);
+  g.gain.linearRampToValueAtTime(.02, AC.currentTime+.008);
+  g.gain.exponentialRampToValueAtTime(.0001, AC.currentTime+.07);
+  o.connect(g); g.connect(masterG);
+  o.start(); o.stop(AC.currentTime+.09);
+}
+function sparkle(){  /* 萤火虫微光 */
+  if(!AC || masterG.gain.value<=0.001) return;
+  const o = AC.createOscillator(); o.type='sine'; o.frequency.value = rand(900,1700);
+  const g = AC.createGain(); g.gain.setValueAtTime(0, AC.currentTime);
+  g.gain.linearRampToValueAtTime(.014, AC.currentTime+.01);
+  g.gain.exponentialRampToValueAtTime(.0001, AC.currentTime+.5);
+  o.connect(g); g.connect(masterG);
+  o.start(); o.stop(AC.currentTime+.55);
+}
+const PENTA = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5];
+function pluck(){  /* 八音盒音阶 */
+  if(!AC || masterG.gain.value<=0.001) return;
+  const f = PENTA[Math.floor(Math.random()*PENTA.length)];
+  const o = AC.createOscillator(); o.type='sine'; o.frequency.value = f;
+  const o2 = AC.createOscillator(); o2.type='sine'; o2.frequency.value = f*2;
+  const g = AC.createGain(); g.gain.setValueAtTime(0, AC.currentTime);
+  g.gain.linearRampToValueAtTime(.022, AC.currentTime+.015);
+  g.gain.exponentialRampToValueAtTime(.0001, AC.currentTime+1.6);
+  const g2 = AC.createGain(); g2.gain.value = .18;
+  o.connect(g); o2.connect(g2); g2.connect(g); g.connect(masterG);
+  o.start(); o2.start(); o.stop(AC.currentTime+1.7); o2.stop(AC.currentTime+1.7);
+}
+let sndTimer = 0;
+function updateAudio(dt){
+  if(!AC) return;
+  const tgt = SND_TGT[cur];
+  for(const k in SND_CUR) SND_CUR[k] += (tgt[k]-SND_CUR[k])*0.03;
+  SND.wind.gain.value = SND_CUR.wind*0.16;
+  SND.water.gain.value = SND_CUR.water*0.2;
+  SND.cicada.gain.value = SND_CUR.cicada*0.06;
+  sndTimer += dt;
+  if(sndTimer > .22){
+    sndTimer = 0;
+    if(Math.random() < SND_CUR.chirp*.16) chirp();
+    if(Math.random() < SND_CUR.sparkle*.12) sparkle();
+    if(Math.random() < SND_CUR.pluck*.1) pluck();
+  }
+}
+function setSound(on){
+  if(!AC) return;
+  audioOn = on;
+  const g = masterG.gain;
+  g.cancelScheduledValues(AC.currentTime);
+  g.setTargetAtTime(on?0.4:0, AC.currentTime, .35);
+  sndBtn.classList.toggle('on', on);
+  sndBtn.textContent = on ? '🔊' : '🔇';
+  if(on){ if(AC.state==='suspended') AC.resume(); }
+  else AC.suspend();
+}
+function kickAudio(){
+  if(!AC) initAudio();
+  if(AC && AC.state==='suspended' && audioOn) AC.resume();
+  if(!soundSeen){ soundSeen = true; setSound(true); }
+}
+sndBtn.addEventListener('click', ()=>{
+  if(!AC) initAudio();
+  if(!audioOn && AC && AC.state==='suspended') AC.resume();
+  setSound(!audioOn);
+});
+['pointerdown','keydown','touchstart'].forEach(ev=>
+  addEventListener(ev, kickAudio, {passive:true}));
+
+/* ════════════════ 放映：场景切换与清理调度 ════════════════ */
+let activeId = null;
+const cleanTimers = new Map();
+
+function activate(id){
+  if(activeId === id) return;
+  document.querySelectorAll('.scene').forEach(el=>{
+    const sid = el.dataset.scene;
+    if(sid === id){
+      const old = cleanTimers.get(sid);
+      if(old){ clearTimeout(old); cleanTimers.delete(sid); }
+      el.querySelectorAll('.rv').forEach(r=>r.classList.remove('in'));
+      el.classList.remove('active');
+      el.classList.remove('play');
+      void el.offsetWidth;               /* 强制重排，让入场动画从头播 */
+      el.classList.add('active');
+      el.classList.add('play');
+      el.querySelectorAll('.rv').forEach(r=>r.classList.add('in'));
+    } else if(el.classList.contains('active')){
+      el.classList.remove('active');     /* 立即开始交叉溶解淡出 */
+      const tm = setTimeout(()=>{        /* 淡出完成后才复位动画，避免闪没 */
+        el.querySelectorAll('.rv').forEach(r=>r.classList.remove('in'));
+        el.classList.remove('play');
+        cleanTimers.delete(sid);
+      }, 1850);
+      cleanTimers.set(sid, tm);
+    }
+  });
+  activeId = id; cur = id;
+  document.querySelectorAll('.rail-item').forEach(i=>
+    i.classList.toggle('on', i.dataset.scene===id));
+  if(SCENES[id].egret === 'perched' && egret.state !== 'flee'){
+    egret.state='perched'; egret.alpha=1;
+    egret.x=W*0.7; egret.y=H*0.74; egret.vx=0; egret.vy=0;
+  }
+  if(id === 'ending'){ egretFled = false; }
+}
+
+/* ── 导轨圆点 ── */
+const rail = document.getElementById('rail');
+TL.forEach(([id])=>{
+  const b = document.createElement('button');
+  b.className = 'rail-item'; b.dataset.scene = id;
+  b.setAttribute('aria-label', '章节 ' + id);
+  b.addEventListener('click', ()=>{
+    tl = OFFSETS[id] + 0.01;
+    activeId = null;          /* 允许重进当前幕以重放入场 */
+    activate(id);
+  });
+  rail.appendChild(b);
+});
+
+/* ── 控制簇 ── */
+const btnPlay = document.getElementById('btnPlay');
+const btnRestart = document.getElementById('btnRestart');
+const bar = document.getElementById('progress');
+
+function setPlaying(p){
+  playing = p;
+  btnPlay.textContent = p ? '⏸' : '▶';
+  btnPlay.setAttribute('aria-label', p ? '暂停' : '播放');
+}
+btnPlay.addEventListener('click', ()=> setPlaying(!playing));
+btnRestart.addEventListener('click', ()=>{
+  tl = 0; activeId = null;
+  activate(TL[0][0]);
+});
+addEventListener('keydown', e=>{
+  if(e.code === 'Space' && (e.target === document.body)){
+    e.preventDefault(); setPlaying(!playing);
+  }
+});
+
+/* 惊飞鹭鸶（尾声自动演出） */
+function fleeEgret(){
+  if(egret.state !== 'perched') return;
+  egret.state = 'flee';
+  egret.vx = rand(130,200); egret.vy = -70;
+  pluck();
+}
 
 /* ════════════════ 主循环 ════════════════ */
 function frame(now){
   requestAnimationFrame(frame);
   const dt = Math.min((now-last)/1000, 0.05) || 0.016; last = now;
+  pmx += (tmx-pmx)*0.04; pmy += (tmy-pmy)*0.04;
+
+  /* 时间轴推进与循环 */
+  if(playing){
+    tl += dt;
+    if(tl >= TOTAL){ tl -= TOTAL; activeId = null; }
+  }
+  const target = sceneIdAt(tl);
+  activate(target);
+
+  /* 尾声：第 6 秒自动惊飞鹭鸶 */
+  if(cur==='ending' && !egretFled && (tl - OFFSETS.ending) > 6){
+    egretFled = true; fleeEgret();
+  }
+
+  bar.style.width = (tl/TOTAL*100).toFixed(2) + '%';
+
   t += dt*(RM?0:1);
+  updateAudio(dt);
 
   /* 场景缓动：数值键 + 背景色通道 */
   const tgt = SCENES[cur];
@@ -414,6 +747,7 @@ function frame(now){
   approach(motes, rr(vis.motes), spawnMote);
   approach(bats, rr(vis.bats), spawnBat);
   approach(dragons, rr(vis.dragons), spawnDragon);
+  approach(dust, rr(vis.dust*26), spawnDust);
 
   ctx.clearRect(0,0,W,H);
   const bg = ctx.createLinearGradient(0,0,0,H);
@@ -425,130 +759,33 @@ function frame(now){
   drawStars(vis.stars);
   drawMeteors(vis.meteors);
   drawHills(vis.h1, vis.h2);
+  drawMist(vis.mist);
   drawTrees(vis.trees);
   drawClouds(vis.clouds);
   drawSun(vis.sun);
   drawDragons(vis.dragons);
   drawMotes(vis.motes);
+  drawDust(vis.dust);
   drawBats(vis.bats);
   drawFireflies(vis.fireflies);
   drawEgret();
+  drawGrass();
 }
-function drawClouds(a){
-  if(a<=0.02) return;
-  ctx.save(); ctx.globalAlpha = a;
-  for(const c of clouds){
-    c.x += c.vx*0.016*(RM?0:1); if(c.x > W+160) c.x = -160;
-    const wob = Math.sin(t*0.5 + c.seed)*4;
-    ctx.fillStyle = 'rgba(224,232,255,.11)';
-    ctx.beginPath();
-    ctx.arc(c.x, c.y+wob, 46*c.s, 0, 7);
-    ctx.arc(c.x+38*c.s, c.y-12*c.s+wob, 34*c.s, 0, 7);
-    ctx.arc(c.x+80*c.s, c.y+wob, 42*c.s, 0, 7);
-    ctx.arc(c.x+40*c.s, c.y+14*c.s+wob, 40*c.s, 0, 7);
-    ctx.fill();
-    ctx.fillStyle = 'rgba(240,246,255,.05)';
-    ctx.beginPath();
-    ctx.arc(c.x+14*c.s, c.y-6*c.s+wob, 22*c.s, 0, 7);
-    ctx.arc(c.x+52*c.s, c.y-10*c.s+wob, 18*c.s, 0, 7);
-    ctx.fill();
-  }
-  ctx.restore();
-}
-
-/* ════════════════ 场景与导轨 ════════════════ */
-const rail = document.getElementById('rail');
-const RAIL = [
-  ['intro','序 · 墨'],['sand','壹 · 沙地'],['stream','贰 · 树溪'],['bag','叁 · 书包'],
-  ['sieve','肆 · 筛子'],['mountain','伍 · 山里'],['night','陆 · 夜'],['ending','终 · 鹭']
-];
-RAIL.forEach(([s,label])=>{
-  const b = document.createElement('button');
-  b.className = 'rail-item'; b.dataset.scene = s;
-  b.setAttribute('aria-label', label);
-  b.innerHTML = `<span class="rl">${label}</span><span class="dot"></span>`;
-  b.addEventListener('click', ()=>{
-    const el = document.querySelector(`[data-scene="${s}"]`);
-    if(el) el.scrollIntoView({behavior:'smooth'});
-  });
-  rail.appendChild(b);
-});
-
-const io = new IntersectionObserver(entries=>{
-  for(const en of entries){
-    if(!en.isIntersecting) continue;
-    const s = en.target.dataset.scene;
-    if(s && SCENES[s]) cur = s;
-    if((s==='ending' || s==='intro') && (egret.state==='gone' || egret.alpha<1)){
-      egret.state='perched'; egret.alpha=1;
-    }
-    document.querySelectorAll('.rail-item').forEach(i=>
-      i.classList.toggle('on', i.dataset.scene===s));
-  }
-},{threshold:0.4});
-document.querySelectorAll('.scene').forEach(el=>io.observe(el));
-
-const rvIO = new IntersectionObserver(entries=>{
-  for(const en of entries){
-    if(en.isIntersecting){ en.target.classList.add('in'); rvIO.unobserve(en.target); }
-  }
-},{threshold:0.18});
-document.querySelectorAll('.rv').forEach(el=>rvIO.observe(el));
-
-/* 标题逐字入场 */
-(function(){
-  const el = document.getElementById('mainTitle');
-  const txt = el.textContent;
-  el.textContent = '';
-  [...txt].forEach((ch,i)=>{
-    const sp = document.createElement('span');
-    sp.textContent = ch;
-    sp.style.animationDelay = (0.25 + i*0.09)+'s';
-    el.appendChild(sp);
-  });
-})();
-
-/* 进度条 */
-const bar = document.getElementById('progress');
-addEventListener('scroll', ()=>{
-  const max = document.documentElement.scrollHeight - innerHeight;
-  bar.style.width = (max>0 ? scrollY/max*100 : 0)+'%';
-},{passive:true});
-
-/* ════════════════ 尾声仪式 ════════════════ */
-const gift = document.getElementById('gift');
-const sendGift = document.getElementById('sendGift');
-const ritualMsg = document.getElementById('ritualMsg');
-const egretZone = document.getElementById('egretZone');
-const scareEgret = document.getElementById('scareEgret');
-const finalQuote = document.getElementById('finalQuote');
-const again = document.getElementById('again');
-
-function doSend(){
-  const v = gift.value.trim();
-  if(!v){ gift.classList.add('shake'); setTimeout(()=>gift.classList.remove('shake'),450); return; }
-  for(let i=0;i<3;i++) fireflies.push(spawnFirefly(v.length>8 ? v.slice(0,8)+'…' : v));
-  ritualMsg.textContent = `「${v}」已经飞回童年的夜，替你再亮一会儿。`;
-  ritualMsg.classList.add('show');
-  gift.disabled = true; sendGift.disabled = true;
-  sendGift.textContent = '已放飞';
-  setTimeout(()=>{ egretZone.classList.add('show'); }, 1700);
-}
-sendGift.addEventListener('click', doSend);
-gift.addEventListener('keydown', e=>{ if(e.key==='Enter') doSend(); });
-
-scareEgret.addEventListener('click', ()=>{
-  if(egret.state==='flee' || egret.state==='gone') return;
-  egret.state = 'flee';
-  egret.vx = rand(130,200); egret.vy = -70;
-  scareEgret.disabled = true;
-  scareEgret.textContent = '它惊飞了…';
-  setTimeout(()=> finalQuote.classList.add('show'), 500);
-});
-
-again.addEventListener('click', ()=> location.reload());
 
 /* 启动 */
 resize();
 addEventListener('resize', resize);
+addEventListener('pointermove', e=>{
+  if(e.pointerType!=='mouse') return;
+  tmx = (e.clientX/W - .5); tmy = (e.clientY/H - .5);
+},{passive:true});
+setPlaying(true);
+/* 带定位参数时：首帧即快照目标场景（背景/粒子数不缓动） */
+{
+  const sid = sceneIdAt(tl);
+  const tg = SCENES[sid];
+  for(const k in vis){ if(k==='bg0'||k==='bg1'||k==='egret') continue; vis[k] = tg[k]; }
+  vis.bg0 = hex2rgb(tg.bg0); vis.bg1 = hex2rgb(tg.bg1);
+}
+activate(sceneIdAt(tl));
 requestAnimationFrame(frame);
