@@ -1,6 +1,6 @@
 /* ════════════════════════════════════════════
-   与童年相约 · 动画 — style.css（影片舞台版）
-   全屏分镜 · 时间轴放映 · 无文字 · 交叉溶解转场
+   与童年相约 · 动画 — style.css v2（运镜版）
+   连续推移传送带 · 黄金分割锚点 · 弹簧回弹曲线
    ════════════════════════════════════════════ */
 :root{
   --bg0:#070b1e; --bg1:#101a38;
@@ -8,6 +8,8 @@
   --accent:#ffb84d; --accent-soft:rgba(255,184,77,.32);
   --c-red:#ff6b5e; --c-green:#8fd694; --c-blue:#7ec8ff; --c-pink:#ffb3c6;
   --c-purple:#b9a6ff; --c-yellow:#ffe08a;
+  --spring:cubic-bezier(.26,1.42,.44,1);      /* 回弹 */
+  --spring-soft:cubic-bezier(.22,1.28,.4,1);
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{height:100%}
@@ -22,11 +24,10 @@ body{
 /* ── 天幕 ── */
 #sky{position:fixed;inset:0;z-index:0;pointer-events:none}
 .vignette{position:fixed;inset:0;z-index:4;pointer-events:none;
-  background:radial-gradient(120% 95% at 50% 40%, transparent 52%, rgba(3,5,14,.6) 100%)}
+  background:radial-gradient(120% 95% at 50% 40%, transparent 52%, rgba(3,5,14,.62) 100%)}
 .grain{position:fixed;inset:0;z-index:5;pointer-events:none;opacity:.06;mix-blend-mode:overlay;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E")}
 
-/* 片长进度条 */
 #progress{position:fixed;left:0;bottom:0;height:3px;width:0;z-index:9;
   background:linear-gradient(90deg,var(--accent),var(--c-pink));border-radius:0 3px 3px 0}
 
@@ -36,108 +37,138 @@ body{
   border:1px solid rgba(255,255,255,.14);background:rgba(10,14,32,.55);
   backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
   color:var(--ink-dim);font-size:1rem;line-height:1;cursor:pointer;
-  transition:all .3s;box-shadow:0 6px 20px rgba(0,0,0,.35)}
-.cbtn:hover{color:var(--ink);border-color:var(--accent-soft);transform:translateY(-1px)}
+  transition:all .3s var(--spring-soft);box-shadow:0 6px 20px rgba(0,0,0,.35)}
+.cbtn:hover{color:var(--ink);border-color:var(--accent-soft);transform:translateY(-2px)}
 .cbtn.on{color:var(--accent);border-color:rgba(255,184,77,.5);box-shadow:0 0 16px rgba(255,184,77,.25)}
 .cbtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
-/* ── 章节圆点导轨（无标签） ── */
+/* ── 章节圆点导轨 ── */
 #rail{position:fixed;right:26px;top:50%;transform:translateY(-50%);z-index:8;
   display:flex;flex-direction:column;gap:14px;align-items:center}
 .rail-item{display:block;width:9px;height:9px;padding:0;border:none;border-radius:50%;cursor:pointer;
-  background:rgba(242,233,216,.22);transition:all .45s ease}
+  background:rgba(242,233,216,.22);transition:all .45s var(--spring)}
 .rail-item:hover{background:rgba(242,233,216,.55)}
-.rail-item.on{background:var(--accent);box-shadow:0 0 10px rgba(255,184,77,.75);transform:scale(1.35)}
+.rail-item.on{background:var(--accent);box-shadow:0 0 10px rgba(255,184,77,.75);transform:scale(1.5)}
 .rail-item:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @media (max-width:820px){#rail{right:12px;gap:11px}}
 
-/* ── 影片舞台 ── */
-.scene{position:absolute;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;
-  padding:6vh 7vw 9vh;
-  opacity:0;visibility:hidden;transform:scale(.985);
-  transition:opacity 1.7s ease, transform 1.7s ease, visibility 0s linear 1.7s}
-.scene.active{opacity:1;visibility:visible;transform:none;
-  transition:opacity 1.7s ease, transform 1.7s ease}
-
-/* 每幕轻微推轨（.play 贯穿淡入淡出全程） */
+/* ══ 影片舞台：连续推移传送带 ══
+   每一幕是一整屏「站台」，站间距 = φ×屏宽，由 JS 相机驱动 translate3d；
+   主体锚定在黄金分割点（38.2% / 61.8%），左右上下交替。 */
+.scene{position:absolute;inset:0;z-index:3;will-change:transform,opacity;
+  contain:layout paint style;pointer-events:none}
 .scene svg{overflow:visible;transform-origin:50% 55%}
-.scene.play .art>svg,.scene.play .fig-sieve>svg{animation:kb 19s ease-in-out infinite alternate}
-@keyframes kb{from{transform:scale(1) translateY(0)}to{transform:scale(1.045) translateY(-6px)}}
 
-/* 插图取景（每幕各自尺寸） */
+.art,.art-row,.mini-row,.fig-sieve,.night-jar,.art-end{position:absolute;transform:translate(-50%,-50%)}
 .art{display:flex;justify-content:center;filter:drop-shadow(0 18px 44px rgba(0,0,0,.45))}
-.art-row{display:flex;align-items:flex-end;justify-content:center;gap:5vw;width:100%}
-#scInk .art svg{width:min(560px,80vw)}
-#scSand .art-row .art:first-child svg{width:min(430px,62vw)}
-#scSand .art-face svg{width:min(150px,30vw)}
-#scStream .art svg{width:min(560px,78vw)}
-#scBag .art svg{width:min(360px,58vw)}
-#scSieve .fig-sieve{width:min(430px,74vw)}
-#scStreet .art svg{width:min(500px,72vw)}
+.art-row{display:flex;align-items:flex-end;justify-content:center;gap:5vw;width:max-content}
+.mini-row{display:flex;gap:2vw}
+
+/* 黄金分割锚点（每幕交替取 38.2 / 61.8） */
+#scInk      .art      {left:50%;  top:44%}
+#scSand     .art-row  {left:60.8%;top:40%}
+#scSand     .mini-row {left:29%;  top:74%}
+#scStream   .art      {left:38.2%;top:58%}
+#scBag      .art      {left:50%;  top:42%}
+#scSieve    .fig-sieve{left:60.5%;top:58%}
+#scStreet   .art      {left:38.2%;top:48%}
+#scMountain .art      {left:60.5%;top:52%}
+#scNight    .night-jar{left:38.2%;top:50%}
+#scEnding   .art-end  {left:50%;  top:56%}
+
+/* 插图取景 */
+#scInk .art svg{width:min(540px,78vw)}
+#scSand .art-row .art:first-child svg{width:min(420px,60vw)}
+#scSand .art-face svg{width:min(148px,30vw)}
+#scSand .mini-row svg{width:min(88px,12vw)}
+#scStream .art svg{width:min(550px,76vw)}
+#scBag .art svg{width:min(350px,56vw)}
+#scSieve .fig-sieve{width:min(430px,72vw)}
+#scStreet .art svg{width:min(480px,70vw)}
 #scMountain .art svg{width:min(520px,74vw)}
-#scNight .night-jar{width:min(450px,66vw)}
+#scNight .night-jar{width:min(450px,64vw)}
+#scEnding .art-end svg{width:min(430px,60vw)}
 @media (max-width:640px){
-  .scene{padding:5vh 6vw 8vh}
-  #scInk .art svg{width:min(420px,86vw)}
-  #scSand .art-row .art:first-child svg{width:min(320px,70vw)}
-  #scSand .art-face svg{width:min(110px,26vw)}
+  #scInk .art svg{width:min(400px,84vw)}
+  #scSand .art-row .art:first-child svg{width:min(300px,66vw)}
+  #scSand .art-face svg{width:min(104px,24vw)}
+  #scSand .mini-row svg{width:min(64px,14vw)}
 }
 
-/* ── 浮现节奏（激活时按 d1..d8 级联） ── */
-.rv{opacity:0;transform:translateY(22px) scale(.99);
-  transition:opacity 1.15s cubic-bezier(.2,.6,.2,1),transform 1.15s cubic-bezier(.2,.6,.2,1)}
-.rv.in{opacity:1;transform:none}
-.rv.d1{transition-delay:.15s}.rv.d2{transition-delay:.5s}.rv.d3{transition-delay:.85s}
-.rv.d4{transition-delay:1.2s}.rv.d5{transition-delay:1.7s}.rv.d6{transition-delay:2.1s}
-.rv.d7{transition-delay:2.5s}.rv.d8{transition-delay:2.9s}
+/* 推轨呼吸：缩放 + 微旋（挂在 play 上贯穿出入场） */
+.scene.play .art>svg,.scene.play .fig-sieve>svg,.scene.play .art-row>div>svg{
+  animation:kb 17s ease-in-out infinite alternate}
+@keyframes kb{
+  from{transform:scale(1) translateY(0) rotate(-.45deg)}
+  to{transform:scale(1.05) translateY(-9px) rotate(.55deg)}}
+
+/* ── 浮现节奏（弹簧回弹曲线，激活时级联） ── */
+.rv{opacity:0;transform:translateY(30px) scale(.93) rotate(1.8deg);
+  transition:opacity .85s cubic-bezier(.22,.68,.32,1),
+             transform 1.15s var(--spring)}
+.rv.in{opacity:1;transform:translateY(0) scale(1) rotate(0deg)}
+.rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.42s}.rv.d3{transition-delay:.74s}
+.rv.d4{transition-delay:1.06s}.rv.d5{transition-delay:1.44s}.rv.d6{transition-delay:1.82s}
+.rv.d7{transition-delay:2.2s}.rv.d8{transition-delay:2.58s}
 
 /* ══════════ 各幕插图动画 ══════════ */
 
 /* 墨渍与城堡 */
 .blot{opacity:0}
-.scene.play .blot{animation:blot 2.6s cubic-bezier(.3,.8,.3,1) .3s forwards;transform-origin:50% 50%}
-@keyframes blot{from{transform:scale(.15);opacity:0}55%{opacity:1}to{transform:scale(1);opacity:1}}
-.inkdrop{animation:inkdrop 2.8s ease-in 1.4s infinite}
+.scene.play .blot{animation:blot 2.2s cubic-bezier(.3,1.35,.45,1) .3s forwards;transform-origin:50% 50%}
+@keyframes blot{0%{transform:scale(.1);opacity:0}60%{transform:scale(1.14);opacity:.96}100%{transform:scale(1);opacity:1}}
+.inkdrop{animation:inkdrop 2.6s ease-in 1.3s infinite}
 @keyframes inkdrop{0%{transform:translateY(0) scaleX(1);opacity:0}8%{opacity:1}
   70%{transform:translateY(150px) scaleX(.5);opacity:.9}100%{transform:translateY(170px) scaleX(.5);opacity:0}}
 .castle-fade{opacity:0}
-.rv.in .castle-fade{animation:fadein 2.4s ease .9s forwards}
-.flag{transform-box:fill-box;transform-origin:0% 50%;animation:flagwave 3.4s ease-in-out 1.6s infinite}
-.flag.f2{animation-delay:.9s}
-@keyframes flagwave{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(10deg)}}
+.rv.in .castle-fade{animation:castlein 2.6s var(--spring-soft) .8s forwards}
+@keyframes castlein{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.flag{transform-box:fill-box;transform-origin:0% 50%;animation:flagwave 3.2s ease-in-out 1.5s infinite}
+.flag.f2{animation-delay:.85s}
+@keyframes flagwave{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(11deg)}}
 
 /* 蜡笔描线 */
 .line-draw{fill:none;stroke-linecap:round;stroke-linejoin:round;
   stroke-dasharray:900;stroke-dashoffset:900}
-.rv.in .line-draw{animation:draw 3.4s cubic-bezier(.3,.6,.3,1) .25s forwards}
+.rv.in .line-draw{animation:draw 3.2s cubic-bezier(.34,.62,.36,1) .25s forwards}
 @keyframes draw{to{stroke-dashoffset:0}}
 @keyframes fadein{to{opacity:1}}
 
 .blush{fill:var(--c-pink);opacity:0}
-.rv.in .blush{animation:fadein 1s ease 1.7s forwards}
-.rv.in .blush.b2{animation-delay:1.9s}
+.rv.in .blush{animation:fadein 1s ease 1.6s forwards}
+.rv.in .blush.b2{animation-delay:1.8s}
 .cat-eye{fill:var(--c-red);opacity:0}
-.rv.in .cat-eye{animation:fadein 1s ease 1.1s forwards}
+.rv.in .cat-eye{animation:fadein 1s ease 1.05s forwards}
 
 .f-dimple{fill:var(--c-pink);opacity:0;transform-origin:50% 50%;transform-box:fill-box}
-.rv.in .f-dimple{animation:dimple 1s cubic-bezier(.3,1.6,.4,1) 1s forwards}
-.rv.in .f-dimple.d2{animation-delay:1.35s}
-@keyframes dimple{0%{opacity:0;transform:scale(0)}70%{opacity:1;transform:scale(1.35)}100%{opacity:1;transform:scale(1)}}
+.rv.in .f-dimple{animation:dimple .9s cubic-bezier(.3,1.7,.4,1) 1s forwards}
+.rv.in .f-dimple.d2{animation-delay:1.3s}
+@keyframes dimple{0%{opacity:0;transform:scale(0)}68%{opacity:1;transform:scale(1.5)}100%{opacity:1;transform:scale(1)}}
+
+/* 乐极 · 哭极的小脸 */
+.face-laugh{transform-box:fill-box;transform-origin:50% 80%;animation:laughhop 2.6s var(--spring) infinite}
+@keyframes laughhop{0%,100%{transform:translateY(0) rotate(-3deg)}18%{transform:translateY(-13%) rotate(4deg)}36%{transform:translateY(0) rotate(-2deg)}54%{transform:translateY(-8%) rotate(3deg)}72%{transform:translateY(0)}}
+.face-cry{animation:cryshiver 3.4s ease-in-out infinite}
+@keyframes cryshiver{0%,100%{transform:rotate(0)}20%{transform:rotate(-2.4deg)}40%{transform:rotate(2deg)}60%{transform:rotate(-1.4deg)}80%{transform:rotate(1deg)}}
+.tear{opacity:0;transform-box:fill-box}
+.rv.in .tear{animation:tearfall 2.2s ease-in 1.4s infinite}
+@keyframes tearfall{0%{opacity:0;transform:translateY(0) scaleY(.7)}12%{opacity:1}
+  70%{transform:translateY(17px) scaleY(1.15)}100%{opacity:0;transform:translateY(21px) scaleY(1.2)}}
 
 /* 草帽与溪 */
-.hat{animation:hatbob 3.2s ease-in-out infinite;transform-origin:50% 80%}
-@keyframes hatbob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-5px) rotate(4deg)}}
-.water{stroke:var(--c-blue);stroke-dasharray:34 22;animation:waterflow 7s linear infinite}
-.water.w2{stroke-dasharray:26 18;animation-duration:9.5s;animation-delay:.6s}
+.hat{animation:hatbob 3s ease-in-out infinite;transform-origin:50% 80%}
+@keyframes hatbob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-6px) rotate(5deg)}}
+.water{stroke:var(--c-blue);stroke-dasharray:34 22;animation:waterflow 6.4s linear infinite}
+.water.w2{stroke-dasharray:26 18;animation-duration:9s;animation-delay:.6s}
 @keyframes waterflow{to{stroke-dashoffset:-112}}
-.swim{animation:swim 4.4s ease-in-out infinite}
-.swim.s2{animation-delay:1.3s}
-@keyframes swim{0%,100%{transform:translateX(0)}50%{transform:translateX(7px)}}
+.swim{animation:swim 4.2s ease-in-out infinite}
+.swim.s2{animation-delay:1.25s}
+@keyframes swim{0%,100%{transform:translateX(0)}50%{transform:translateX(8px)}}
 .shrimp{stroke:var(--c-red);opacity:0}
-.rv.in .shrimp{animation:fadein 1s ease 1.3s forwards}
+.rv.in .shrimp{animation:fadein 1s ease 1.25s forwards}
 .bubble{fill:rgba(126,200,255,.4);opacity:0}
-.rv.in .bubble{animation:bub 2.6s ease-in 1.6s infinite}
-@keyframes bub{0%{transform:translateY(0);opacity:0}12%{opacity:1}100%{transform:translateY(-26px);opacity:0}}
+.rv.in .bubble{animation:bub 2.4s ease-in 1.5s infinite}
+@keyframes bub{0%{transform:translateY(0);opacity:0}12%{opacity:1}100%{transform:translateY(-27px);opacity:0}}
 
 /* 书包 */
 .stitch{fill:none;stroke:rgba(255,224,138,.4);stroke-width:1.2;stroke-dasharray:5 4;stroke-linecap:round}
@@ -147,108 +178,185 @@ body{
 .patch-x{fill:none;stroke:rgba(255,224,138,.5);stroke-width:1.3;stroke-linecap:round}
 .paper{fill:rgba(242,233,216,.13);stroke:rgba(242,233,216,.4);stroke-width:1.4}
 .paper-scribble{fill:none;stroke:rgba(242,233,216,.42);stroke-width:1.6;stroke-linecap:round}
-.paper-fall{animation:paperfall 3s ease-in 1s infinite}
+.paper-fall{animation:paperfall 3s cubic-bezier(.5,.05,.7,.5) 1s infinite}
 @keyframes paperfall{
   0%{transform:translate(0,-6px) rotate(0);opacity:0}
   10%{opacity:1}
-  100%{transform:translate(18px,52px) rotate(30deg);opacity:0}}
+  100%{transform:translate(18px,54px) rotate(32deg);opacity:0}}
 
-/* 筛子 */
+/* 筛子 + 缓释胶囊 */
 .sieve-hole{fill:rgba(242,233,216,.26)}
 .sieve-line{fill:none;stroke:var(--c-blue);stroke-width:2.6;stroke-linecap:round}
 .sieve-rim{fill:none;stroke:var(--c-blue);stroke-width:3.4;stroke-linecap:round}
-.sieve-sway{animation:sieve-sway 5.5s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 92%}
-@keyframes sieve-sway{0%,100%{transform:rotate(-1.1deg)}50%{transform:rotate(1.3deg)}}
-.fig-sieve{position:relative;margin:0 auto}
+.sieve-sway{animation:sieve-sway 5.2s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 92%}
+@keyframes sieve-sway{0%,100%{transform:rotate(-1.3deg)}50%{transform:rotate(1.5deg)}}
+.fig-sieve>.sieve-sway{width:100%;height:auto;display:block}
+.capsule-svg{position:absolute;right:-4%;top:-30%;width:26%;overflow:visible}
+.cap-drop{opacity:0;transform-box:fill-box}
+.cap-drop.d1x{animation:capdrip 1.9s ease-in .4s infinite}
+.cap-drop.d2x{animation:capdrip 1.9s ease-in 1.35s infinite}
+@keyframes capdrip{0%{opacity:0;transform:translateY(0) scale(.6)}10%{opacity:1;transform:translateY(2px) scale(1)}
+  78%{transform:translateY(19px) scaleY(1.25) scaleX(.85)}88%{opacity:.9;transform:translateY(21px) scaleY(1.3) scaleX(.75)}
+  100%{opacity:0;transform:translateY(22px) scaleY(1.3) scaleX(.7)}}
+.fig-sieve{margin:0}
 .dot{position:absolute;top:34%;width:7px;height:7px;border-radius:50%;opacity:0;animation:fall linear infinite}
-@keyframes fall{0%{transform:translateY(0);opacity:0}15%{opacity:.95}100%{transform:translateY(76px);opacity:0}}
+@keyframes fall{0%{transform:translateY(0) scaleX(1);opacity:0}14%{opacity:.95}
+  92%{transform:translateY(72px)}100%{transform:translateY(76px);opacity:0}}
 .drift{position:absolute;top:34%;width:5px;height:5px;border-radius:50%;opacity:0;animation:drift linear infinite}
 @keyframes drift{0%{transform:translate(0,0);opacity:0}20%{opacity:.8}
-  100%{transform:translate(56px,-84px);opacity:0}}
+  100%{transform:translate(58px,-86px);opacity:0}}
 
 /* 街口橱窗 */
 .toy-win{fill:rgba(126,200,255,.05);stroke:rgba(126,200,255,.5);stroke-width:2.2}
 .win-sill{fill:none;stroke:rgba(126,200,255,.35);stroke-width:2;stroke-linecap:round}
 .toy{fill:none;stroke:var(--c-pink);stroke-width:2.2;stroke-linecap:round;opacity:0}
-.rv.in .toy{animation:fadein 1.8s ease .7s forwards}
+.rv.in .toy{animation:fadein 1.7s ease .7s forwards}
 .toy.b{stroke:var(--c-blue)}.toy.g{stroke:var(--c-green)}.toy.y{stroke:var(--c-yellow)}
-.floaty{animation:floaty 3.6s ease-in-out infinite}
-.floaty.f2{animation-delay:1.1s}
-@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-3.5px)}}
+.floaty{animation:floaty 3.4s ease-in-out infinite}
+.floaty.f2{animation-delay:1.05s}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 .shine{stroke:rgba(255,255,255,.15);stroke-width:9;stroke-linecap:round;opacity:0}
-.rv.in .shine{animation:shinesweep 5s ease-in-out 1.8s infinite}
+.rv.in .shine{animation:shinesweep 4.6s ease-in-out 1.6s infinite}
 @keyframes shinesweep{0%,55%{opacity:0;transform:translateX(-70px)}72%{opacity:1}100%{opacity:0;transform:translateX(70px)}}
 .lamp-glow{opacity:0}
-.rv.in .lamp-glow{animation:lamppulse 3.4s ease-in-out 1s infinite}
+.rv.in .lamp-glow{animation:lamppulse 3.2s ease-in-out 1s infinite}
 @keyframes lamppulse{0%,100%{opacity:.85}50%{opacity:.55}}
 .child-fig{opacity:0}
-.rv.in .child-fig{animation:fadein 2.6s ease 1.5s forwards}
+.rv.in .child-fig{animation:childin 2.4s var(--spring-soft) 1.4s forwards}
+@keyframes childin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .road{fill:none;stroke:rgba(242,233,216,.22);stroke-width:1.6}
 
-/* 山与牵牛花 */
+/* 山里：天风 · 索道 · 牵牛花 */
+.wind-line{animation:windmove 4.6s linear infinite}
+.wind-line.wl2{animation-duration:6.2s;animation-delay:1.1s}
+@keyframes windmove{to{stroke-dashoffset:-192}}
+.rope{stroke:rgba(242,233,216,.45)}
+.rope-echo{stroke:rgba(255,184,77,.22);animation:ropehum 3.4s ease-in-out infinite}
+@keyframes ropehum{0%,100%{opacity:.5}50%{opacity:1}}
+.bull-slide{animation:bullcross 8.5s linear infinite}
+@keyframes bullcross{
+  0%{transform:translate(6px,10px)}
+  12%{transform:translate(24px,6.5px)}
+  50%{transform:translate(112px,-3.5px)}
+  88%{transform:translate(198px,-9px)}
+  97%{transform:translate(214px,-10px)}
+  100%{transform:translate(6px,10px)}}
+.bull-rope-hold{stroke:rgba(242,233,216,.5)}
+.songbird{opacity:0;transform-box:fill-box;animation:birdpop 8.5s linear infinite}
+@keyframes birdpop{0%,79%{opacity:0;transform:translate(6px,4px) scale(.6)}
+  84%{opacity:1;transform:translate(0,0) scale(1.12)}
+  88%{opacity:1;transform:scale(1)}
+  96%{opacity:1;transform:translate(6px,-5px) scale(1)}
+  100%{opacity:0;transform:translate(12px,-9px) scale(.94)}}
+.bird-note{opacity:0}
+.songbird .n1{animation:notefly 8.5s linear infinite}
+.songbird .n2{animation:notefly 8.5s linear infinite;animation-delay:.5s}
+@keyframes notefly{0%,86%{opacity:0}90%{opacity:1}100%{opacity:0;transform:translate(7px,-8px)}}
 .hill{fill:rgba(126,200,255,.08)}
 .hill.h2{fill:rgba(185,166,255,.1)}
 .vine{fill:none;stroke:var(--c-green);stroke-width:2.6;stroke-linecap:round;
   stroke-dasharray:700;stroke-dashoffset:700}
-.rv.in .vine{animation:draw 2.6s cubic-bezier(.3,.6,.3,1) .25s forwards}
-.sway-g{transform-box:fill-box;transform-origin:50% 100%;animation:sway 6.5s ease-in-out 2.4s infinite}
-@keyframes sway{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.8deg)}}
+.rv.in .vine{animation:draw 2.4s cubic-bezier(.34,.62,.36,1) .25s forwards}
+.sway-g{transform-box:fill-box;transform-origin:50% 100%;animation:sway 6.2s ease-in-out 2.2s infinite}
+@keyframes sway{0%,100%{transform:rotate(-1.8deg)}50%{transform:rotate(2deg)}}
 .vleaf{opacity:0;transform-box:fill-box;transform-origin:100% 100%}
-.rv.in .vleaf{animation:leafgrow 1.6s cubic-bezier(.3,.9,.3,1) 1s forwards}
-.rv.in .vleaf.l2{animation-delay:1.4s}
-@keyframes leafgrow{from{opacity:0;transform:scale(.1) rotate(-12deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+.rv.in .vleaf{animation:leafgrow 1.5s var(--spring-soft) 1s forwards}
+.rv.in .vleaf.l2{animation-delay:1.35s}
+@keyframes leafgrow{from{opacity:0;transform:scale(.1) rotate(-14deg)}to{opacity:1;transform:scale(1) rotate(0)}}
 .corolla{opacity:0;transform-box:fill-box;transform-origin:50% 100%}
-.rv.in .corolla{animation:bloom2 1.7s cubic-bezier(.2,1.4,.35,1) .9s forwards}
-@keyframes bloom2{0%{opacity:0;transform:scale(.12) rotate(-20deg)}65%{opacity:1;transform:scale(1.08) rotate(2deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
+.rv.in .corolla{animation:bloom2 1.6s var(--spring) .85s forwards}
+@keyframes bloom2{0%{opacity:0;transform:scale(.1) rotate(-22deg)}62%{opacity:1;transform:scale(1.14) rotate(3deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
 .calyx{opacity:0}
-.rv.in .calyx{animation:fadein .8s ease 1.3s forwards}
+.rv.in .calyx{animation:fadein .8s ease 1.25s forwards}
 .tube{transform-box:fill-box;transform-origin:50% 100%}
 .petal{opacity:0;transform-box:fill-box;transform-origin:50% 100%}
-.rv.in .petal{animation:petalin 1s cubic-bezier(.2,1.3,.4,1) forwards}
-.rv.in .petal.p1{animation-delay:1s}.rv.in .petal.p2{animation-delay:1.12s}
-.rv.in .petal.p3{animation-delay:1.24s}.rv.in .petal.p4{animation-delay:1.38s}
-.rv.in .petal.p5{animation-delay:1.5s}
-@keyframes petalin{from{opacity:0;transform:scale(.3) rotate(-18deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+.rv.in .petal{animation:petalin .95s var(--spring) forwards}
+.rv.in .petal.p1{animation-delay:.95s}.rv.in .petal.p2{animation-delay:1.07s}
+.rv.in .petal.p3{animation-delay:1.19s}.rv.in .petal.p4{animation-delay:1.33s}
+.rv.in .petal.p5{animation-delay:1.45s}
+@keyframes petalin{from{opacity:0;transform:scale(.28) rotate(-20deg)}to{opacity:1;transform:scale(1) rotate(0)}}
 .stamen{opacity:0}
-.rv.in .stamen{animation:fadein .6s ease 1.9s forwards}
-.berry-fall{animation:berryfall 3s ease-in 1.8s infinite}
+.rv.in .stamen{animation:fadein .6s ease 1.8s forwards}
+.berry-fall{animation:berryfall 2.8s cubic-bezier(.5,.05,.7,.5) 1.7s infinite}
 @keyframes berryfall{0%{transform:translate(0,-2px);opacity:0}10%{opacity:1}
   100%{transform:translate(6px,54px);opacity:0}}
 .lips{opacity:0}
-.rv.in .lips{animation:fadein 1s ease 2s forwards}
+.rv.in .lips{animation:fadein 1s ease 1.9s forwards}
 
-/* 夜来香与萤火罐 */
+/* 夜：夜来香 · 萤火罐 · 蜗牛径 · 蚯蚓谜环 */
 .vline{fill:none;stroke:var(--c-green);stroke-width:2.2;stroke-linecap:round}
 .vleaf.y1,.vleaf.y2{transform-origin:100% 100%}
-.rv.in .vleaf.y1{animation-delay:1.2s}
-.rv.in .vleaf.y2{animation-delay:1.6s}
+.rv.in .vleaf.y1{animation-delay:1.15s}
+.rv.in .vleaf.y2{animation-delay:1.55s}
 .ylx-bloom{opacity:0;transform-box:fill-box;transform-origin:50% 100%}
-.rv.in .ylx-bloom{animation:ylxin 1.4s ease .9s forwards,ylxbreath 4.5s ease-in-out 2.4s infinite}
+.rv.in .ylx-bloom{animation:ylxin 1.3s var(--spring-soft) .85s forwards,ylxbreath 4.2s ease-in-out 2.2s infinite}
 @keyframes ylxin{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:scale(1)}}
 @keyframes ylxbreath{0%,100%{opacity:.5}50%{opacity:1}}
-.ylx-glow{animation:ylxglow 4.5s ease-in-out 2.4s infinite}
+.ylx-glow{animation:ylxglow 4.2s ease-in-out 2.2s infinite}
 @keyframes ylxglow{0%,100%{opacity:.5}50%{opacity:1}}
 .ylx-petal{fill:rgba(255,255,255,.94)}
-.ylx-core{animation:corepulse 1.7s ease-in-out 2s infinite;transform-box:fill-box;transform-origin:50% 50%}
-@keyframes corepulse{0%,100%{opacity:.4;transform:scale(1)}50%{opacity:1;transform:scale(1.25)}}
+.ylx-core{animation:corepulse 1.6s ease-in-out 2s infinite;transform-box:fill-box;transform-origin:50% 50%}
+@keyframes corepulse{0%,100%{opacity:.4;transform:scale(1)}50%{opacity:1;transform:scale(1.3)}}
 
 .jar-body{fill:rgba(126,200,255,.045);stroke:rgba(126,200,255,.4);stroke-width:2.2}
 .jar-rim{fill:none;stroke:rgba(126,200,255,.55);stroke-width:2.4}
 .jar-shine{stroke:rgba(255,255,255,.18);stroke-width:6;stroke-linecap:round}
-.fly{opacity:0;animation:flyflicker 2.6s ease-in-out infinite}
-.fly.f2{animation-delay:.7s}.fly.f3{animation-delay:1.3s}
-.fly.f4{animation-delay:.4s}.fly.f5{animation-delay:1.8s}
+.fly{opacity:0;animation:flyflicker 2.5s ease-in-out infinite}
+.fly.f2{animation-delay:.65s}.fly.f3{animation-delay:1.25s}
+.fly.f4{animation-delay:.4s}.fly.f5{animation-delay:1.75s}
 @keyframes flyflicker{0%,100%{opacity:0}30%{opacity:1}60%{opacity:.35}80%{opacity:.9}}
-.night-jar{position:relative}
 .night-jar svg{width:100%;height:auto;display:block}
 .jar-glow{position:absolute;left:38%;right:4%;bottom:0;height:52%;border-radius:50%;pointer-events:none;
   background:radial-gradient(50% 60% at 50% 72%, rgba(255,200,90,.16), transparent 70%);
   animation:jarbreath 4s ease-in-out infinite}
 @keyframes jarbreath{0%,100%{opacity:.7}50%{opacity:1}}
 
+.snail-body{transform-box:fill-box;animation:snailcrawl 11s ease-in-out infinite}
+@keyframes snailcrawl{0%,100%{transform:translateX(0)}50%{transform:translateX(9px)}}
+.snail-trail{animation:trailflow 11s ease-in-out infinite}
+@keyframes trailflow{to{stroke-dashoffset:-72}}
+.worm-body{transform-box:fill-box;transform-origin:50% 100%;
+  animation:wormpop 6.5s var(--spring) infinite}
+@keyframes wormpop{0%,58%,100%{transform:scaleY(.12) scaleX(1.15);opacity:.35}
+  68%{transform:scaleY(1.22) scaleX(.9);opacity:1}
+  74%{transform:scaleY(.92) scaleX(1.04)}
+  80%{transform:scaleY(1.08)}
+  88%{opacity:1;transform:scaleY(1)}
+  96%{opacity:.5;transform:scaleY(.4)}}
+.ring{opacity:0;transform-box:fill-box;transform-origin:50% 50%}
+.rg1{animation:mystering 6.5s ease-out 3.9s infinite}
+.rg2{animation:mystering 6.5s ease-out 4.5s infinite}
+@keyframes mystering{0%{opacity:0;transform:scale(.35)}12%{opacity:.9}
+  100%{opacity:0;transform:scale(2.1)}}
+
+/* 终章：天使凝望 → 神的微笑 → 鹭鸶惊飞后隐去 */
+.ridge{opacity:0}
+.rv.in .ridge{animation:ridgegrow 2.2s var(--spring-soft) .4s forwards}
+@keyframes ridgegrow{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.angel{transform-box:fill-box;transform-origin:50% 90%;
+  animation:angelfloat 5.2s ease-in-out 1.2s infinite, angelfade 2.4s ease 5.4s forwards}
+@keyframes angelfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes angelfade{to{opacity:0;filter:blur(3px)}}
+.halo{animation:halopulse 3.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 50%}
+@keyframes halopulse{0%,100%{opacity:.65;transform:scale(1)}50%{opacity:1;transform:scale(1.12)}}
+.wing{transform-box:fill-box;transform-origin:100% 50%}
+.wing.w1{animation:flapL 2.6s ease-in-out 1.4s infinite}
+.wing.w2{transform-origin:0% 50%;animation:flapR 2.6s ease-in-out 1.4s infinite}
+@keyframes flapL{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.82)}}
+@keyframes flapR{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.82)}}
+.eye{animation:eyetwinkle 2.2s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 50%}
+.e2{animation-delay:.4s}
+@keyframes eyetwinkle{0%,100%{opacity:.7;transform:scale(1)}50%{opacity:1;transform:scale(1.35)}}
+.god-glow{transform-box:fill-box;transform-origin:50% 50%;animation:glowpulse 4.4s ease-in-out infinite}
+@keyframes glowpulse{0%,100%{opacity:.6;transform:scale(1)}50%{opacity:1;transform:scale(1.18)}}
+.smile{opacity:0;animation:smilein 3.6s ease 1.6s infinite}
+@keyframes smilein{0%{opacity:0;stroke-dashoffset:22;stroke-dasharray:22}
+  25%{opacity:.9;stroke-dasharray:22;stroke-dashoffset:0}
+  75%{opacity:.9}100%{opacity:0;stroke-dasharray:22;stroke-dashoffset:-6}}
+
 /* ── 无障碍：减少动态 ── */
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important;animation-iteration-count:1!important}
   .rv{opacity:1;transform:none}
-  .scene.play .art>svg,.scene.play .fig-sieve>svg{animation:none!important}
+  .scene.play .art>svg,.scene.play .fig-sieve>svg,.scene.play .art-row>div>svg{animation:none!important}
 }
