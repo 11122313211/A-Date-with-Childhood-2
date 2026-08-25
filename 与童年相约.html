@@ -6,7 +6,7 @@
 <title>与童年相约 · 动画</title>
 <meta name="description" content="一篇散文的纯视觉动画：墨、沙地上的猫、草帽与小虾、书包、筛子、橱窗、山与牵牛花、萤火虫之夜、惊飞的鹭鸶。无文字，只有画面。">
 <meta property="og:title" content="与童年相约 · 动画">
-<meta property="og:description" content="墨渍晕开一座城堡，蜡笔画出一只猫，萤火虫提灯走过山径，鹭鸶一点足就惊飞——约一百秒的纯视觉动画。">
+<meta property="og:description" content="墨渍晕开一座城堡，蜡笔画出一只猫，萤火虫提灯走过山径，鹭鸶一点足就惊飞——约三十秒的竖向滑动纯视觉动画。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='22' fill='%23ffb84d'/%3E%3Cpath d='M32 4 L36 14 L28 14 Z M32 60 L36 50 L28 50 Z M4 32 L14 28 L14 36 Z M60 32 L50 28 L50 36 Z' fill='%23ffb84d'/%3E%3C/svg%3E">
 <style>
 /* ════════════════════════════════════════════
@@ -108,31 +108,31 @@ body{
 
 /* 推轨呼吸：缩放 + 微旋（挂在 play 上贯穿出入场） */
 .scene.play .art>svg,.scene.play .fig-sieve>svg,.scene.play .art-row>div>svg{
-  animation:kb 17s ease-in-out infinite alternate}
+  animation:kb 11s ease-in-out infinite alternate}
 @keyframes kb{
   from{transform:scale(1) translateY(0) rotate(-.45deg)}
   to{transform:scale(1.05) translateY(-9px) rotate(.55deg)}}
 
 /* ── 浮现节奏（弹簧回弹曲线，激活时级联） ── */
-.rv{opacity:0;transform:translateY(30px) scale(.93) rotate(1.8deg);
-  transition:opacity .85s cubic-bezier(.22,.68,.32,1),
-             transform 1.15s var(--spring)}
+.rv{opacity:0;transform:translateY(26px) scale(.94) rotate(1.6deg);
+  transition:opacity .55s cubic-bezier(.22,.68,.32,1),
+             transform .8s var(--spring)}
 .rv.in{opacity:1;transform:translateY(0) scale(1) rotate(0deg)}
-.rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.42s}.rv.d3{transition-delay:.74s}
-.rv.d4{transition-delay:1.06s}.rv.d5{transition-delay:1.44s}.rv.d6{transition-delay:1.82s}
-.rv.d7{transition-delay:2.2s}.rv.d8{transition-delay:2.58s}
+.rv.d1{transition-delay:.05s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.28s}
+.rv.d4{transition-delay:.4s}.rv.d5{transition-delay:.52s}.rv.d6{transition-delay:.64s}
+.rv.d7{transition-delay:.76s}.rv.d8{transition-delay:.88s}
 
 /* ══════════ 各幕插图动画 ══════════ */
 
 /* 墨渍与城堡 */
 .blot{opacity:0}
-.scene.play .blot{animation:blot 2.2s cubic-bezier(.3,1.35,.45,1) .3s forwards;transform-origin:50% 50%}
+.scene.play .blot{animation:blot 1.8s cubic-bezier(.3,1.35,.45,1) .25s forwards;transform-origin:50% 50%}
 @keyframes blot{0%{transform:scale(.1);opacity:0}60%{transform:scale(1.14);opacity:.96}100%{transform:scale(1);opacity:1}}
 .inkdrop{animation:inkdrop 2.6s ease-in 1.3s infinite}
 @keyframes inkdrop{0%{transform:translateY(0) scaleX(1);opacity:0}8%{opacity:1}
   70%{transform:translateY(150px) scaleX(.5);opacity:.9}100%{transform:translateY(170px) scaleX(.5);opacity:0}}
 .castle-fade{opacity:0}
-.rv.in .castle-fade{animation:castlein 2.6s var(--spring-soft) .8s forwards}
+.rv.in .castle-fade{animation:castlein 1.7s var(--spring-soft) .5s forwards}
 @keyframes castlein{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .flag{transform-box:fill-box;transform-origin:0% 50%;animation:flagwave 3.2s ease-in-out 1.5s infinite}
 .flag.f2{animation-delay:.85s}
@@ -141,19 +141,19 @@ body{
 /* 蜡笔描线 */
 .line-draw{fill:none;stroke-linecap:round;stroke-linejoin:round;
   stroke-dasharray:900;stroke-dashoffset:900}
-.rv.in .line-draw{animation:draw 3.2s cubic-bezier(.34,.62,.36,1) .25s forwards}
+.rv.in .line-draw{animation:draw 2.2s cubic-bezier(.34,.62,.36,1) .25s forwards}
 @keyframes draw{to{stroke-dashoffset:0}}
 @keyframes fadein{to{opacity:1}}
 
 .blush{fill:var(--c-pink);opacity:0}
-.rv.in .blush{animation:fadein 1s ease 1.6s forwards}
-.rv.in .blush.b2{animation-delay:1.8s}
+.rv.in .blush{animation:fadein .9s ease 1s forwards}
+.rv.in .blush.b2{animation-delay:1.15s}
 .cat-eye{fill:var(--c-red);opacity:0}
-.rv.in .cat-eye{animation:fadein 1s ease 1.05s forwards}
+.rv.in .cat-eye{animation:fadein .9s ease .65s forwards}
 
 .f-dimple{fill:var(--c-pink);opacity:0;transform-origin:50% 50%;transform-box:fill-box}
-.rv.in .f-dimple{animation:dimple .9s cubic-bezier(.3,1.7,.4,1) 1s forwards}
-.rv.in .f-dimple.d2{animation-delay:1.3s}
+.rv.in .f-dimple{animation:dimple .9s cubic-bezier(.3,1.7,.4,1) .6s forwards}
+.rv.in .f-dimple.d2{animation-delay:.8s}
 @keyframes dimple{0%{opacity:0;transform:scale(0)}68%{opacity:1;transform:scale(1.5)}100%{opacity:1;transform:scale(1)}}
 
 /* 乐极 · 哭极的小脸 */
@@ -162,7 +162,8 @@ body{
 .face-cry{animation:cryshiver 3.4s ease-in-out infinite}
 @keyframes cryshiver{0%,100%{transform:rotate(0)}20%{transform:rotate(-2.4deg)}40%{transform:rotate(2deg)}60%{transform:rotate(-1.4deg)}80%{transform:rotate(1deg)}}
 .tear{opacity:0;transform-box:fill-box}
-.rv.in .tear{animation:tearfall 2.2s ease-in 1.4s infinite}
+.rv.in .tear{animation:tearfall 2.2s ease-in .7s infinite}
+.rv.in .tear.t2{animation-delay:1.15s}
 @keyframes tearfall{0%{opacity:0;transform:translateY(0) scaleY(.7)}12%{opacity:1}
   70%{transform:translateY(17px) scaleY(1.15)}100%{opacity:0;transform:translateY(21px) scaleY(1.2)}}
 
@@ -176,9 +177,9 @@ body{
 .swim.s2{animation-delay:1.25s}
 @keyframes swim{0%,100%{transform:translateX(0)}50%{transform:translateX(8px)}}
 .shrimp{stroke:var(--c-red);opacity:0}
-.rv.in .shrimp{animation:fadein 1s ease 1.25s forwards}
+.rv.in .shrimp{animation:fadein .9s ease .75s forwards}
 .bubble{fill:rgba(126,200,255,.4);opacity:0}
-.rv.in .bubble{animation:bub 2.4s ease-in 1.5s infinite}
+.rv.in .bubble{animation:bub 2.4s ease-in .9s infinite}
 @keyframes bub{0%{transform:translateY(0);opacity:0}12%{opacity:1}100%{transform:translateY(-27px);opacity:0}}
 
 /* 书包 */
@@ -189,7 +190,7 @@ body{
 .patch-x{fill:none;stroke:rgba(255,224,138,.5);stroke-width:1.3;stroke-linecap:round}
 .paper{fill:rgba(242,233,216,.13);stroke:rgba(242,233,216,.4);stroke-width:1.4}
 .paper-scribble{fill:none;stroke:rgba(242,233,216,.42);stroke-width:1.6;stroke-linecap:round}
-.paper-fall{animation:paperfall 3s cubic-bezier(.5,.05,.7,.5) 1s infinite}
+.paper-fall{animation:paperfall 3s cubic-bezier(.5,.05,.7,.5) .6s infinite}
 @keyframes paperfall{
   0%{transform:translate(0,-6px) rotate(0);opacity:0}
   10%{opacity:1}
@@ -204,8 +205,8 @@ body{
 .fig-sieve>.sieve-sway{width:100%;height:auto;display:block}
 .capsule-svg{position:absolute;right:-4%;top:-30%;width:26%;overflow:visible}
 .cap-drop{opacity:0;transform-box:fill-box}
-.cap-drop.d1x{animation:capdrip 1.9s ease-in .4s infinite}
-.cap-drop.d2x{animation:capdrip 1.9s ease-in 1.35s infinite}
+.cap-drop.d1x{animation:capdrip 1.9s ease-in .3s infinite}
+.cap-drop.d2x{animation:capdrip 1.9s ease-in .95s infinite}
 @keyframes capdrip{0%{opacity:0;transform:translateY(0) scale(.6)}10%{opacity:1;transform:translateY(2px) scale(1)}
   78%{transform:translateY(19px) scaleY(1.25) scaleX(.85)}88%{opacity:.9;transform:translateY(21px) scaleY(1.3) scaleX(.75)}
   100%{opacity:0;transform:translateY(22px) scaleY(1.3) scaleX(.7)}}
@@ -221,19 +222,19 @@ body{
 .toy-win{fill:rgba(126,200,255,.05);stroke:rgba(126,200,255,.5);stroke-width:2.2}
 .win-sill{fill:none;stroke:rgba(126,200,255,.35);stroke-width:2;stroke-linecap:round}
 .toy{fill:none;stroke:var(--c-pink);stroke-width:2.2;stroke-linecap:round;opacity:0}
-.rv.in .toy{animation:fadein 1.7s ease .7s forwards}
+.rv.in .toy{animation:fadein 1.2s ease .45s forwards}
 .toy.b{stroke:var(--c-blue)}.toy.g{stroke:var(--c-green)}.toy.y{stroke:var(--c-yellow)}
 .floaty{animation:floaty 3.4s ease-in-out infinite}
 .floaty.f2{animation-delay:1.05s}
 @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 .shine{stroke:rgba(255,255,255,.15);stroke-width:9;stroke-linecap:round;opacity:0}
-.rv.in .shine{animation:shinesweep 4.6s ease-in-out 1.6s infinite}
+.rv.in .shine{animation:shinesweep 4.6s ease-in-out .9s infinite}
 @keyframes shinesweep{0%,55%{opacity:0;transform:translateX(-70px)}72%{opacity:1}100%{opacity:0;transform:translateX(70px)}}
 .lamp-glow{opacity:0}
 .rv.in .lamp-glow{animation:lamppulse 3.2s ease-in-out 1s infinite}
 @keyframes lamppulse{0%,100%{opacity:.85}50%{opacity:.55}}
 .child-fig{opacity:0}
-.rv.in .child-fig{animation:childin 2.4s var(--spring-soft) 1.4s forwards}
+.rv.in .child-fig{animation:childin 1.6s var(--spring-soft) .8s forwards}
 @keyframes childin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .road{fill:none;stroke:rgba(242,233,216,.22);stroke-width:1.6}
 
@@ -244,7 +245,7 @@ body{
 .rope{stroke:rgba(242,233,216,.45)}
 .rope-echo{stroke:rgba(255,184,77,.22);animation:ropehum 3.4s ease-in-out infinite}
 @keyframes ropehum{0%,100%{opacity:.5}50%{opacity:1}}
-.bull-slide{animation:bullcross 8.5s linear infinite}
+.bull-slide{animation:bullcross 4.2s linear infinite}
 @keyframes bullcross{
   0%{transform:translate(6px,10px)}
   12%{transform:translate(24px,6.5px)}
@@ -253,60 +254,60 @@ body{
   97%{transform:translate(214px,-10px)}
   100%{transform:translate(6px,10px)}}
 .bull-rope-hold{stroke:rgba(242,233,216,.5)}
-.songbird{opacity:0;transform-box:fill-box;animation:birdpop 8.5s linear infinite}
+.songbird{opacity:0;transform-box:fill-box;animation:birdpop 4.2s linear infinite}
 @keyframes birdpop{0%,79%{opacity:0;transform:translate(6px,4px) scale(.6)}
   84%{opacity:1;transform:translate(0,0) scale(1.12)}
   88%{opacity:1;transform:scale(1)}
   96%{opacity:1;transform:translate(6px,-5px) scale(1)}
   100%{opacity:0;transform:translate(12px,-9px) scale(.94)}}
 .bird-note{opacity:0}
-.songbird .n1{animation:notefly 8.5s linear infinite}
-.songbird .n2{animation:notefly 8.5s linear infinite;animation-delay:.5s}
+.songbird .n1{animation:notefly 4.2s linear infinite}
+.songbird .n2{animation:notefly 4.2s linear infinite;animation-delay:.3s}
 @keyframes notefly{0%,86%{opacity:0}90%{opacity:1}100%{opacity:0;transform:translate(7px,-8px)}}
 .hill{fill:rgba(126,200,255,.08)}
 .hill.h2{fill:rgba(185,166,255,.1)}
 .vine{fill:none;stroke:var(--c-green);stroke-width:2.6;stroke-linecap:round;
   stroke-dasharray:700;stroke-dashoffset:700}
-.rv.in .vine{animation:draw 2.4s cubic-bezier(.34,.62,.36,1) .25s forwards}
-.sway-g{transform-box:fill-box;transform-origin:50% 100%;animation:sway 6.2s ease-in-out 2.2s infinite}
+.rv.in .vine{animation:draw 1.7s cubic-bezier(.34,.62,.36,1) .25s forwards}
+.sway-g{transform-box:fill-box;transform-origin:50% 100%;animation:sway 4.5s ease-in-out 1.2s infinite}
 @keyframes sway{0%,100%{transform:rotate(-1.8deg)}50%{transform:rotate(2deg)}}
 .vleaf{opacity:0;transform-box:fill-box;transform-origin:100% 100%}
 .rv.in .vleaf{animation:leafgrow 1.5s var(--spring-soft) 1s forwards}
 .rv.in .vleaf.l2{animation-delay:1.35s}
 @keyframes leafgrow{from{opacity:0;transform:scale(.1) rotate(-14deg)}to{opacity:1;transform:scale(1) rotate(0)}}
 .corolla{opacity:0;transform-box:fill-box;transform-origin:50% 100%}
-.rv.in .corolla{animation:bloom2 1.6s var(--spring) .85s forwards}
+.rv.in .corolla{animation:bloom2 1.3s var(--spring) .5s forwards}
 @keyframes bloom2{0%{opacity:0;transform:scale(.1) rotate(-22deg)}62%{opacity:1;transform:scale(1.14) rotate(3deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
 .calyx{opacity:0}
-.rv.in .calyx{animation:fadein .8s ease 1.25s forwards}
+.rv.in .calyx{animation:fadein .8s ease .75s forwards}
 .tube{transform-box:fill-box;transform-origin:50% 100%}
 .petal{opacity:0;transform-box:fill-box;transform-origin:50% 100%}
 .rv.in .petal{animation:petalin .95s var(--spring) forwards}
-.rv.in .petal.p1{animation-delay:.95s}.rv.in .petal.p2{animation-delay:1.07s}
-.rv.in .petal.p3{animation-delay:1.19s}.rv.in .petal.p4{animation-delay:1.33s}
-.rv.in .petal.p5{animation-delay:1.45s}
+.rv.in .petal.p1{animation-delay:.55s}.rv.in .petal.p2{animation-delay:.66s}
+.rv.in .petal.p3{animation-delay:.77s}.rv.in .petal.p4{animation-delay:.88s}
+.rv.in .petal.p5{animation-delay:.99s}
 @keyframes petalin{from{opacity:0;transform:scale(.28) rotate(-20deg)}to{opacity:1;transform:scale(1) rotate(0)}}
 .stamen{opacity:0}
-.rv.in .stamen{animation:fadein .6s ease 1.8s forwards}
-.berry-fall{animation:berryfall 2.8s cubic-bezier(.5,.05,.7,.5) 1.7s infinite}
+.rv.in .stamen{animation:fadein .6s ease 1.1s forwards}
+.berry-fall{animation:berryfall 2.8s cubic-bezier(.5,.05,.7,.5) 1s infinite}
 @keyframes berryfall{0%{transform:translate(0,-2px);opacity:0}10%{opacity:1}
   100%{transform:translate(6px,54px);opacity:0}}
 .lips{opacity:0}
-.rv.in .lips{animation:fadein 1s ease 1.9s forwards}
+.rv.in .lips{animation:fadein 1s ease 1.15s forwards}
 
 /* 夜：夜来香 · 萤火罐 · 蜗牛径 · 蚯蚓谜环 */
 .vline{fill:none;stroke:var(--c-green);stroke-width:2.2;stroke-linecap:round}
 .vleaf.y1,.vleaf.y2{transform-origin:100% 100%}
-.rv.in .vleaf.y1{animation-delay:1.15s}
-.rv.in .vleaf.y2{animation-delay:1.55s}
+.rv.in .vleaf.y1{animation-delay:.7s}
+.rv.in .vleaf.y2{animation-delay:.95s}
 .ylx-bloom{opacity:0;transform-box:fill-box;transform-origin:50% 100%}
-.rv.in .ylx-bloom{animation:ylxin 1.3s var(--spring-soft) .85s forwards,ylxbreath 4.2s ease-in-out 2.2s infinite}
+.rv.in .ylx-bloom{animation:ylxin 1.1s var(--spring-soft) .5s forwards,ylxbreath 3.6s ease-in-out 1.3s infinite}
 @keyframes ylxin{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:scale(1)}}
 @keyframes ylxbreath{0%,100%{opacity:.5}50%{opacity:1}}
-.ylx-glow{animation:ylxglow 4.2s ease-in-out 2.2s infinite}
+.ylx-glow{animation:ylxglow 3.6s ease-in-out 1.3s infinite}
 @keyframes ylxglow{0%,100%{opacity:.5}50%{opacity:1}}
 .ylx-petal{fill:rgba(255,255,255,.94)}
-.ylx-core{animation:corepulse 1.6s ease-in-out 2s infinite;transform-box:fill-box;transform-origin:50% 50%}
+.ylx-core{animation:corepulse 1.6s ease-in-out 1.2s infinite;transform-box:fill-box;transform-origin:50% 50%}
 @keyframes corepulse{0%,100%{opacity:.4;transform:scale(1)}50%{opacity:1;transform:scale(1.3)}}
 
 .jar-body{fill:rgba(126,200,255,.045);stroke:rgba(126,200,255,.4);stroke-width:2.2}
@@ -322,12 +323,12 @@ body{
   animation:jarbreath 4s ease-in-out infinite}
 @keyframes jarbreath{0%,100%{opacity:.7}50%{opacity:1}}
 
-.snail-body{transform-box:fill-box;animation:snailcrawl 11s ease-in-out infinite}
+.snail-body{transform-box:fill-box;animation:snailcrawl 6s ease-in-out infinite}
 @keyframes snailcrawl{0%,100%{transform:translateX(0)}50%{transform:translateX(9px)}}
-.snail-trail{animation:trailflow 11s ease-in-out infinite}
+.snail-trail{animation:trailflow 6s ease-in-out infinite}
 @keyframes trailflow{to{stroke-dashoffset:-72}}
 .worm-body{transform-box:fill-box;transform-origin:50% 100%;
-  animation:wormpop 6.5s var(--spring) infinite}
+  animation:wormpop 3.8s var(--spring) infinite}
 @keyframes wormpop{0%,58%,100%{transform:scaleY(.12) scaleX(1.15);opacity:.35}
   68%{transform:scaleY(1.22) scaleX(.9);opacity:1}
   74%{transform:scaleY(.92) scaleX(1.04)}
@@ -335,24 +336,24 @@ body{
   88%{opacity:1;transform:scaleY(1)}
   96%{opacity:.5;transform:scaleY(.4)}}
 .ring{opacity:0;transform-box:fill-box;transform-origin:50% 50%}
-.rg1{animation:mystering 6.5s ease-out 3.9s infinite}
-.rg2{animation:mystering 6.5s ease-out 4.5s infinite}
+.rg1{animation:mystering 3.8s ease-out 1.5s infinite}
+.rg2{animation:mystering 3.8s ease-out 1.95s infinite}
 @keyframes mystering{0%{opacity:0;transform:scale(.35)}12%{opacity:.9}
   100%{opacity:0;transform:scale(2.1)}}
 
 /* 终章：天使凝望 → 神的微笑 → 鹭鸶惊飞后隐去 */
 .ridge{opacity:0}
-.rv.in .ridge{animation:ridgegrow 2.2s var(--spring-soft) .4s forwards}
+.rv.in .ridge{animation:ridgegrow 1.4s var(--spring-soft) .3s forwards}
 @keyframes ridgegrow{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .angel{transform-box:fill-box;transform-origin:50% 90%;
-  animation:angelfloat 5.2s ease-in-out 1.2s infinite, angelfade 2.4s ease 5.4s forwards}
+  animation:angelfloat 3.2s ease-in-out .7s infinite, angelfade 1.6s ease 2.8s forwards}
 @keyframes angelfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 @keyframes angelfade{to{opacity:0;filter:blur(3px)}}
 .halo{animation:halopulse 3.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 50%}
 @keyframes halopulse{0%,100%{opacity:.65;transform:scale(1)}50%{opacity:1;transform:scale(1.12)}}
 .wing{transform-box:fill-box;transform-origin:100% 50%}
-.wing.w1{animation:flapL 2.6s ease-in-out 1.4s infinite}
-.wing.w2{transform-origin:0% 50%;animation:flapR 2.6s ease-in-out 1.4s infinite}
+.wing.w1{animation:flapL 2.2s ease-in-out 1s infinite}
+.wing.w2{transform-origin:0% 50%;animation:flapR 2.2s ease-in-out 1s infinite}
 @keyframes flapL{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.82)}}
 @keyframes flapR{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.82)}}
 .eye{animation:eyetwinkle 2.2s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 50%}
@@ -360,10 +361,18 @@ body{
 @keyframes eyetwinkle{0%,100%{opacity:.7;transform:scale(1)}50%{opacity:1;transform:scale(1.35)}}
 .god-glow{transform-box:fill-box;transform-origin:50% 50%;animation:glowpulse 4.4s ease-in-out infinite}
 @keyframes glowpulse{0%,100%{opacity:.6;transform:scale(1)}50%{opacity:1;transform:scale(1.18)}}
-.smile{opacity:0;animation:smilein 3.6s ease 1.6s infinite}
+.smile{opacity:0;animation:smilein 3s ease .9s infinite}
 @keyframes smilein{0%{opacity:0;stroke-dashoffset:22;stroke-dasharray:22}
   25%{opacity:.9;stroke-dasharray:22;stroke-dashoffset:0}
   75%{opacity:.9}100%{opacity:0;stroke-dasharray:22;stroke-dashoffset:-6}}
+
+/* ── 新增细部样式 ── */
+.win-mull{stroke:rgba(126,200,255,.3);stroke-width:1.4}
+.bag-buckle{fill:none;stroke:var(--c-yellow);stroke-width:2;stroke-linejoin:round}
+.bag-flap{fill:rgba(255,224,138,.10);stroke:var(--c-yellow);stroke-width:2.2;stroke-linejoin:round}
+.bag-btn{fill:rgba(255,184,77,.8)}
+.paper-star{fill:rgba(255,224,138,.55)}
+.god-spark{opacity:0;animation:fadein 1.6s ease-in-out .9s infinite alternate}
 
 /* ── 无障碍：减少动态 ── */
 @media (prefers-reduced-motion:reduce){
@@ -384,7 +393,6 @@ body{
 <nav id="rail" aria-label="章节"></nav>
 
 <div id="ctrl">
-  <button id="btnPlay" class="cbtn" aria-label="暂停 / 播放">⏸</button>
   <button id="btnRestart" class="cbtn" aria-label="重新播放">↺</button>
   <button id="sndBtn" class="cbtn" aria-label="声音开关">🔇</button>
 </div>
@@ -392,19 +400,44 @@ body{
 <!-- ═══ 一 · 墨 ═══ -->
 <section class="scene" id="scInk" data-scene="ink" aria-label="墨与城堡">
   <div class="art rv d1"><svg viewBox="0 0 300 170" aria-hidden="true">
-    <g class="castle-fade" fill="rgba(126,200,255,.10)" stroke="rgba(126,200,255,.22)" stroke-width="1.4">
-      <path d="M 22 148 L 22 96 L 44 96 L 44 76 L 52 76 L 52 96 L 66 96 L 66 62 L 74 62 L 74 96 L 88 96 L 88 84 L 100 84 L 100 96 L 116 96 L 116 148 Z"/>
-      <path d="M 138 148 L 138 116 L 154 116 L 154 148 Z"/>
-      <path d="M 172 148 L 172 102 L 192 102 L 192 88 L 200 88 L 200 102 L 214 102 L 214 148 Z"/>
+    <defs>
+      <linearGradient id="inkG" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="rgba(140,205,255,.30)"/>
+        <stop offset="1" stop-color="rgba(90,140,220,.10)"/>
+      </linearGradient>
+    </defs>
+    <g class="castle-fade">
+      <!-- 主堡 -->
+      <path d="M 96 148 L 96 74 Q 116 60 136 74 L 136 148 Z" fill="url(#inkG)" stroke="rgba(150,210,255,.55)" stroke-width="2"/>
+      <path d="M 92 76 Q 116 58 140 76 L 133 62 Q 116 50 99 62 Z" fill="rgba(126,200,255,.35)" stroke="rgba(150,210,255,.6)" stroke-width="1.6"/>
+      <circle cx="116" cy="88" r="7" fill="none" stroke="rgba(190,230,255,.65)" stroke-width="1.6"/>
+      <path d="M 116 66 L 116 44" stroke="rgba(150,210,255,.5)" stroke-width="1.6"/>
+      <path class="flag" d="M 116 44 L 138 39 L 116 33 Z" fill="rgba(255,179,198,.75)"/>
+      <!-- 左塔 -->
+      <path d="M 40 148 L 40 92 L 72 92 L 72 148 Z" fill="url(#inkG)" stroke="rgba(150,210,255,.5)" stroke-width="2"/>
+      <path d="M 36 92 L 56 68 L 76 92 Z" fill="rgba(126,200,255,.32)" stroke="rgba(150,210,255,.55)" stroke-width="1.6"/>
+      <rect x="51" y="104" width="10" height="14" rx="5" fill="none" stroke="rgba(190,230,255,.55)" stroke-width="1.5"/>
+      <path d="M 40 100 L 72 100 M 40 122 L 72 122" stroke="rgba(150,210,255,.28)" stroke-width="1.2"/>
+      <!-- 右塔 -->
+      <path d="M 168 148 L 168 98 L 196 98 L 196 148 Z" fill="url(#inkG)" stroke="rgba(150,210,255,.5)" stroke-width="2"/>
+      <path d="M 164 98 L 182 76 L 200 98 Z" fill="rgba(255,179,198,.30)" stroke="rgba(255,195,215,.55)" stroke-width="1.6"/>
+      <rect x="177" y="110" width="10" height="13" rx="5" fill="none" stroke="rgba(190,230,255,.5)" stroke-width="1.5"/>
+      <path d="M 182 76 L 182 60" stroke="rgba(150,210,255,.5)" stroke-width="1.5"/>
+      <path class="flag f2" d="M 182 60 L 202 55 L 182 49 Z" fill="rgba(126,200,255,.7)"/>
+      <!-- 城墙与门 -->
+      <path d="M 24 148 L 24 132 L 34 132 L 34 124 L 42 124 L 42 132 L 250 132 L 250 124 L 258 124 L 258 132 L 268 132 L 268 148 Z"
+            fill="rgba(110,165,235,.16)" stroke="rgba(150,210,255,.45)" stroke-width="1.8"/>
+      <path d="M 104 148 Q 104 134 116 134 Q 128 134 128 148 Z" fill="rgba(8,12,30,.9)" stroke="rgba(150,210,255,.5)" stroke-width="1.6"/>
+      <path d="M 30 156 Q 150 146 264 156" stroke="rgba(150,210,255,.30)" stroke-width="2" fill="none" stroke-linecap="round"/>
     </g>
-    <g class="flag"><path d="M 74 62 L 92 56 L 74 50 Z" fill="rgba(126,200,255,.3)"/></g>
-    <g class="flag f2"><path d="M 200 88 L 216 83 L 200 78 Z" fill="rgba(255,179,198,.28)"/></g>
     <g>
-      <circle class="blot" cx="230" cy="88" r="26" fill="rgba(20,26,58,.92)"/>
-      <circle class="blot" cx="236" cy="96" r="16" fill="rgba(16,21,48,.95)" style="animation-delay:.5s"/>
-      <circle class="blot" cx="222" cy="80" r="9" fill="rgba(24,30,66,.9)" style="animation-delay:.8s"/>
-      <path class="inkdrop" d="M 258 100 q 2 14 0 26" stroke="rgba(20,26,58,.85)" stroke-width="7" stroke-linecap="round" fill="none"/>
-      <path class="inkdrop" d="M 246 118 q 1 10 0 20" stroke="rgba(16,21,48,.8)" stroke-width="4" stroke-linecap="round" fill="none" style="animation-delay:.7s"/>
+      <circle class="blot" cx="236" cy="86" r="27" fill="rgba(18,24,54,.95)"/>
+      <circle class="blot" cx="244" cy="96" r="15" fill="rgba(14,19,46,.96)" style="animation-delay:.4s"/>
+      <circle class="blot" cx="226" cy="76" r="9" fill="rgba(24,30,66,.9)" style="animation-delay:.7s"/>
+      <path class="blot" d="M 214 96 q -12 4 -16 14 q 12 -2 17 -9 Z" fill="rgba(20,26,58,.85)" style="animation-delay:.55s"/>
+      <path class="blot" d="M 256 70 q 10 -8 22 -8 q -8 8 -18 11 Z" fill="rgba(20,26,58,.85)" style="animation-delay:.7s"/>
+      <path class="inkdrop" d="M 262 100 q 2 14 0 26" stroke="rgba(20,26,58,.9)" stroke-width="7" stroke-linecap="round" fill="none"/>
+      <path class="inkdrop" d="M 248 118 q 1 10 0 20" stroke="rgba(16,21,48,.85)" stroke-width="4" stroke-linecap="round" fill="none" style="animation-delay:.7s"/>
     </g>
   </svg></div>
 </section>
@@ -413,37 +446,53 @@ body{
 <section class="scene" id="scSand" data-scene="sand" aria-label="沙地上的猫与蜡笔小人">
   <div class="art-row">
     <div class="art rv d2"><svg viewBox="0 0 220 130" aria-hidden="true">
-      <path class="line-draw" stroke="var(--c-red)" stroke-width="2.6" d="M 34 84 C 12 90, 8 62, 30 54 M 46 74 C 62 98, 132 96, 158 70 M 46 74 C 56 42, 92 34, 116 42"/>
-      <path class="line-draw" stroke="var(--c-red)" stroke-width="2.6" d="M 136 30 L 141 14 L 151 24 M 158 24 L 168 10 L 173 24"/>
-      <circle class="line-draw" stroke="var(--c-red)" stroke-width="2.6" cx="154" cy="44" r="17"/>
-      <circle class="cat-eye" cx="160" cy="42" r="2.6"/>
-      <path class="line-draw" stroke="var(--c-red)" stroke-width="2.6" d="M 120 44 L 108 48 M 122 52 L 110 58 M 130 62 L 120 70"/>
-      <path class="line-draw" stroke="var(--c-red)" stroke-width="2.6" d="M 132 66 C 140 72, 148 70, 152 62"/>
-      <path class="line-draw" stroke="var(--c-red)" stroke-width="2.4" d="M 149 52 Q 154 56 159 52"/>
-      <circle class="blush" cx="145" cy="52" r="3.6"/>
-      <circle class="blush b2" cx="163" cy="52" r="3.6"/>
+      <!-- 蹲坐的猫：尾、身、头、耳 -->
+      <path class="line-draw" stroke="var(--c-red)" stroke-width="2.6" fill="rgba(255,107,94,.08)"
+        d="M 152 96 C 176 96 186 78 178 62 C 172 50 158 46 148 52 C 142 40 128 38 120 46 C 112 40 100 44 98 54 C 90 56 86 66 92 74 C 84 82 88 94 100 96 C 82 100 66 96 60 84 C 52 92 58 102 72 104 C 96 108 130 106 152 96 Z"/>
+      <!-- 竖起的耳朵 -->
+      <path class="line-draw" stroke="var(--c-red)" stroke-width="2.6" d="M 103 50 L 98 36 L 112 44 M 137 48 L 144 34 L 149 48"/>
+      <!-- 条纹 -->
+      <path class="line-draw" stroke="var(--c-red)" stroke-width="2.2" d="M 160 60 q 8 2 12 8 M 154 72 q 9 1 14 6 M 166 52 q 6 2 9 6"/>
+      <!-- 脸：眼鼻嘴胡须 -->
+      <circle class="cat-eye" cx="114" cy="56" r="2.8"/>
+      <circle class="cat-eye" cx="134" cy="54" r="2.8"/>
+      <path class="line-draw" stroke="var(--c-red)" stroke-width="2.2" d="M 121 64 q 4 4 8 0 M 125 64 l 0 -3"/>
+      <path class="line-draw" stroke="var(--c-red)" stroke-width="1.7" d="M 104 62 L 92 60 M 105 67 L 93 69 M 141 60 L 153 57 M 140 66 L 152 69"/>
+      <!-- 前爪与胸毛 -->
+      <path class="line-draw" stroke="var(--c-red)" stroke-width="2.2" d="M 112 96 l 0 -10 M 126 97 l 0 -10"/>
+      <path class="line-draw" stroke="var(--c-red)" stroke-width="1.8" d="M 118 80 q 4 3 8 0 M 117 87 q 5 3 10 0"/>
+      <circle class="blush" cx="106" cy="63" r="3.6"/>
+      <circle class="blush b2" cx="142" cy="61" r="3.6"/>
     </svg></div>
     <div class="art rv d5 art-face"><svg viewBox="0 0 90 90" aria-hidden="true">
-      <circle class="line-draw" stroke="var(--c-yellow)" stroke-width="2.6" cx="45" cy="45" r="30"/>
-      <path class="line-draw" stroke="var(--c-yellow)" stroke-width="2.6" d="M 20 30 L 14 18 M 70 30 L 76 18"/>
-      <circle class="f-dimple" cx="35" cy="50" r="4.6"/>
-      <circle class="f-dimple d2" cx="55" cy="50" r="4.6"/>
-      <path class="line-draw" stroke="var(--c-yellow)" stroke-width="2.6" d="M 33 62 Q 45 70 57 62"/>
-      <circle class="blush" cx="28" cy="56" r="3.2"/>
-      <circle class="blush b2" cx="62" cy="56" r="3.2"/>
+      <circle class="line-draw" stroke="var(--c-yellow)" stroke-width="2.8" cx="45" cy="47" r="29"/>
+      <path class="line-draw" stroke="var(--c-yellow)" stroke-width="2.4" d="M 36 20 q 9 -7 18 0"/>
+      <path class="line-draw" stroke="var(--c-yellow)" stroke-width="2.4" d="M 27 34 q 4 -6 9 -3 M 63 34 q -4 -6 -9 -3"/>
+      <circle class="f-dimple" cx="33" cy="50" r="4.8"/>
+      <circle class="f-dimple d2" cx="57" cy="50" r="4.8"/>
+      <path class="line-draw" stroke="var(--c-yellow)" stroke-width="2.6" d="M 31 60 Q 45 74 59 60"/>
+      <path class="line-draw" stroke="var(--c-red)" stroke-width="2" d="M 39 66 Q 45 71 51 66"/>
+      <circle class="blush" cx="26" cy="56" r="3.4"/>
+      <circle class="blush b2" cx="64" cy="56" r="3.4"/>
     </svg></div>
   </div>
   <div class="mini-row rv d7">
     <svg viewBox="0 0 80 80" aria-hidden="true"><g class="face-laugh">
-      <circle cx="40" cy="42" r="24" fill="none" stroke="var(--c-yellow)" stroke-width="2.6"/>
-      <path d="M 30 36 q 4 -6 8 0 M 46 36 q 4 -6 8 0" stroke="var(--c-yellow)" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-      <path d="M 30 48 q 10 12 20 0" stroke="var(--c-red)" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+      <circle cx="40" cy="43" r="24" fill="rgba(255,224,138,.07)" stroke="var(--c-yellow)" stroke-width="2.6"/>
+      <path d="M 31 21 q 9 -6 18 0" stroke="var(--c-yellow)" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path d="M 30 38 q 4 -6 8 0 M 44 38 q 4 -6 8 0" stroke="var(--c-yellow)" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <path d="M 29 49 q 11 14 22 0 Z" fill="rgba(255,107,94,.30)" stroke="var(--c-red)" stroke-width="2.6" stroke-linejoin="round"/>
+      <path d="M 34 55 q 6 5 12 0" stroke="var(--c-pink)" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <circle cx="25" cy="49" r="3" fill="rgba(255,179,198,.5)"/>
+      <circle cx="55" cy="49" r="3" fill="rgba(255,179,198,.5)"/>
     </g></svg>
     <svg viewBox="0 0 80 80" aria-hidden="true"><g class="face-cry">
-      <circle cx="40" cy="40" r="24" fill="none" stroke="var(--c-blue)" stroke-width="2.6"/>
-      <path d="M 29 38 q 4 4 8 0 M 43 38 q 4 4 8 0" stroke="var(--c-blue)" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-      <path d="M 32 52 q 8 -8 16 0" stroke="var(--c-purple)" stroke-width="2.6" fill="none" stroke-linecap="round"/>
-      <ellipse class="tear" cx="32" cy="47" rx="2.6" ry="4" fill="#7ec8ff"/>
+      <circle cx="40" cy="41" r="24" fill="rgba(126,200,255,.06)" stroke="var(--c-blue)" stroke-width="2.6"/>
+      <path d="M 30 20 q 10 -5 20 0" stroke="var(--c-blue)" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path d="M 28 37 q 4 5 8 0 M 44 37 q 4 5 8 0" stroke="var(--c-blue)" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <path d="M 30 53 q 5 -6 10 0 q 5 6 10 0" stroke="var(--c-purple)" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+      <ellipse class="tear" cx="29" cy="46" rx="2.6" ry="4.2" fill="#7ec8ff"/>
+      <ellipse class="tear t2" cx="51" cy="46" rx="2.2" ry="3.6" fill="#7ec8ff"/>
     </g></svg>
   </div>
 </section>
@@ -453,15 +502,24 @@ body{
   <div class="art rv d2"><svg viewBox="0 0 260 120" aria-hidden="true">
     <path class="water w1" fill="none" stroke-width="3" stroke-linecap="round" d="M 10 74 q 20 -7 40 0 t 40 0 t 40 0 t 40 0 t 40 0 t 40 0"/>
     <path class="water w2" fill="none" stroke-width="1.6" stroke-linecap="round" opacity=".55" d="M 24 88 q 20 -6 40 0 t 40 0 t 40 0 t 40 0 t 40 0 t 40 0"/>
+    <path d="M 40 100 q 30 -5 60 0" stroke="rgba(126,200,255,.25)" stroke-width="1.4" fill="none" stroke-linecap="round"/>
     <g class="hat">
-      <ellipse cx="150" cy="44" rx="44" ry="9" fill="rgba(242,233,216,.16)" stroke="rgba(242,233,216,.55)" stroke-width="2.4"/>
-      <path d="M 122 42 Q 124 24 150 22 Q 176 24 178 42 Z" fill="rgba(242,233,216,.12)" stroke="rgba(242,233,216,.55)" stroke-width="2.4"/>
-      <path d="M 128 34 Q 150 38 172 34 M 130 40 Q 150 44 170 40" stroke="rgba(242,233,216,.4)" stroke-width="1.4" fill="none"/>
+      <ellipse cx="150" cy="46" rx="46" ry="10" fill="rgba(242,233,216,.15)" stroke="rgba(242,233,216,.6)" stroke-width="2.4"/>
+      <path d="M 120 44 Q 123 22 150 20 Q 177 22 180 44 Z" fill="rgba(242,233,216,.12)" stroke="rgba(242,233,216,.6)" stroke-width="2.4"/>
+      <path d="M 124 36 Q 150 41 176 36" stroke="rgba(255,179,198,.55)" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+      <path d="M 132 28 Q 150 32 168 28" stroke="rgba(242,233,216,.35)" stroke-width="1.3" fill="none"/>
     </g>
-    <g class="swim s1"><path class="shrimp" stroke-width="2.2" stroke-linecap="round" fill="none" d="M 84 80 q 7 -6 14 0 q 7 6 14 0"/></g>
-    <g class="swim s2"><path class="shrimp" stroke-width="2.2" stroke-linecap="round" fill="none" d="M 196 84 q 6 -5 12 0 q 6 5 12 0"/></g>
+    <g class="swim s1">
+      <path class="shrimp" stroke-width="2.4" stroke-linecap="round" fill="none"
+        d="M 78 82 q 5 -8 12 -6 q 8 2 8 8 m -4 -10 l 5 -4 m -12 2 l 3 -5"/>
+      <path class="shrimp" stroke-width="1.6" d="M 96 86 l 6 3 m -8 1 l 5 4" fill="none" stroke-linecap="round"/>
+    </g>
+    <g class="swim s2">
+      <path class="shrimp" stroke-width="2.2" stroke-linecap="round" fill="none"
+        d="M 196 86 q 5 -7 11 -5 q 7 2 7 7 m -4 -9 l 5 -4"/>
+    </g>
     <circle class="bubble" cx="170" cy="58" r="3.4"/>
-    <circle class="bubble" cx="180" cy="48" r="2.4" style="animation-delay:1.1s"/>
+    <circle class="bubble" cx="181" cy="48" r="2.4" style="animation-delay:1.1s"/>
     <circle class="bubble" cx="162" cy="42" r="2" style="animation-delay:1.9s"/>
   </svg></div>
 </section>
@@ -469,18 +527,28 @@ body{
 <!-- ═══ 四 · 书包 ═══ -->
 <section class="scene" id="scBag" data-scene="bag" aria-label="婆婆交来的书包">
   <div class="art rv d1"><svg viewBox="0 0 180 130" aria-hidden="true">
+    <defs>
+      <linearGradient id="bagG" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="rgba(255,224,138,.20)"/>
+        <stop offset="1" stop-color="rgba(255,184,77,.08)"/>
+      </linearGradient>
+    </defs>
     <path class="stitch" d="M 26 62 L 26 110 Q 26 116 32 116 L 148 116 Q 154 116 154 110 L 154 62"/>
-    <path class="bag-body" d="M 22 62 L 22 110 Q 22 118 30 118 L 150 118 Q 158 118 158 110 L 158 62 Z"/>
+    <path class="bag-body" d="M 22 62 L 22 110 Q 22 118 30 118 L 150 118 Q 158 118 158 110 L 158 62 Z" fill="url(#bagG)"/>
     <path class="bag-line" d="M 22 62 Q 90 48 158 62"/>
-    <path class="bag-line" d="M 52 60 L 52 28 Q 52 22 60 22 L 120 22 Q 128 22 128 28 L 128 60"/>
+    <path class="bag-line" d="M 52 60 L 52 28 Q 52 20 60 20 L 120 20 Q 128 20 128 28 L 128 60"/>
+    <path class="bag-line" d="M 66 20 Q 90 12 114 20" />
+    <rect class="bag-buckle" x="86" y="30" width="8" height="12" rx="2"/>
     <path class="bag-line" d="M 60 46 L 120 46"/>
-    <path class="bag-line" d="M 46 66 Q 50 74 46 80 M 134 66 Q 130 74 134 80"/>
-    <path class="bag-line" d="M 70 98 Q 90 110 110 98"/>
-    <rect class="patch" x="104" y="84" width="20" height="16" rx="3"/>
-    <path class="patch-x" d="M 110 90 L 118 94 M 118 90 L 110 94"/>
+    <path class="bag-line" d="M 46 66 Q 50 76 46 84 M 134 66 Q 130 76 134 84"/>
+    <path class="bag-flap" d="M 62 70 L 62 88 Q 62 94 70 94 L 110 94 Q 118 94 118 88 L 118 70 Q 90 62 62 70 Z"/>
+    <circle class="bag-btn" cx="90" cy="82" r="3"/>
+    <rect class="patch" x="104" y="102" width="20" height="13" rx="3"/>
+    <path class="patch-x" d="M 110 107 L 118 111 M 118 107 L 110 111"/>
     <g class="paper-fall">
-      <rect class="paper" x="124" y="4" width="40" height="28" rx="3"/>
-      <path class="paper-scribble" d="M 131 13 L 157 13 M 131 19 L 151 19 M 131 25 L 155 25"/>
+      <rect class="paper" x="124" y="2" width="40" height="28" rx="3"/>
+      <path class="paper-scribble" d="M 131 11 L 157 11 M 131 17 L 151 17 M 131 23 L 155 23"/>
+      <path class="paper-star" d="M 137 30 l 2 4 4 .6 -3 3 .8 4 -3.8 -2 -3.8 2 .8 -4 -3 -3 4 -.6 Z"/>
     </g>
   </svg></div>
 </section>
@@ -489,8 +557,11 @@ body{
 <section class="scene" id="scSieve" data-scene="sieve" aria-label="岁月的筛子">
   <div class="fig-sieve rv d2">
     <svg class="sieve-sway" viewBox="0 0 230 110" aria-hidden="true">
-      <path class="sieve-line" d="M 20 30 L 210 30 L 210 62 Q 210 96 115 96 Q 20 96 20 62 Z"/>
+      <path class="sieve-line" d="M 20 30 L 210 30 L 210 62 Q 210 96 115 96 Q 20 96 20 62 Z" fill="rgba(126,200,255,.05)"/>
       <path class="sieve-rim" d="M 20 30 L 210 30"/>
+      <path class="sieve-rim" d="M 16 24 L 214 24" opacity=".55"/>
+      <path d="M 44 40 L 186 82 M 62 82 L 186 44 M 90 36 L 200 66 M 30 60 L 150 88"
+            stroke="rgba(126,200,255,.16)" stroke-width="1.1"/>
       <circle class="sieve-hole" cx="48" cy="44" r="4"/><circle class="sieve-hole" cx="76" cy="42" r="4"/>
       <circle class="sieve-hole" cx="104" cy="44" r="4"/><circle class="sieve-hole" cx="132" cy="42" r="4"/>
       <circle class="sieve-hole" cx="160" cy="44" r="4"/><circle class="sieve-hole" cx="188" cy="42" r="4"/>
@@ -500,8 +571,9 @@ body{
     </svg>
     <svg class="capsule-svg" viewBox="0 0 70 60" aria-hidden="true">
       <g transform="rotate(24 35 14)">
-        <rect x="16" y="8" width="20" height="12" rx="6" fill="rgba(185,166,255,.28)" stroke="rgba(255,179,198,.8)" stroke-width="1.8"/>
-        <rect x="26" y="8" width="10" height="12" rx="5" fill="rgba(255,184,77,.38)" stroke="rgba(255,184,77,.85)" stroke-width="1.6"/>
+        <rect x="16" y="8" width="20" height="12" rx="6" fill="rgba(185,166,255,.30)" stroke="rgba(255,179,198,.85)" stroke-width="1.8"/>
+        <rect x="26" y="8" width="10" height="12" rx="5" fill="rgba(255,184,77,.40)" stroke="rgba(255,184,77,.9)" stroke-width="1.6"/>
+        <circle cx="21" cy="11" r="1.4" fill="rgba(255,255,255,.65)"/>
       </g>
       <circle class="cap-drop d1x" cx="40" cy="26" r="3" fill="rgba(255,184,77,.9)"/>
       <circle class="cap-drop d2x" cx="43" cy="26" r="2.2" fill="rgba(143,214,148,.85)"/>
@@ -518,22 +590,54 @@ body{
 <!-- ═══ 六 · 街口橱窗 ═══ -->
 <section class="scene" id="scStreet" data-scene="street" aria-label="街口玩具橱窗">
   <div class="art rv d1"><svg viewBox="0 0 300 150" aria-hidden="true">
-    <rect class="toy-win" x="8" y="8" width="128" height="134" rx="10"/>
-    <path class="win-sill" d="M 4 146 L 140 146"/>
-    <g class="shine"><path d="M 26 12 L 26 138"/></g>
-    <g class="floaty f1"><g class="toy y"><rect x="22" y="96" width="32" height="26" rx="3"/><rect x="26" y="100" width="9" height="9" rx="2"/><rect x="40" y="100" width="9" height="9" rx="2"/></g></g>
-    <g class="floaty f2"><g class="toy b"><path d="M 86 122 Q 74 96 86 82 Q 98 96 86 122 Z"/><path d="M 86 82 L 86 54 M 86 58 L 100 50 M 86 58 L 72 50"/></g></g>
+    <defs>
+      <linearGradient id="wg" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="rgba(255,214,130,.30)"/>
+        <stop offset="1" stop-color="rgba(255,184,77,.06)"/>
+      </linearGradient>
+    </defs>
+    <!-- 店面与雨棚 -->
+    <rect x="4" y="4" width="136" height="142" rx="8" fill="rgba(20,28,60,.55)" stroke="rgba(126,200,255,.35)" stroke-width="1.6"/>
+    <g>
+      <path d="M 4 22 L 140 22 L 132 38 L 12 38 Z" fill="rgba(255,107,94,.30)" stroke="rgba(255,140,120,.5)" stroke-width="1.4"/>
+      <path d="M 26 22 L 20 38 M 48 22 L 45 38 M 70 22 L 70 38 M 92 22 L 95 38 M 114 22 L 120 38"
+            stroke="rgba(242,233,216,.35)" stroke-width="4"/>
+    </g>
+    <!-- 橱窗（内发光） -->
+    <rect class="toy-win" x="14" y="46" width="116" height="88" rx="8" fill="url(#wg)"/>
+    <path class="win-mull" d="M 72 46 L 72 134 M 14 90 L 130 90"/>
+    <path class="win-sill" d="M 8 138 L 136 138"/>
+    <g class="shine"><path d="M 30 50 L 30 130"/></g>
+    <!-- 橱窗里的玩具 -->
+    <g class="floaty f1"><g class="toy y">
+      <circle cx="43" cy="72" r="11"/>
+      <path d="M 36 66 q 7 -5 14 0 M 34 74 h 18" stroke-width="1.6"/>
+      </g></g>
+    <g class="floaty f2"><g class="toy b">
+      <path d="M 101 84 q -8 -14 0 -22 q 8 8 0 22 Z"/>
+      <path d="M 101 62 L 101 56 M 101 58 L 109 53 M 101 58 L 93 53"/>
+      </g></g>
+    <g class="floaty f1"><g class="toy g">
+      <path d="M 40 116 q 6 -8 12 0 q 2 8 -6 8 q -8 0 -6 -8 Z"/>
+      <circle cx="49" cy="113" r="1.4"/>
+      <path d="M 52 115 q 3 -2 4 1"/>
+      </g></g>
+    <!-- 街道 -->
     <path class="road" d="M 158 150 L 168 92 M 300 150 L 262 92"/>
     <path class="road" d="M 176 150 L 196 104 M 300 150 L 272 104" opacity=".5"/>
-    <path d="M 196 96 L 196 30" stroke="rgba(242,233,216,.4)" stroke-width="3"/>
-    <path d="M 196 30 Q 210 30 212 40 L 212 46" stroke="rgba(242,233,216,.4)" stroke-width="3" fill="none"/>
-    <path d="M 196 44 Q 206 44 208 48 L 208 52 M 196 44 Q 186 44 184 48 L 184 52" stroke="rgba(242,233,216,.4)" stroke-width="2.4" fill="none"/>
-    <polygon class="lamp-glow" points="196,52 158,148 234,148" fill="url(#lg)"/>
-    <defs><linearGradient id="lg" x1="196" y1="52" x2="196" y2="148" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="rgba(255,205,120,.34)"/><stop offset="1" stop-color="rgba(255,205,120,0)"/></linearGradient></defs>
+    <!-- 路灯 -->
+    <path d="M 196 96 L 196 30" stroke="rgba(242,233,216,.45)" stroke-width="3.4" stroke-linecap="round"/>
+    <path d="M 196 30 Q 212 30 213 42 L 213 48" stroke="rgba(242,233,216,.45)" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <circle cx="213" cy="52" r="5" fill="rgba(255,224,138,.95)"/>
+    <polygon class="lamp-glow" points="213,54 168,148 258,148" fill="url(#lg)"/>
+    <defs><linearGradient id="lg" x1="213" y1="54" x2="213" y2="148" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="rgba(255,205,120,.36)"/><stop offset="1" stop-color="rgba(255,205,120,0)"/></linearGradient></defs>
+    <!-- 灯下仰望的孩子 -->
     <g class="child-fig">
-      <circle cx="196" cy="118" r="5" fill="rgba(14,18,40,.95)"/>
-      <path d="M 196 123 L 196 138 M 196 127 L 188 136 M 196 127 L 204 136" stroke="rgba(14,18,40,.95)" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="196" cy="114" r="5.4" fill="rgba(14,18,40,.96)"/>
+      <path d="M 191 111 q 5 -5 10 0" stroke="rgba(14,18,40,.96)" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+      <path d="M 196 119 L 196 138 M 196 124 L 187 132 M 196 124 L 206 131" stroke="rgba(14,18,40,.96)" stroke-width="4.4" stroke-linecap="round"/>
+      <path d="M 192 140 L 189 147 M 200 140 L 203 147" stroke="rgba(14,18,40,.96)" stroke-width="3.4" stroke-linecap="round"/>
     </g>
   </svg></div>
 </section>
@@ -546,23 +650,27 @@ body{
         <stop offset="0" stop-color="#ffd3e2"/><stop offset=".55" stop-color="#e79be0"/><stop offset="1" stop-color="#9d6ce0"/>
       </linearGradient>
     </defs>
-    <path class="wind-line wl1" d="M 18 30 Q 70 20 122 28 T 224 26" stroke="rgba(200,220,255,.35)" stroke-width="1.8" fill="none" stroke-dasharray="10 14" stroke-linecap="round"/>
-    <path class="wind-line wl2" d="M 40 48 Q 96 38 150 46 T 238 44" stroke="rgba(200,220,255,.22)" stroke-width="1.5" fill="none" stroke-dasharray="8 16" stroke-linecap="round"/>
-    <path class="rope" d="M 14 86 Q 120 64 228 92" stroke="rgba(242,233,216,.45)" stroke-width="1.7" fill="none" stroke-dasharray="1 0"/>
-    <path class="rope rope-echo" d="M 14 86 Q 120 64 228 92" stroke="rgba(255,184,77,.28)" stroke-width="4" fill="none"/>
-    <g class="bull-slide">
+    <!-- 远山三层 + 雾带 -->
+    <path d="M 0 96 Q 40 58 84 92 Q 120 118 158 90 Q 198 62 240 94 L 240 160 L 0 160 Z" fill="rgba(96,120,190,.14)"/>
+    <path d="M 0 112 q 34 -8 68 0 t 68 0 t 68 0 t 36 0" stroke="rgba(190,205,235,.14)" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <path class="wind-line wl1" d="M 18 30 Q 70 20 122 28 T 224 26" stroke="rgba(200,220,255,.38)" stroke-width="1.8" fill="none" stroke-dasharray="10 14" stroke-linecap="round"/>
+    <path class="wind-line wl2" d="M 40 48 Q 96 38 150 46 T 238 44" stroke="rgba(200,220,255,.24)" stroke-width="1.5" fill="none" stroke-dasharray="8 16" stroke-linecap="round"/>
+    <path class="rope" d="M 14 86 Q 120 64 228 92" stroke="rgba(242,233,216,.5)" stroke-width="1.7" fill="none"/>
+    <path class="rope rope-echo" d="M 14 86 Q 120 64 228 92" stroke="rgba(255,184,77,.30)" stroke-width="4.4" fill="none"/>
+    <g class="bull-slide"><g transform="translate(-4,-8) scale(1.18)">
       <path d="M -12 74 q 3 6 -1 9 M 10 74 q 3 6 -1 9 M -6 75 l 0 8 M 4 75 l 0 8" stroke="rgba(232,166,110,.95)" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-      <ellipse cx="-1" cy="68" rx="13" ry="7.5" fill="none" stroke="rgba(232,166,110,.95)" stroke-width="2.4"/>
-      <circle cx="13" cy="63" r="5.5" fill="none" stroke="rgba(232,166,110,.95)" stroke-width="2.4"/>
-      <path d="M 9 58 q -4 -4 -1 -7 M 17 58 q 4 -4 1 -7" stroke="rgba(255,224,138,.9)" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <ellipse cx="-1" cy="68" rx="13" ry="7.5" fill="rgba(232,166,110,.12)" stroke="rgba(232,166,110,.95)" stroke-width="2.4"/>
+      <circle cx="13" cy="63" r="5.5" fill="rgba(232,166,110,.12)" stroke="rgba(232,166,110,.95)" stroke-width="2.4"/>
+      <path d="M 9 58 q -4 -4 -1 -8 M 17 58 q 4 -4 1 -8" stroke="rgba(255,224,138,.95)" stroke-width="2" fill="none" stroke-linecap="round"/>
       <path d="M -14 66 q -5 1 -6 6" stroke="rgba(232,166,110,.85)" stroke-width="1.8" fill="none" stroke-linecap="round"/>
-      <path class="bull-rope-hold" d="M -1 60 L -1 52" stroke="rgba(242,233,216,.5)" stroke-width="1.4"/>
-    </g>
+      <path class="bull-rope-hold" d="M -1 60 L -1 51" stroke="rgba(242,233,216,.6)" stroke-width="1.4"/>
+    </g></g>
     <g class="songbird">
-      <path d="M 214 62 q 5 -5 9 0 q -5 4 -9 0 Z" fill="rgba(255,224,138,.9)"/>
-      <path d="M 218 60 L 222 57" stroke="rgba(255,224,138,.9)" stroke-width="1.4" stroke-linecap="round"/>
-      <path class="bird-note n1" d="M 228 54 q 4 2 2 6" stroke="rgba(255,184,77,.8)" stroke-width="1.6" fill="none" stroke-linecap="round"/>
-      <path class="bird-note n2" d="M 234 50 q 4 2 2 6" stroke="rgba(255,179,198,.75)" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+      <path d="M 212 62 q 5 -6 10 0 q -6 5 -12 1 Z" fill="rgba(255,224,138,.92)"/>
+      <path d="M 217 60 q 3 -3 6 -1" stroke="rgba(255,224,138,.9)" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+      <path d="M 222 58 L 226 55" stroke="rgba(255,224,138,.9)" stroke-width="1.4" stroke-linecap="round"/>
+      <path class="bird-note n1" d="M 228 52 q 4 2 2 7" stroke="rgba(255,184,77,.85)" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+      <path class="bird-note n2" d="M 235 48 q 4 2 2 7" stroke="rgba(255,179,198,.8)" stroke-width="1.6" fill="none" stroke-linecap="round"/>
     </g>
     <path class="hill" d="M 0 122 Q 46 66 96 116 Q 132 144 172 116 Q 214 88 240 120 L 240 160 L 0 160 Z"/>
     <path class="hill h2" d="M 0 138 Q 60 98 112 132 Q 158 156 200 130 Q 222 118 240 132 L 240 160 L 0 160 Z"/>
@@ -586,18 +694,21 @@ body{
           <circle cx="102" cy="24" r="1.7" fill="#ffe08a"/>
         </g>
       </g>
+      <path d="M 112 74 q 5 -8 10 -2 q 4 5 -2 8 q -7 3 -8 -6 Z" fill="rgba(185,166,255,.4)"/>
     </g>
     <g>
+      <path d="M 60 100 q -6 -6 -2 -12 M 66 98 q 6 -6 3 -13" stroke="rgba(143,214,148,.6)" stroke-width="1.6" fill="none" stroke-linecap="round"/>
       <circle cx="62" cy="104" r="4" fill="rgba(255,107,94,.9)"/>
       <circle cx="70" cy="98" r="4" fill="rgba(255,107,94,.9)"/>
       <circle cx="57" cy="96" r="3.4" fill="rgba(255,107,94,.75)"/>
+      <circle cx="63" cy="103" r="1.2" fill="rgba(255,224,138,.8)"/>
       <path d="M 64 96 Q 64 86 66 80" stroke="var(--c-green)" stroke-width="2" fill="none" stroke-linecap="round"/>
       <circle class="berry-fall" cx="64" cy="76" r="4.2" fill="rgba(255,107,94,.95)"/>
     </g>
-    <path class="lips" d="M 150 126 Q 158 134 166 126" stroke="var(--c-pink)" stroke-width="3.4" fill="none" stroke-linecap="round"/>
-    <circle class="lips" cx="152" cy="130" r="1.9" fill="var(--c-purple)" style="animation-delay:2.2s"/>
-    <circle class="lips" cx="158" cy="132" r="1.9" fill="var(--c-green)" style="animation-delay:2.4s"/>
-    <circle class="lips" cx="164" cy="130" r="1.9" fill="var(--c-yellow)" style="animation-delay:2.6s"/>
+    <path class="lips" d="M 150 126 Q 158 135 166 126" stroke="var(--c-pink)" stroke-width="3.6" fill="none" stroke-linecap="round"/>
+    <circle class="lips" cx="151" cy="130" r="2" fill="var(--c-purple)" style="animation-delay:1.4s"/>
+    <circle class="lips" cx="158" cy="133" r="2" fill="var(--c-green)" style="animation-delay:1.55s"/>
+    <circle class="lips" cx="165" cy="129" r="2" fill="var(--c-yellow)" style="animation-delay:1.7s"/>
     <circle cx="66" cy="58" r="5" fill="rgba(255,224,138,.9)"/>
   </svg></div>
 </section>
@@ -610,13 +721,19 @@ body{
         <radialGradient id="yg" cx="50%" cy="50%" r="50%">
           <stop offset="0" stop-color="rgba(255,240,200,.9)"/><stop offset="1" stop-color="rgba(255,240,200,0)"/>
         </radialGradient>
+        <radialGradient id="fg" cx="50%" cy="50%" r="50%">
+          <stop offset="0" stop-color="rgba(255,214,110,.75)"/><stop offset="1" stop-color="rgba(255,214,110,0)"/>
+        </radialGradient>
       </defs>
+      <!-- 弯月 -->
+      <path d="M 214 22 a 13 13 0 1 0 8 22 a 10.5 10.5 0 1 1 -8 -22 Z" fill="rgba(255,232,170,.85)"/>
+      <!-- 夜来香 -->
       <g class="sway-g">
         <path class="vline" d="M 40 176 C 40 148, 50 136, 62 128"/>
         <g class="vleaf y1"><path d="M 46 152 Q 34 146 36 134 Q 48 136 50 146 Z" fill="rgba(143,214,148,.4)"/></g>
         <g class="vleaf y2"><path d="M 54 140 Q 66 134 70 146 Q 58 150 54 144 Z" fill="rgba(143,214,148,.34)"/></g>
         <g class="ylx-bloom">
-          <circle class="ylx-glow" cx="62" cy="112" r="26" fill="url(#yg)"/>
+          <circle class="ylx-glow" cx="62" cy="112" r="28" fill="url(#yg)"/>
           <g class="ylx-petals">
             <path class="ylx-petal" d="M 62 112 Q 56 100 52 92 Q 62 94 62 108 Z"/>
             <path class="ylx-petal" d="M 62 112 Q 70 98 78 92 Q 74 102 64 108 Z"/>
@@ -631,31 +748,44 @@ body{
           </g>
         </g>
       </g>
+      <!-- 萤火罐：软木塞 + 玻璃 + 光晕萤火 -->
       <g>
-        <path class="jar-body" d="M 118 46 L 122 156 Q 122 168 134 168 L 178 168 Q 190 168 190 156 L 194 46 Z"/>
-        <rect class="jar-rim" x="114" y="34" width="84" height="16" rx="7"/>
-        <path class="jar-shine" d="M 126 60 L 128 150"/>
-        <g fill="rgba(255,214,110,.95)">
-          <circle class="fly" cx="138" cy="96" r="3.4"/>
-          <circle class="fly f2" cx="158" cy="70" r="3"/>
-          <circle class="fly f3" cx="176" cy="108" r="3.4"/>
-          <circle class="fly f4" cx="148" cy="134" r="2.7"/>
-          <circle class="fly f5" cx="170" cy="140" r="2.7"/>
+        <rect x="128" y="26" width="56" height="12" rx="4" fill="rgba(232,166,110,.4)" stroke="rgba(232,166,110,.7)" stroke-width="1.6"/>
+        <path class="jar-body" d="M 118 46 L 122 156 Q 122 168 134 168 L 178 168 Q 190 168 190 156 L 194 46 Z" fill="rgba(126,200,255,.06)"/>
+        <rect class="jar-rim" x="114" y="38" width="84" height="12" rx="6"/>
+        <path class="jar-shine" d="M 127 60 L 129 150"/>
+        <path class="jar-shine" d="M 185 62 L 183 146" opacity=".5"/>
+        <g>
+          <circle class="fly" cx="138" cy="96" r="9" fill="url(#fg)"/><circle class="fly" cx="138" cy="96" r="3.2" fill="rgba(255,232,150,.98)"/>
+          <circle class="fly f2" cx="159" cy="70" r="8" fill="url(#fg)"/><circle class="fly f2" cx="159" cy="70" r="2.8" fill="rgba(255,232,150,.95)"/>
+          <circle class="fly f3" cx="176" cy="108" r="9" fill="url(#fg)"/><circle class="fly f3" cx="176" cy="108" r="3.2" fill="rgba(255,232,150,.98)"/>
+          <circle class="fly f4" cx="148" cy="134" r="7" fill="url(#fg)"/><circle class="fly f4" cx="148" cy="134" r="2.6" fill="rgba(255,232,150,.92)"/>
+          <circle class="fly f5" cx="170" cy="140" r="7" fill="url(#fg)"/><circle class="fly f5" cx="170" cy="140" r="2.6" fill="rgba(255,232,150,.92)"/>
         </g>
       </g>
+      <!-- 蜗牛与小蘑菇 -->
       <g class="snail">
-        <path class="snail-trail" d="M 6 173 q 16 -4 32 0" stroke="rgba(126,200,255,.35)" stroke-width="1.6" fill="none" stroke-dasharray="4 5" stroke-linecap="round"/>
+        <path class="snail-trail" d="M 4 173 q 18 -4 36 0" stroke="rgba(126,200,255,.4)" stroke-width="1.8" fill="none" stroke-dasharray="4 5" stroke-linecap="round"/>
         <g class="snail-body">
-          <path d="M 34 170 q 2 -9 9 -9 q 7 0 7 9" fill="none" stroke="rgba(242,233,216,.8)" stroke-width="2.2" stroke-linecap="round"/>
-          <circle cx="27" cy="163" r="8" fill="none" stroke="rgba(255,179,198,.85)" stroke-width="2.2"/>
-          <circle cx="27" cy="163" r="3.6" fill="none" stroke="rgba(255,179,198,.5)" stroke-width="1.5"/>
-          <path d="M 20 171 L 17 164 M 24 169 L 22 162" stroke="rgba(255,179,198,.55)" stroke-width="1.3" stroke-linecap="round"/>
+          <path d="M 36 171 q 3 -11 11 -11 q 8 0 8 11" fill="rgba(242,233,216,.10)" stroke="rgba(242,233,216,.85)" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M 22 163 a 8 8 0 1 1 8 8 a 5.4 5.4 0 1 0 -5.4 -5.4 a 3 3 0 1 1 -2.6 -2.6 Z"
+                fill="none" stroke="rgba(255,179,198,.9)" stroke-width="2"/>
+          <path d="M 18 172 L 15 164 M 23 170 L 21 162" stroke="rgba(255,179,198,.6)" stroke-width="1.3" stroke-linecap="round"/>
+          <circle cx="14.6" cy="163" r="1" fill="rgba(255,179,198,.8)"/>
+          <circle cx="19.6" cy="161" r="1" fill="rgba(255,179,198,.8)"/>
+        </g>
+        <g opacity=".8">
+          <path d="M 58 170 q 4 -7 8 0 Z" fill="rgba(255,179,198,.5)"/>
+          <rect x="60.6" y="169" width="2.8" height="5" rx="1.2" fill="rgba(242,233,216,.4)"/>
+          <path d="M 70 173 q 3 -5 6 0 Z" fill="rgba(185,166,255,.45)"/>
+          <rect x="72" y="172" width="2.2" height="4" rx="1" fill="rgba(242,233,216,.35)"/>
         </g>
       </g>
+      <!-- 蚯蚓与谜环 -->
       <g class="worm">
-        <path class="worm-body" d="M 206 176 q 6 -15 12 0" stroke="rgba(255,179,198,.85)" stroke-width="3.2" fill="none" stroke-linecap="round"/>
-        <circle class="ring rg1" cx="212" cy="171" r="7" fill="none" stroke="rgba(185,166,255,.45)" stroke-width="1.4"/>
-        <circle class="ring rg2" cx="212" cy="171" r="7" fill="none" stroke="rgba(185,166,255,.35)" stroke-width="1.4"/>
+        <path class="worm-body" d="M 204 176 q 4 -9 8 -1 q 4 8 8 -1" stroke="rgba(255,179,198,.9)" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+        <circle class="ring rg1" cx="212" cy="170" r="8" fill="none" stroke="rgba(185,166,255,.5)" stroke-width="1.5"/>
+        <circle class="ring rg2" cx="212" cy="170" r="8" fill="none" stroke="rgba(185,166,255,.4)" stroke-width="1.5"/>
       </g>
     </svg>
     <span class="jar-glow"></span>
@@ -667,20 +797,40 @@ body{
   <div class="art art-end rv d1"><svg viewBox="0 0 220 150" aria-hidden="true">
     <defs>
       <radialGradient id="gg" cx="50%" cy="50%" r="50%">
-        <stop offset="0" stop-color="rgba(255,224,138,.55)"/><stop offset="1" stop-color="rgba(255,224,138,0)"/>
+        <stop offset="0" stop-color="rgba(255,224,138,.6)"/><stop offset="1" stop-color="rgba(255,224,138,0)"/>
       </radialGradient>
+      <linearGradient id="robeG" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="rgba(250,250,255,.97)"/>
+        <stop offset="1" stop-color="rgba(214,226,255,.82)"/>
+      </linearGradient>
     </defs>
-    <path class="ridge" d="M 4 128 Q 58 117 110 125 T 216 123" stroke="rgba(143,214,148,.38)" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-    <circle class="god-glow" cx="152" cy="32" r="20" fill="url(#gg)"/>
-    <path class="smile" d="M 142 28 q 10 9 20 0" stroke="rgba(255,224,138,.7)" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+    <path class="ridge" d="M 4 128 Q 58 117 110 125 T 216 123" stroke="rgba(143,214,148,.42)" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+    <path class="ridge" d="M 24 136 Q 80 128 132 133 T 208 131" stroke="rgba(143,214,148,.22)" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+    <path class="ridge" d="M 30 133 l 2 -5 2 5 M 92 130 l 2 -5 2 5 M 158 129 l 2 -5 2 5" stroke="rgba(143,214,148,.4)" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+    <circle class="god-glow" cx="154" cy="30" r="26" fill="url(#gg)"/>
+    <circle class="god-glow" cx="154" cy="30" r="6" fill="rgba(255,236,180,.85)"/>
+    <path class="god-spark" d="M 154 14 l 1.6 4.4 4.4 1.6 -4.4 1.6 -1.6 4.4 -1.6 -4.4 -4.4 -1.6 4.4 -1.6 Z M 174 40 l 1.2 3.2 3.2 1.2 -3.2 1.2 -1.2 3.2 -1.2 -3.2 -3.2 -1.2 3.2 -1.2 Z"
+          fill="rgba(255,236,180,.8)"/>
+    <path class="smile" d="M 142 27 q 12 11 24 0" stroke="rgba(255,224,138,.75)" stroke-width="2.8" fill="none" stroke-linecap="round"/>
     <g class="angel">
-      <ellipse class="halo" cx="102" cy="50" rx="13" ry="4.2" fill="none" stroke="rgba(255,224,138,.9)" stroke-width="2"/>
-      <path class="wing w1" d="M 95 72 Q 76 60 68 73 Q 80 82 95 79 Z" fill="rgba(244,246,252,.88)"/>
-      <path class="wing w2" d="M 109 72 Q 128 60 136 73 Q 124 82 109 79 Z" fill="rgba(244,246,252,.88)"/>
-      <path d="M 102 78 L 102 104 M 102 85 L 92 98 M 102 85 L 112 98" stroke="rgba(244,246,252,.92)" stroke-width="3.4" stroke-linecap="round"/>
-      <circle cx="102" cy="67" r="8.5" fill="rgba(244,246,252,.96)"/>
-      <circle class="eye e1" cx="99.5" cy="65.5" r="1.7" fill="#ffe08a"/>
-      <circle class="eye e2" cx="105.5" cy="65.5" r="1.7" fill="#ffe08a"/>
+      <ellipse class="halo" cx="102" cy="46" rx="14" ry="4.6" fill="none" stroke="rgba(255,224,138,.95)" stroke-width="2.2"/>
+      <ellipse cx="102" cy="46" rx="20" ry="7" fill="none" stroke="rgba(255,224,138,.28)" stroke-width="4"/>
+      <path class="wing w1" d="M 94 74 Q 72 58 62 72 Q 76 84 94 81 Z" fill="rgba(244,246,252,.9)"/>
+      <path d="M 68 71 Q 78 68 88 73 M 66 74 Q 78 74 90 78" stroke="rgba(160,180,220,.5)" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+      <path class="wing w2" d="M 110 74 Q 132 58 142 72 Q 128 84 110 81 Z" fill="rgba(244,246,252,.9)"/>
+      <path d="M 136 71 Q 126 68 116 73 M 138 74 Q 126 74 114 78" stroke="rgba(160,180,220,.5)" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+      <!-- 长袍与双臂 -->
+      <path d="M 96 76 Q 88 96 90 116 Q 102 122 114 116 Q 116 96 108 76 Q 102 72 96 76 Z" fill="url(#robeG)" stroke="rgba(200,214,245,.6)" stroke-width="1"/>
+      <path d="M 97 80 Q 90 88 91 100 M 107 80 Q 114 88 113 100" stroke="rgba(160,180,220,.4)" stroke-width="1" fill="none" stroke-linecap="round"/>
+      <path d="M 96 82 Q 88 86 84 92" stroke="rgba(244,246,252,.95)" stroke-width="3.4" stroke-linecap="round" fill="none"/>
+      <path d="M 108 82 Q 120 78 128 68" stroke="rgba(244,246,252,.95)" stroke-width="3.4" stroke-linecap="round" fill="none"/>
+      <circle cx="102" cy="66" r="9" fill="rgba(252,252,255,.98)"/>
+      <path d="M 96 60 q 6 -5 12 0" stroke="rgba(150,170,210,.55)" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+      <path class="eye e1" d="M 97 66 l 1.4 1.4 M 98.4 66 l -1.4 1.4 M 97 66 h 1.4 M 97.7 65.3 v 1.4" stroke="#ffe08a" stroke-width="1.1" stroke-linecap="round" fill="none"/>
+      <path class="eye e2" d="M 106 66 l 1.4 1.4 M 107.4 66 l -1.4 1.4 M 106 66 h 1.4 M 106.7 65.3 v 1.4" stroke="#ffe08a" stroke-width="1.1" stroke-linecap="round" fill="none"/>
+      <path d="M 99.5 70.5 q 2.5 2 5 0" stroke="rgba(255,150,160,.75)" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+      <circle cx="95.5" cy="69" r="1.5" fill="rgba(255,179,198,.55)"/>
+      <circle cx="108.5" cy="69" r="1.5" fill="rgba(255,179,198,.55)"/>
     </g>
   </svg></div>
 </section>
@@ -688,12 +838,12 @@ body{
 <script>
 'use strict';
 /* ════════════════════════════════════════════
-   与童年相约 · 动画 — script.js v2（运镜引擎）
-   连续推移传送带：九幕站台沿水平轴等距排布（间距 φ×屏宽），
-   时间→位移做分段线性映射（每幕用自身时长走过一个站距），
-   相机匀速推进，新的一幕从右侧推着前一幕离场。
-   背景 / 粒子数量在相邻站台间 smoothstep 连续插值；
-   「在场度」与定位跳转由弹簧积分器驱动（物理回弹）。
+   与童年相约 · 动画 — script.js v3（竖向运镜版）
+   九幕站台沿纵轴排布，站间距 = φ×屏高；相机匀速上移，
+   画面如瀑布向上滑动，新的一幕自下方推入。
+   每幕 3 秒的快节奏；到达站台时触发特效：
+   光圈扩散 + 粒子迸溅 + 镜头震动 + 流星增亮。
+   全片不可暂停，循环放映。
    ════════════════════════════════════════════ */
 const cv=document.getElementById('sky');
 const ctx=cv.getContext('2d');
@@ -714,10 +864,10 @@ const SCENES={
   ending:  {bg0:'#060a1c',bg1:'#0d1532',stars:1.0,clouds:0,fireflies:10, motes:0,  bats:1,dragons:0,sun:0,   meteors:.25, h1:.45,h2:.7, trees:0,  milky:.5,  dust:1, mist:.25,snow:0, birds:.8}
 };
 
-/* ── 时间轴：站台时刻表 ── */
-const TL=[['ink',10],['sand',11],['stream',11],['bag',9],['sieve',9],
-          ['street',9],['mountain',12],['night',13],['ending',14]];
-const DUR=TL.map(d=>d[1]);
+/* ── 时间轴：每幕 3 秒 ── */
+const SCENE_DUR=3;
+const TL=[['ink'],['sand'],['stream'],['bag'],['sieve'],['street'],['mountain'],['night'],['ending']];
+const DUR=TL.map(()=>SCENE_DUR);
 const TOTAL=DUR.reduce((a,b)=>a+b,0);
 const OFFSETS={};
 { let acc=0; for(let i=0;i<TL.length;i++){ OFFSETS[TL[i][0]]=acc; acc+=DUR[i]; } }
@@ -728,9 +878,15 @@ const NUMKEYS=Object.keys(SCENES.ink).filter(k=>k!=='bg0'&&k!=='bg1');
 const DIR=TL.map((_,i)=>i%2?-1:1);
 const RGBS={};
 for(const k in SCENES) RGBS[k]={b0:hex2rgb(SCENES[k].bg0),b1:hex2rgb(SCENES[k].bg1)};
-let tl=0,playing=true;
-let cur='ink';
+let tl=0,cur='ink';
 const DT={x:0,v:0};
+
+/* 黄金分割锚点（与 style.css 一致） */
+const ANCH={
+  ink:[.50,.44], sand:[.608,.40], stream:[.382,.58], bag:[.50,.42],
+  sieve:[.605,.58], street:[.382,.48], mountain:[.605,.52],
+  night:[.382,.50], ending:[.50,.56]
+};
 
 /* 定位参数 ?t=秒 ?s=场景id */
 (function(){
@@ -743,7 +899,6 @@ const DT={x:0,v:0};
 
 function hex2rgb(h){ const n=parseInt(h.slice(1),16); return [(n>>16)&255,(n>>8)&255,n&255]; }
 
-/* 相邻站台间连续插值 */
 function paramAt(tt){
   if(tt<=CENTER[0]) return snapParams(0);
   if(tt>=CENTER[LASTI]) return snapParams(LASTI);
@@ -846,7 +1001,7 @@ function drawStars(a){
   if(a<=0.02) return;
   ctx.save(); ctx.translate(pmx*6,pmy*4);
   for(const s of stars){
-    const tw=.45+.55*Math.abs(Math.sin(t*s.sp+s.ph));
+    const tw=.45+.55*Math.abs(Math.sin(t*(s.sp+fxGlow*2)+s.ph));
     ctx.globalAlpha=a*tw; ctx.fillStyle=s.big?'#ffe9b0':'#dfe8ff';
     ctx.beginPath(); ctx.arc(s.x,s.y,s.r,0,7); ctx.fill();
     if(s.big){ ctx.globalAlpha=a*tw*.7; ctx.strokeStyle='#ffe9b0'; ctx.lineWidth=.6;
@@ -881,26 +1036,23 @@ function drawMist(a){
 }
 function drawTrees(a){
   if(a<=0.02) return;
-  const tx=W*0.16+pmx*16,ty=H*0.68+pmy*8;
-  const g=ctx.createRadialGradient(tx,ty-46,8,tx,ty-46,190);
-  g.addColorStop(0,`rgba(255,205,130,${.13*a})`); g.addColorStop(1,'rgba(255,205,130,0)');
+  const tx=W*0.085,ty=H*0.86;   /* 角落远景树，避开站台主体锚点 */
+  const g=ctx.createRadialGradient(tx,ty-36,6,tx,ty-36,140);
+  g.addColorStop(0,`rgba(255,205,130,${.10*a})`); g.addColorStop(1,'rgba(255,205,130,0)');
   ctx.save(); ctx.globalAlpha=a;
-  ctx.fillStyle=g; ctx.beginPath(); ctx.arc(tx,ty-46,190,0,7); ctx.fill();
+  ctx.fillStyle=g; ctx.beginPath(); ctx.arc(tx,ty-36,140,0,7); ctx.fill();
   ctx.fillStyle='rgba(13,19,42,.95)'; ctx.strokeStyle='rgba(13,19,42,.95)'; ctx.lineCap='round';
-  ctx.lineWidth=7; ctx.beginPath(); ctx.moveTo(tx,ty+6); ctx.quadraticCurveTo(tx+7,ty-58,tx-3,ty-94); ctx.stroke();
-  ctx.lineWidth=4.6; ctx.beginPath(); ctx.moveTo(tx-3,ty-80); ctx.quadraticCurveTo(tx+22,ty-86,tx+35,ty-78); ctx.stroke();
-  for(let i=0;i<3;i++){ const fy=ty-104-i*36,s=32-i*5;
-    ctx.beginPath(); ctx.arc(tx+(i%2?16:-8),fy,s,0,7); ctx.arc(tx-(i%2?10:4),fy-10,s-7,0,7); ctx.fill(); }
-  const sway=Math.sin(t*1.2)*1.6;
-  ctx.strokeStyle='rgba(240,201,138,.92)'; ctx.fillStyle='rgba(240,201,138,.92)';
-  ctx.beginPath(); ctx.arc(tx+33+sway,ty-96,5.2,0,7); ctx.fill();
-  ctx.beginPath(); ctx.ellipse(tx+29+sway,ty-80,6,7.5,0,0,7); ctx.fill();
-  ctx.lineWidth=3; ctx.beginPath();
-  ctx.moveTo(tx+26+sway,ty-73); ctx.lineTo(tx+22+sway,ty-55);
-  ctx.moveTo(tx+32+sway,ty-73); ctx.lineTo(tx+37+sway,ty-56); ctx.stroke();
-  ctx.globalAlpha=a*.55; ctx.fillStyle='rgba(13,19,42,.8)';
-  ctx.beginPath(); ctx.arc(W*.87,H*.76,24,0,7); ctx.arc(W*.87+10,H*.76-12,18,0,7); ctx.fill();
-  ctx.beginPath(); ctx.moveTo(W*.87,H*.76); ctx.lineTo(W*.87-2,H*.76+16); ctx.stroke();
+  ctx.lineWidth=5.4; ctx.beginPath(); ctx.moveTo(tx,ty+4); ctx.quadraticCurveTo(tx+5,ty-44,tx-2,ty-70); ctx.stroke();
+  ctx.lineWidth=3.6; ctx.beginPath(); ctx.moveTo(tx-2,ty-60); ctx.quadraticCurveTo(tx+16,ty-64,tx+26,ty-58); ctx.stroke();
+  for(let i=0;i<3;i++){ const fy=ty-78-i*27,s=24-i*4;
+    ctx.beginPath(); ctx.arc(tx+(i%2?12:-6),fy,s,0,7); ctx.arc(tx-(i%2?8:3),fy-8,s-5,0,7); ctx.fill(); }
+  const sway=Math.sin(t*1.2)*1.4;
+  ctx.strokeStyle='rgba(240,201,138,.9)'; ctx.fillStyle='rgba(240,201,138,.9)';
+  ctx.beginPath(); ctx.arc(tx+25+sway,ty-72,4,0,7); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(tx+22+sway,ty-59,4.6,5.8,0,0,7); ctx.fill();
+  ctx.lineWidth=2.2; ctx.beginPath();
+  ctx.moveTo(tx+20+sway,ty-54); ctx.lineTo(tx+17+sway,ty-41);
+  ctx.moveTo(tx+24+sway,ty-54); ctx.lineTo(tx+28+sway,ty-42); ctx.stroke();
   ctx.restore();
 }
 function drawSun(a){
@@ -927,6 +1079,7 @@ function drawClouds(a){
   ctx.save(); ctx.globalAlpha=a;
   for(const c of clouds){
     c.x+=c.vx*0.016*(RM?0:1); if(c.x>W+160)c.x=-160;
+    c.y-=6*0.016*(RM?0:1); if(c.y<-120)c.y=H+100;   /* 云随竖向运镜缓缓上流 */
     const cx=c.x+pmx*9,wob=Math.sin(t*0.5+c.seed)*4;
     ctx.fillStyle='rgba(224,232,255,.11)';
     ctx.beginPath();
@@ -942,7 +1095,7 @@ function drawDragons(a){
   if(a<=0.02) return;
   ctx.save(); ctx.globalAlpha=a;
   for(const d of dragons){
-    d.x+=d.vx*0.016*(RM?0:1); d.y+=d.vy*0.016*(RM?0:1);
+    d.x+=d.vx*0.016*(RM?0:1); d.y+=(d.vy-14)*0.016*(RM?0:1);
     if(d.x<-40)d.x=W+30; if(d.x>W+40)d.x=-30;
     if(d.y<-40)d.y=H+20; if(d.y>H+40)d.y=-20;
     const flap=Math.sin(t*10+d.ph);
@@ -1055,7 +1208,7 @@ function drawBats(a){
 }
 function drawMeteors(a){
   if(a<=0.01) return;
-  if(Math.random()<a*0.02*(RM?0:1)&&meteors.length<3){
+  if(Math.random()<a*0.02*(1+fxGlow*1.6)*(RM?0:1)&&meteors.length<4){
     meteors.push({x:rand(W*0.2,W*0.9),y:rand(0,H*0.25),vx:rand(-250,-130),vy:rand(90,170),life:1});
   }
   ctx.save(); ctx.globalCompositeOperation='lighter';
@@ -1071,22 +1224,48 @@ function drawMeteors(a){
   ctx.restore();
 }
 
-/* 鹭鸶：骑在终章站台上，随相机一起被推移 */
+/* ── 到达特效：光圈 / 迸溅粒子 ── */
+let fxGlow=0, shake=0;
+const fxBursts=[], fxRings=[];
+const FX_PAL=['#ffd97a','#ff8a7a','#8fd694','#7ec8ff','#ffb3c6','#b9a6ff'];
+function fireArrival(px,py){
+  for(const r of fxRings) fxRings.push===undefined;
+  fxRings.push({x:px,y:py,r:8,a:.55});
+  for(let i=0;i<16;i++){
+    const ang=rand(0,Math.PI*2), sp=rand(60,220);
+    fxBursts.push({x:px,y:py,vx:Math.cos(ang)*sp,vy:Math.sin(ang)*sp-60,
+      life:rand(.5,.9),c:FX_PAL[Math.floor(rand(0,FX_PAL.length))],r:rand(1.4,3)});
+  }
+  shake=RM?0:0.75; fxGlow=1;
+  sparkle();
+}
+function drawFx(dt){
+  ctx.save(); ctx.globalCompositeOperation='lighter';
+  for(let i=fxRings.length-1;i>=0;i--){
+    const r=fxRings[i];
+    r.r+=340*dt; r.a-=dt*1.35;
+    if(r.a<=0){fxRings.splice(i,1);continue;}
+    ctx.globalAlpha=r.a; ctx.strokeStyle='#ffe9b0'; ctx.lineWidth=2.2;
+    ctx.beginPath(); ctx.arc(r.x,r.y,r.r,0,7); ctx.stroke();
+  }
+  for(let i=fxBursts.length-1;i>=0;i--){
+    const p=fxBursts[i];
+    p.vy+=420*dt; p.x+=p.vx*dt; p.y+=p.vy*dt; p.life-=dt*1.25;
+    if(p.life<=0){fxBursts.splice(i,1);continue;}
+    ctx.globalAlpha=Math.min(1,p.life*1.6); ctx.fillStyle=p.c;
+    ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,7); ctx.fill();
+  }
+  ctx.restore();
+}
+
+/* 鹭鸶：骑在终章站台上，随相机一起被推移（竖向） */
 const egret={ox:0,oy:0,state:'perched',phase:0,alpha:1,vx:0,vy:0,tufts:[-1.6,2.2,-2.4,1.8,-1.2]};
 let egretFled=false;
-function endInfo(){
-  /* 终章站台相对相机的站距偏移（经 worldX 映射） */
-  const dx=LASTI*W*PHI-worldX(DT.x);
-  const nd=dx/(W*PHI);
-  const pres=Math.max(0,1-Math.abs(nd)/0.92);
-  const ncl=Math.max(-1,Math.min(1,nd));
-  const ty=Math.sin(ncl*Math.PI)*H*0.05*DIR[LASTI];
-  return {nd,dx,pres,ty};
-}
-function drawEgret(ei){
-  if(egret.state==='perched'&&ei.pres<=0.03) return;
-  const x=W*0.5+ei.dx+egret.ox;
-  const y=H*0.62+ei.ty+egret.oy;
+let endDx=0,endSway=0,endPres=0;
+function drawEgret(){
+  if(egret.state==='perched'&&endPres<=0.03) return;
+  const x=W*0.22+endSway*0.4+egret.ox;   /* 左下田埂，避开天使主体 */
+  const y=H*0.80+endDx+egret.oy;
   ctx.save(); ctx.globalAlpha=egret.alpha;
   ctx.fillStyle='rgba(15,23,50,.8)';
   ctx.beginPath(); ctx.ellipse(x,y+2,52,9,0,0,7); ctx.fill();
@@ -1212,7 +1391,7 @@ function sparkle(){
   if(!AC||masterG.gain.value<=0.001) return;
   const o=AC.createOscillator(); o.type='sine'; o.frequency.value=rand(900,1700);
   const g=AC.createGain(); g.gain.setValueAtTime(0,AC.currentTime);
-  g.gain.linearRampToValueAtTime(.014,AC.currentTime+.01);
+  g.gain.linearRampToValueAtTime(.02,AC.currentTime+.01);
   g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+.5);
   o.connect(g); g.connect(masterG); o.start(); o.stop(AC.currentTime+.55);
 }
@@ -1233,15 +1412,15 @@ let sndTimer=0;
 function updateAudio(dt){
   if(!AC) return;
   const tgt=SND_TGT[cur]||SND_TGT.ink;
-  for(const k in SND_CUR) SND_CUR[k]+=(tgt[k]-SND_CUR[k])*0.03;
+  for(const k in SND_CUR) SND_CUR[k]+=(tgt[k]-SND_CUR[k])*0.06;
   SND.wind.gain.value=SND_CUR.wind*0.16;
   SND.water.gain.value=SND_CUR.water*0.2;
   SND.cicada.gain.value=SND_CUR.cicada*0.06;
   sndTimer+=dt;
-  if(sndTimer>.22){ sndTimer=0;
+  if(sndTimer>.18){ sndTimer=0;
     if(Math.random()<SND_CUR.chirp*.16) chirp();
     if(Math.random()<SND_CUR.sparkle*.12) sparkle();
-    if(Math.random()<SND_CUR.pluck*.1) pluck(); }
+    if(Math.random()<SND_CUR.pluck*.12) pluck(); }
 }
 function setSound(on){
   if(!AC) return;
@@ -1262,10 +1441,10 @@ sndBtn.addEventListener('click',()=>{ if(!AC) initAudio();
   if(!audioOn&&AC&&AC.state==='suspended') AC.resume(); setSound(!audioOn); });
 ['pointerdown','keydown','touchstart'].forEach(ev=>addEventListener(ev,kickAudio,{passive:true}));
 
-/* ══════════ 传送带：站台元素与在场弹簧 ══════════ */
+/* ══════════ 竖向传送带：站台元素与在场弹簧 ══════════ */
 const S_EL={},S_SQ=[],S_SHOWN=[];
 document.querySelectorAll('.scene').forEach(el=>{
-  S_EL[el.dataset.scene]=el; S_SQ.push({x:0,v:0}); S_SHOWN.push(false);
+  S_EL[el.dataset.scene]=el; S_SQ.push({x:0,v:0,dx:0,sway:0}); S_SHOWN.push(false);
 });
 function setShown(i,on){
   if(S_SHOWN[i]===on) return;
@@ -1293,95 +1472,108 @@ TL.forEach(([id])=>{
   rail.appendChild(b); railBtns[id]=b;
 });
 
-/* ── 控制 ── */
-const btnPlay=document.getElementById('btnPlay');
+/* ── 控制（无暂停） ── */
 const btnRestart=document.getElementById('btnRestart');
 const bar=document.getElementById('progress');
-function setPlaying(p){
-  playing=p;
-  btnPlay.textContent=p?'⏸':'▶';
-  btnPlay.setAttribute('aria-label',p?'暂停':'播放');
-}
-btnPlay.addEventListener('click',()=>setPlaying(!playing));
 btnRestart.addEventListener('click',()=>{ tl=0; });
-addEventListener('keydown',e=>{
-  if(e.code==='Space'&&e.target===document.body){ e.preventDefault(); setPlaying(!playing); }
-});
 
-/* 时间→站台世界坐标：分段线性，每幕以自身时长走过一个站距 */
-function worldX(tt){
+/* 时间→站台纵向坐标：分段线性 */
+function worldY(tt){
   if(tt<=CENTER[0]) return 0;
   if(tt>=CENTER[LASTI]){
     const u=(tt-CENTER[LASTI])/Math.max(0.001,TOTAL-CENTER[LASTI]);
-    return LASTI*W*PHI+u*0.5*W*PHI;
+    return LASTI*H*PHI+u*0.5*H*PHI;
   }
   let j=0; while(j<LASTI-1&&tt>CENTER[j+1]) j++;
   const u=(tt-CENTER[j])/(CENTER[j+1]-CENTER[j]);
-  return (j+u)*W*PHI;
+  return (j+u)*H*PHI;
 }
 
 /* ══════════ 主循环 ══════════ */
+let smoothVel=0;
 function frame(now){
   requestAnimationFrame(frame);
   const dt=Math.min((now-last)/1000,0.05)||0.016; last=now;
 
-  if(playing){ tl+=dt; if(tl>=TOTAL){ tl-=TOTAL; DT.x-=TOTAL; } }
+  tl+=dt;
+  if(tl>=TOTAL){ tl-=TOTAL; DT.x-=TOTAL; }
 
-  /* 时间轴弹簧（大距离吸附） */
+  /* 时间轴弹簧（跳幕滑行） */
   if(RM){ DT.x=tl; DT.v=0; }
   else{
     DT.v=(DT.v+(tl-DT.x)*0.09)*0.78;
     if(Math.abs(tl-DT.x)>2.5){ DT.x=tl; DT.v=0; } else DT.x+=DT.v;
     if(DT.x<0){ DT.x=0; DT.v=0; } if(DT.x>TOTAL){ DT.x=TOTAL; DT.v=0; }
   }
+  smoothVel+=(((DT.x-(frame._pd||DT.x))/dt)-smoothVel)*0.12;
+  frame._pd=DT.x;
 
   cur=nearestId(DT.x);
-  for(let i=0;i<=LASTI;i++)
-    railBtns[S_IDS[i]].classList.toggle('on',S_IDS[i]===cur);
 
   const pt=paramAt(DT.x);
-  for(const k of NUMKEYS) vis[k]+=(pt.n[k]-vis[k])*0.075;
+  for(const k of NUMKEYS) vis[k]+=(pt.n[k]-vis[k])*0.11;
   for(let i=0;i<3;i++){
-    vis.bg0[i]+=(pt.b0[i]-vis.bg0[i])*0.075;
-    vis.bg1[i]+=(pt.b1[i]-vis.bg1[i])*0.075;
+    vis.bg0[i]+=(pt.b0[i]-vis.bg0[i])*0.11;
+    vis.bg1[i]+=(pt.b1[i]-vis.bg1[i])*0.11;
   }
 
-  /* 相机与推移 */
-  const camX=worldX(DT.x)-pmx*30;
+  /* 相机（竖向）+ 到达检测 + 震动 */
+  let camY=worldY(DT.x)-pmy*26;
+  camY+=Math.sin(now*0.09)*shake*8;
+  const swayShake=Math.cos(now*0.11)*shake*5;
+  shake*=0.86; fxGlow=Math.max(0,fxGlow-dt*1.1);
+
+  const SPAC=H*PHI;
   for(let i=0;i<=LASTI;i++){
     const el=S_EL[S_IDS[i]];
-    const dx=i*W*PHI-camX;
-    const nd=dx/(W*PHI);
-    if(Math.abs(nd)>1.15){
+    const dy=i*SPAC-camY;
+    const nd=dy/SPAC;
+    if(Math.abs(nd)>0.62){          /* 收紧窗口：相邻站台基本不共存 */
       if(el.style.display!=='none'){ el.style.display='none'; setShown(i,false); }
       S_SQ[i].x*=0.9; S_SQ[i].v=0;
       continue;
     }
     el.style.display='';
-    const qraw=Math.max(0,1-Math.abs(nd)/0.92);
+    const qraw=Math.max(0,1-Math.abs(nd)/0.55);
     const sp=S_SQ[i];
     if(RM){ sp.x=qraw; sp.v=0; }
-    else { sp.v=(sp.v+(qraw-sp.x)*0.09)*0.8; sp.x+=sp.v; }
-    const q=Math.max(0,Math.min(1.15,sp.x));
-    const ty=Math.sin(Math.max(-1,Math.min(1,nd))*Math.PI)*H*0.05*DIR[i]+pmy*24;
-    const sc=0.88+0.12*q;
-    const rot=-nd*2.8-pmx*1.4;
-    el.style.transform=`translate3d(${dx.toFixed(1)}px,${ty.toFixed(1)}px,0) rotate(${rot.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
-    el.style.opacity=Math.max(0,Math.min(1,q*1.35)).toFixed(3);
-    if(q>0.42&&!S_SHOWN[i]) setShown(i,true);
-    else if(q<0.06&&S_SHOWN[i]) setShown(i,false);
+    else { sp.v=(sp.v+(qraw-sp.x)*0.11)*0.78; sp.x+=sp.v; }
+    const q=Math.max(0,Math.min(1.18,sp.x));
+    const lean=Math.max(-1,Math.min(1,smoothVel*0.4))*1.6;
+    const sway=Math.sin(nd*Math.PI)*W*0.035*DIR[i]+pmx*26+swayShake;
+    const sc=0.86+0.14*q;
+    const rot=-nd*3.2-pmx*1.6+lean;
+    el.style.transform=`translate3d(${sway.toFixed(1)}px,${dy.toFixed(1)}px,0) rotate(${rot.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
+    el.style.opacity=Math.max(0,Math.min(1,q*1.6)).toFixed(3);
+    sp.dx=dy; sp.sway=sway;
+    if(q>0.45&&!S_SHOWN[i]) setShown(i,true);
+    else if(q<0.05&&S_SHOWN[i]) setShown(i,false);
   }
 
+  /* 到达特效：进入新站台的一瞬 */
+  const near=nearestId(DT.x);
+  if(near!==cur){
+    const ni=S_IDS.indexOf(near);
+    fireArrival(W*ANCH[near][0]+S_SQ[ni].sway,H*ANCH[near][1]+S_SQ[ni].dx);
+    cur=near;
+  }
+  for(let i=0;i<=LASTI;i++)
+    railBtns[S_IDS[i]].classList.toggle('on',S_IDS[i]===cur);
+
   /* 终章鹭鸶 */
-  const ei=endInfo();
-  if(DT.x<CENTER[LASTI]-1.4&&egret.state!=='perched'&&!egretFled) resetEgret();
-  if(DT.x<CENTER[LASTI]-1.4&&egretFled) resetEgret();
-  if(playing&&!egretFled&&DT.x>=OFFSETS.ending+5.5){ egretFled=true; fleeEgret(); }
+  {
+    const dyE=LASTI*SPAC-worldY(DT.x);
+    endDx=dyE;
+    endPres=Math.max(0,1-Math.abs(dyE/SPAC)/0.62);
+    endSway=Math.sin(Math.max(-1,Math.min(1,dyE/SPAC))*Math.PI)*W*0.035*DIR[LASTI]+pmx*26+swayShake;
+  }
+  if(DT.x<CENTER[LASTI]-1.2&&(egret.state!=='perched'||egretFled)) resetEgret();
+  if(DT.x>=OFFSETS.ending+1.5&&!egretFled){ egretFled=true; fleeEgret(); }
 
   bar.style.width=(Math.max(0,Math.min(1,DT.x/TOTAL))*100).toFixed(2)+'%';
 
   t+=dt*(RM?0:1);
-  pmx+=(tmx-pmx)*0.04; pmy+=(tmy-pmy)*0.04;
+  pmx+=(tmx-pmx)*0.05; pmy+=(tmy-pmy)*0.05;
   updateAudio(dt);
 
   approach(clouds,rr(vis.clouds),spawnCloud);
@@ -1414,7 +1606,8 @@ function frame(now){
   drawBats(vis.bats);
   drawBirds(vis.birds);
   drawFireflies(vis.fireflies);
-  drawEgret(ei);
+  drawFx(dt);
+  drawEgret();
   drawGrass();
 }
 
@@ -1425,12 +1618,11 @@ addEventListener('pointermove',e=>{
   if(e.pointerType!=='mouse') return;
   tmx=e.clientX/W-.5; tmy=e.clientY/H-.5;
 },{passive:true});
-setPlaying(true);
 {
   const p0=paramAt(tl);
   for(const k of NUMKEYS) vis[k]=p0.n[k];
   vis.bg0=p0.b0.slice(); vis.bg1=p0.b1.slice();
-  DT.x=tl; DT.v=0;
+  DT.x=tl; DT.v=0; cur=nearestId(tl);
 }
 requestAnimationFrame(frame);
 
