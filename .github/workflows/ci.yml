@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Check JavaScript syntax
+        run: |
+          node --check build.mjs
+          node --check script.js
+
+      - name: Run standalone bundle build
+        run: node build.mjs
+
+      - name: Verify build output
+        run: |
+          node -e '
+            const fs = require("node:fs");
+            const out = fs.readFileSync("与童年相约.html", "utf8");
+            if (out.length < 10240) throw new Error("Built HTML is unexpectedly small");
+            if (!out.includes("<style>") || !out.includes("<script>")) {
+              throw new Error("Built HTML is missing inlined style or script");
+            }
+            console.log(`Verified 与童年相约.html (${(out.length / 1024).toFixed(1)} KB)`);
+          '
